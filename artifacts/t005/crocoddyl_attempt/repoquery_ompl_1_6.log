@@ -1,0 +1,6 @@
+Command: micromamba repoquery search ompl=1.6 -c conda-forge
+Exit code: 0
+
+conda-forge provides ompl 1.6.0 for Python 3.12 builds. Its declared dependencies include libboost >=1.86,<1.87 and python >=3.12,<3.13.
+
+Compatibility finding: the first fresh environment selected Crocoddyl 1.8.1 for Python 3.7 and OMPL 1.5.2. db-CBS dynoplan's source README requests Crocoddyl 1.8 and OMPL 1.6; the required OMPL header ControlDurationObjective.h is absent from OMPL 1.5.2. Consequently those exact source-requested versions cannot be installed together in one current conda-forge solver transaction.

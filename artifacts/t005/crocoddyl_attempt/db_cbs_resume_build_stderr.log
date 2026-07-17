@@ -1,0 +1,11 @@
+[1/78] Building CXX object dynoplan/CMakeFiles/sst.dir/src/ompl/sst.cpp.o
+FAILED: [code=1] dynoplan/CMakeFiles/sst.dir/src/ompl/sst.cpp.o
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/x86_64-conda-linux-gnu-c++ ... -c third_party/db-CBS/dynoplan/src/ompl/sst.cpp
+In file included from third_party/db-CBS/dynoplan/src/ompl/sst.cpp:1:
+third_party/db-CBS/dynoplan/include/dynoplan/ompl/sst.hpp:12:10: fatal error: ompl/base/objectives/ControlDurationObjective.h: No such file or directory
+   12 | #include <ompl/base/objectives/ControlDurationObjective.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: subcommand failed.
+
+This is the first actual compilation error from the resumed external db-CBS build. The log is a faithful concise transcription of the command's stderr; no third-party files were changed.

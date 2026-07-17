@@ -82,6 +82,22 @@
     }
   ],
   "success": null,
+  "crocoddyl_attempt": {
+    "environment_prefix": "/home/xianyang/.t005-mamba-home/env-crocoddyl",
+    "crocoddyl_version": "1.8.1",
+    "pinocchio_version": "2.6.9",
+    "find_package_crocoddyl_exit_code": 0,
+    "db_cbs_configure_exit_code": 0,
+    "db_cbs_build_exit_code": 1,
+    "db_cbs_build_blocker": "dynoplan requires ompl/base/objectives/ControlDurationObjective.h; conda-forge OMPL 1.5.2 does not provide it. The source README requests OMPL 1.6.",
+    "alternative_solver_check": "A Crocoddyl 3.2.1 plus OMPL 1.6 transaction is unsatisfiable on current conda-forge because their required libboost ABI ranges conflict.",
+    "logs": {
+      "probe": "artifacts/t005/crocoddyl_attempt/find_package_probe_configure_stdout.log",
+      "configure": "artifacts/t005/crocoddyl_attempt/db_cbs_eigen_compat_configure_stdout.log",
+      "build": "artifacts/t005/crocoddyl_attempt/db_cbs_build_stdout.log",
+      "ompl_1_6_query": "artifacts/t005/crocoddyl_attempt/repoquery_ompl_1_6.log"
+    }
+  },
   "command_file": "artifacts/t005/command.txt",
   "environment_file": "artifacts/t005/environment.txt",
   "pip_freeze_file": "artifacts/t005/pip_freeze.txt",

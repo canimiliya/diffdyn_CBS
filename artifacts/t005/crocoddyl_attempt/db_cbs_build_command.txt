@@ -1,0 +1,1 @@
+﻿export PATH=/home/xianyang/.t005-mamba-home/env-crocoddyl/bin:/usr/bin:/bin; export LD_LIBRARY_PATH=/home/xianyang/.t005-mamba-home/env-crocoddyl/lib; cmake --build /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/crocoddyl_attempt/db_cbs_eigen_compat_build --parallel 2

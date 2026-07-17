@@ -1,0 +1,4 @@
+﻿/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba --root-prefix /home/xianyang/.t005-mamba-home repoquery search crocoddyl -c conda-forge
+/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba --root-prefix /home/xianyang/.t005-mamba-home repoquery depends crocoddyl -c conda-forge
+/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba --root-prefix /home/xianyang/.t005-mamba-home repoquery search 'crocoddyl=1.8' -c conda-forge
+/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba --root-prefix /home/xianyang/.t005-mamba-home repoquery search 'crocoddyl=1.6' -c conda-forge

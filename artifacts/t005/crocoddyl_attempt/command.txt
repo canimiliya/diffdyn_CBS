@@ -1,0 +1,29 @@
+Commands executed during the continued T005 Crocoddyl investigation:
+
+git status --short
+git rev-parse HEAD
+git log -3 --oneline
+.venv/Scripts/python.exe -m pytest -q
+git -C third_party/db-CBS status --short
+git -C third_party/db-CBS rev-parse HEAD
+git -C third_party/db-lacam status --short
+git -C third_party/db-lacam rev-parse HEAD
+git -C third_party/db-CBS/dynoplan rev-parse HEAD
+git -C third_party/db-lacam/dynoplan rev-parse HEAD
+
+micromamba repoquery search crocoddyl -c conda-forge
+micromamba repoquery depends crocoddyl -c conda-forge
+micromamba repoquery search crocoddyl=1.8 -c conda-forge
+micromamba create --dry-run -y -p /home/xianyang/.t005-mamba-home/env-crocoddyl -c conda-forge --strict-channel-priority python=3.7 cmake ninja pkg-config compilers crocoddyl=1.8 eigen boost-cpp yaml-cpp fcl ompl octomap libccd lz4
+micromamba create -y -p /home/xianyang/.t005-mamba-home/env-crocoddyl -c conda-forge --strict-channel-priority python=3.7 cmake ninja pkg-config compilers crocoddyl=1.8 eigen boost-cpp yaml-cpp fcl ompl octomap libccd lz4
+
+PREFIX=/home/xianyang/.t005-mamba-home/env-crocoddyl
+cmake -S artifacts/t005/crocoddyl_attempt/find_package_probe -B artifacts/t005/crocoddyl_attempt/find_package_probe_build -G Ninja -DCMAKE_PREFIX_PATH="$PREFIX"
+cmake -S third_party/db-CBS -B artifacts/t005/crocoddyl_attempt/db_cbs_eigen_compat_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PREFIX" -DCMAKE_C_COMPILER="$PREFIX/bin/cc" -DCMAKE_CXX_COMPILER="$PREFIX/bin/c++" -DEIGEN3_INCLUDE_DIR="$PREFIX/include/eigen3"
+cmake --build artifacts/t005/crocoddyl_attempt/db_cbs_eigen_compat_build --parallel 2
+
+micromamba repoquery search ompl=1.6 -c conda-forge
+micromamba repoquery depends crocoddyl=3.2.1 -c conda-forge
+micromamba create --dry-run -y -p /home/xianyang/.t005-mamba-home/env-crocoddyl-v2 -c conda-forge --strict-channel-priority python=3.10 cmake ninja pkg-config compilers crocoddyl=3.2.1 eigen boost-cpp yaml-cpp fcl ompl=1.6 octomap libccd lz4
+
+The final dry-run failed: current conda-forge Crocoddyl 3.2.1 and OMPL 1.6 have incompatible libboost ABI ranges. No second environment was created.

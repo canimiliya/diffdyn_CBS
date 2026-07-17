@@ -23,3 +23,4 @@ artifacts/t005/*_build/
 artifacts/t005/linux_attempt/micromamba/
 artifacts/t005/linux_attempt/mamba_root/
 artifacts/t005/linux_attempt/*_build/
+artifacts/t005/crocoddyl_attempt/*_build/

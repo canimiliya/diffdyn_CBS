@@ -4,6 +4,15 @@
 
 `G0：项目与第三方代码初始化（T004 已完成；T005 已建立 Linux 隔离依赖环境但仍受 Crocoddyl 阻塞，尚未通过）`
 
+## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
+
+- 原有 `/home/xianyang/.t005-mamba-home/env` 未修改；新建的 `/home/xianyang/.t005-mamba-home/env-crocoddyl` 在一次 conda-forge transaction 中安装了 Crocoddyl 1.8.1、Pinocchio 2.6.9 和相关依赖。
+- 外置 `find_package(crocoddyl REQUIRED)` probe 成功，db-CBS 在外置目录配置成功。为兼容上游旧式 `EIGEN3_INCLUDE_DIR` 变量，配置命令只显式传入已发现的 conda Eigen 头目录；未改第三方 CMake 或源码。
+- db-CBS 构建首次实际错误为 dynoplan 所需的 `ompl/base/objectives/ControlDurationObjective.h` 不存在。当前 conda-forge 与 Crocoddyl 1.8.1 同解的 OMPL 是 1.5.2，而 dynoplan README 请求 OMPL 1.6。
+- 经 `repoquery` 核验，OMPL 1.6 可用，但与 Crocoddyl 3.2.1 所需的 libboost ABI 范围不相容；第二个完整 solver transaction 未创建。未真实运行 planner，T005 和 G0 保持未完成。
+- 证据、命令和原始配置/构建日志：`artifacts/t005/crocoddyl_attempt/`；状态记录：`artifacts/reproduction/kinodynamic/reproduction_status.json`。
+- 本轮未启动 T100 或其他后续任务。
+
 ## 最近一次成功命令
 
 ```powershell
