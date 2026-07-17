@@ -1,0 +1,60 @@
+# DiffGuide-CBS：可微分动力学强化学习引导的多机器人动力学规划（MVP）
+
+## 0. 打开本文件夹后先做什么
+
+新的 Agent 必须按以下顺序阅读：
+
+1. `AGENTS.md`：执行纪律，必须遵守。
+2. `docs/01_MVP_RESEARCH_PLAN.md`：完整研究与实现方案。
+3. `TASKS.md`：当前唯一任务清单。
+4. `docs/02_OPEN_SOURCE_REUSE_MAP.md`：需要下载、复现和借鉴的开源项目。
+5. `docs/03_EXPERIMENT_PROTOCOL.md`：实验如何跑、如何判断 Idea 是否有效。
+6. `docs/04_ARCHITECTURE_AND_INTERFACES.md`：代码模块和接口定义。
+7. `docs/05_RISK_AND_DECISION_GATES.md`：遇到失败时如何停止、回退或改变方案。
+
+在没有完成“基线复现”之前，不允许直接写复杂的新算法；在没有通过单机器人约束重规划测试之前，不允许接入多机器人 CBS；在没有证明 APG 比普通 PPO 或固定启发式更有用之前，不允许扩展 3D、ROS、Gazebo 或实机。
+
+## 1. 本项目的一句话定义
+
+在一个带障碍物的二维环境中，使用运动原语搜索生成满足双积分器动力学的轨迹；训练一个接收目标、障碍物和 CBS 时空冲突约束的可微分动力学策略，预测“更值得优先尝试的控制方向”，并用它给低层运动原语排序。策略只改变搜索顺序，不永久删除原语；预测失败时完整搜索继续执行。
+
+## 2. MVP 最终展示
+
+- 4～16 个圆盘机器人；
+- 二维静态障碍地图；
+- 每个机器人有起点、终点、速度和加速度；
+- 连续时间轨迹动画；
+- 静态障碍避碰和机器人间避碰；
+- 对比原始搜索、PPO 引导和可微分动力学 APG 引导；
+- 输出规划时间、低层扩展数、CT 节点数、成功率、SoC、makespan、最小安全距离和 fallback 率。
+
+## 3. MVP 的核心研究问题
+
+> 在相同的状态、动作、奖励、网络规模和搜索器下，利用已知可微分动力学直接反向传播的 APG 引导，是否比普通 PPO 引导或固定启发式更快地产生满足时空约束的搜索方向，从而减少低层节点扩展和端到端规划时间？
+
+## 4. 关键工程选择
+
+MVP 默认采用 Python 完成自己的最小系统，而不是一开始直接修改 EECBS 或 db-CBS 的大型 C++ 工程。原因是：
+
+- Python 更容易验证自动微分、损失和策略输出；
+- 能在同一实现里公平比较“无学习 / PPO / APG”；
+- db-CBS、db-LaCAM、EECBS 保留为外部真实基线；
+- Idea 成功后，再把训练好的策略导出到 C++ 或替换为 EECBS 高层。
+
+项目暂定名称：`DiffGuide-CBS`。
+
+## 5. 环境建议
+
+默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。
+
+初始化：
+
+```bash
+bash scripts/bootstrap_third_party.sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-mvp.txt
+pytest -q
+```
+
+首次初始化后，把 `third_party/THIRD_PARTY_COMMITS.txt` 提交到自己的仓库，用于固定外部代码版本。

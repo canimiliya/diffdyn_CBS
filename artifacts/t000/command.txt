@@ -1,0 +1,7 @@
+# 在仓库根目录使用 PowerShell 执行
+git init -b main
+D:/ANACONDA/python.exe -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements-mvp.txt
+.venv/Scripts/python.exe -m pip install -e .
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m pytest -q

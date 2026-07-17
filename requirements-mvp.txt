@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+pyyaml
+matplotlib
+tqdm
+pytest
+torch
+gymnasium
+stable-baselines3
+tensorboard

@@ -1,0 +1,21 @@
+﻿Obtaining file:///D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: diffguide-cbs
+  Building editable for diffguide-cbs (pyproject.toml): started
+  Building editable for diffguide-cbs (pyproject.toml): finished with status 'done'
+  Created wheel for diffguide-cbs: filename=diffguide_cbs-0.0.0-0.editable-py3-none-any.whl size=1332 sha256=2d8b44e9e6a5d19572b6cee919b6892ea671ec5a7143aee9c0c125929c17620b
+  Stored in directory: C:\Users\z_xia\AppData\Local\Temp\pip-ephem-wheel-cache-3wtgzt71\wheels\7b\9e\48\25b5ec46cd3e2f0e5c1e1afb21c2039bbee60d8469a4f6f2dc
+Successfully built diffguide-cbs
+Installing collected packages: diffguide-cbs
+  Attempting uninstall: diffguide-cbs
+    Found existing installation: diffguide-cbs 0.0.0
+    Uninstalling diffguide-cbs-0.0.0:
+      Successfully uninstalled diffguide-cbs-0.0.0
+Successfully installed diffguide-cbs-0.0.0

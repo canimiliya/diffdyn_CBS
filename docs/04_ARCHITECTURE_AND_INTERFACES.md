@@ -1,0 +1,236 @@
+# 架构与接口规范
+
+## 1. 推荐目录
+
+```text
+src/diffguide_cbs/
+├── core/
+│   ├── types.py
+│   ├── config.py
+│   └── seed.py
+├── dynamics/
+│   └── double_integrator.py
+├── collision/
+│   ├── sdf.py
+│   ├── static_collision.py
+│   ├── dynamic_collision.py
+│   └── validator.py
+├── primitives/
+│   ├── library.py
+│   └── generator.py
+├── search/
+│   ├── kino_astar.py
+│   ├── primitive_ranker.py
+│   └── heuristics.py
+├── cbs/
+│   ├── constraints.py
+│   ├── conflicts.py
+│   ├── high_level.py
+│   └── focal.py
+├── learning/
+│   ├── observation.py
+│   ├── policy.py
+│   ├── apg_trainer.py
+│   ├── ppo_env.py
+│   ├── losses.py
+│   └── export.py
+├── scenarios/
+│   ├── generator.py
+│   ├── movingai.py
+│   └── splits.py
+├── experiments/
+│   ├── runner.py
+│   ├── metrics.py
+│   └── statistics.py
+└── visualization/
+    ├── animate.py
+    └── plots.py
+```
+
+## 2. 核心数据结构
+
+```python
+@dataclass(frozen=True)
+class State2D:
+    px: float
+    py: float
+    vx: float
+    vy: float
+    t: int
+
+@dataclass(frozen=True)
+class Control2D:
+    ax: float
+    ay: float
+
+@dataclass
+class Trajectory:
+    states: list[State2D]
+    controls: list[Control2D]
+    cost: float
+
+@dataclass(frozen=True)
+class SpaceTimeConstraint:
+    agent_id: int
+    center_x: float
+    center_y: float
+    radius: float
+    start_step: int
+    end_step: int
+
+@dataclass(frozen=True)
+class Conflict:
+    agent_i: int
+    agent_j: int
+    start_step: int
+    end_step: int
+    x: float
+    y: float
+    required_radius: float
+```
+
+实际训练使用张量批次，不要在 rollout 内反复构造 dataclass；dataclass 用于搜索、日志和文件接口。
+
+## 3. 动力学接口
+
+```python
+class DifferentiableDynamics(Protocol):
+    def step(self, state: torch.Tensor, action: torch.Tensor) -> torch.Tensor: ...
+    def rollout(self, state0: torch.Tensor, actions: torch.Tensor) -> torch.Tensor: ...
+```
+
+张量约定：
+
+- state shape: `[batch, 4]`；
+- action shape: `[batch, 2]`；
+- rollout actions: `[batch, horizon, 2]`；
+- rollout states: `[batch, horizon + 1, 4]`。
+
+禁止在 `step` 中使用 Python for 循环处理 batch。
+
+## 4. 碰撞接口
+
+```python
+class CollisionChecker(Protocol):
+    def trajectory_static_valid(self, trajectory, map_data) -> bool: ...
+    def trajectory_constraints_valid(self, trajectory, constraints) -> bool: ...
+    def first_pair_conflict(self, traj_i, traj_j, radii) -> Conflict | None: ...
+```
+
+内部训练损失可以使用可微 SDF；最终验证必须使用独立几何检查。
+
+## 5. 原语接口
+
+```python
+@dataclass
+class MotionPrimitive:
+    primitive_id: int
+    controls: np.ndarray      # [L, 2]
+    relative_states: np.ndarray  # [L+1, 4]
+    duration_steps: int
+    nominal_cost: float
+```
+
+原语必须由同一个双积分器生成，不能手写终点后忽略中间轨迹。
+
+## 6. 学习策略接口
+
+```python
+class GuidancePolicy(nn.Module):
+    def forward(self, observation: torch.Tensor) -> torch.Tensor:
+        """Return preferred normalized acceleration in [-1, 1]^2."""
+```
+
+策略不直接知道原语 ID，减少对具体原语库的过拟合。搜索器将连续输出转换成原语分数。
+
+## 7. 原语排序接口
+
+```python
+class PrimitiveRanker(Protocol):
+    def rank(
+        self,
+        node_state: State2D,
+        goal_state: State2D,
+        constraints: list[SpaceTimeConstraint],
+        other_trajectories: list[Trajectory],
+        primitives: list[MotionPrimitive],
+    ) -> list[int]:
+        """Return every primitive id exactly once, in preferred order."""
+```
+
+强制测试：返回列表长度等于合法原语数量，且集合完全相同。任何丢失或重复都视为 bug。
+
+## 8. 低层搜索接口
+
+```python
+class LowLevelPlanner(Protocol):
+    def plan(
+        self,
+        start: State2D,
+        goal: State2D,
+        constraints: list[SpaceTimeConstraint],
+        other_trajectories: list[Trajectory],
+        ranker: PrimitiveRanker,
+    ) -> PlanResult: ...
+```
+
+`PlanResult` 至少包含：成功、轨迹、运行时间、扩展数、生成数、fallback 次数、失败原因。
+
+## 9. 高层 CBS 接口
+
+```python
+@dataclass(order=True)
+class CTNode:
+    priority: float
+    constraints_by_agent: dict[int, list[SpaceTimeConstraint]]
+    trajectories: dict[int, Trajectory]
+    total_cost: float
+    depth: int
+```
+
+高层流程：
+
+1. 每个机器人独立规划；
+2. 检测最早冲突；
+3. 无冲突则返回；
+4. 对两个机器人分别生成子节点；
+5. 子节点只重规划被约束的机器人；
+6. 无解子节点丢弃；
+7. 继续 OPEN/FOCAL。
+
+## 10. 配置与可复现
+
+所有实验配置必须序列化为 YAML，并保存到结果目录：
+
+```text
+runs/<date>/<experiment>/<seed>/
+├── config.yaml
+├── git_commit.txt
+├── environment.txt
+├── metrics.json
+├── trajectories.npz
+├── stdout.log
+└── model.pt
+```
+
+## 11. 测试文件
+
+```text
+tests/
+├── test_double_integrator.py
+├── test_static_collision.py
+├── test_dynamic_collision.py
+├── test_constraints.py
+├── test_primitives.py
+├── test_kino_astar.py
+├── test_ranker_completeness.py
+├── test_apg_gradient.py
+├── test_cbs_branching.py
+└── test_end_to_end_small.py
+```
+
+最关键测试：
+
+- `test_apg_gradient.py`：目标在右侧时，初始零速状态下，梯度更新后策略的 $a_x$ 倾向增大；
+- `test_ranker_completeness.py`：APG/PPO/启发式排序均不丢失原语；
+- `test_end_to_end_small.py`：两个机器人交换位置，最终独立验证无碰撞。

@@ -1,0 +1,46 @@
+project:
+  name: DiffGuide-CBS
+  seed: 0
+
+dynamics:
+  model: double_integrator_2d
+  dt: 0.1
+  vmax: 1.5
+  amax: 1.0
+
+robot:
+  radius: 0.25
+  safety_margin: 0.05
+
+primitives:
+  acceleration_levels: [-1.0, 0.0, 1.0]
+  duration_steps: 4
+
+training:
+  method: apg
+  rollout_horizon: 16
+  batch_size: 256
+  gradient_clip: 1.0
+  learning_rate: 0.0003
+  seeds: [0, 1, 2, 3, 4]
+
+loss:
+  goal: 10.0
+  progress: 1.0
+  obstacle: 20.0
+  agent: 20.0
+  constraint: 20.0
+  control: 0.01
+  smooth: 0.05
+  bound: 20.0
+
+search:
+  planner: kino_astar
+  ranker: heuristic
+  max_low_level_expansions: 50000
+  max_time_steps: 200
+  ecbs_weight: 1.2
+
+experiment:
+  timeout_seconds: 60
+  independent_collision_validation: true
