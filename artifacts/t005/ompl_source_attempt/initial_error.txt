@@ -1,0 +1,13 @@
+First db-CBS compilation error from the prior external build:
+
+Source file: third_party/db-CBS/dynoplan/src/ompl/sst.cpp
+Included header location: third_party/db-CBS/dynoplan/include/dynoplan/ompl/sst.hpp:12
+Missing header: ompl/base/objectives/ControlDurationObjective.h
+Compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/x86_64-conda-linux-gnu-c++
+Compile command: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/x86_64-conda-linux-gnu-c++ ... -I/home/xianyang/.t005-mamba-home/env-crocoddyl/include/ompl-1.5 ... -c third_party/db-CBS/dynoplan/src/ompl/sst.cpp
+
+Current OMPL package: ompl 1.5.2 py37h9731dc1_3 (conda-forge)
+Current omplConfig.cmake: /home/xianyang/.t005-mamba-home/env-crocoddyl/share/ompl/cmake/omplConfig.cmake
+Current OMPL include path from the db-CBS CMake cache: /home/xianyang/.t005-mamba-home/env-crocoddyl/include/ompl-1.5
+Current OMPL library from the db-CBS CMake cache: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libompl.so
+ControlDurationObjective.h under the current prefix: not found by find.

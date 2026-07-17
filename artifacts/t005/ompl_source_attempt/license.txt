@@ -1,0 +1,1 @@
+OMPL source tag 1.6.0 includes LICENSE at artifacts/t005/ompl_source_attempt/source/LICENSE. The license text identifies the BSD 3-Clause License.

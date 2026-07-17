@@ -1,0 +1,14 @@
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/cmake
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/ninja
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/cc
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/gcc
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/g++
+cmake version 3.29.4
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c++ (conda-forge gcc 14.3.0-19) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+

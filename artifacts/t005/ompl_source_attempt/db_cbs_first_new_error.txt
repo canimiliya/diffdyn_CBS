@@ -1,0 +1,9 @@
+First new db-CBS build error after replacing OMPL 1.5.2 with source-built OMPL 1.6:
+
+FAILED: [code=1] CMakeFiles/db_cbs.dir/src/db_cbs.cpp.o
+Source include location: third_party/db-CBS/src/db_astar.hpp:7
+Missing header: msgpack.hpp
+Compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++
+Build exit code: 1
+
+The prior missing header ompl/base/objectives/ControlDurationObjective.h did not recur. The db-CBS CMake cache records OMPL headers and library from /home/xianyang/.t005-mamba-home/ompl-1.6-prefix.

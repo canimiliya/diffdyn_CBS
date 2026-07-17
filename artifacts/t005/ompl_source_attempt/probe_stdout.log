@@ -1,0 +1,13 @@
+-- The CXX compiler identification is GNU 14.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ompl: /home/xianyang/.t005-mamba-home/ompl-1.6-prefix/include/ompl-1.6;/home/xianyang/.t005-mamba-home/env-crocoddyl/include;/home/xianyang/.t005-mamba-home/env-crocoddyl/include/eigen3
+-- ompl_FOUND=1
+-- ompl_DIR=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix/share/ompl/cmake
+-- ompl_VERSION=1.6.0
+-- Configuring done (4.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/ompl_source_attempt/find_ompl_probe_build

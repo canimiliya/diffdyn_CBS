@@ -1,0 +1,1 @@
+git.exe -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 clone --branch 1.6.0 --depth 1 https://github.com/ompl/ompl.git artifacts/t005/ompl_source_attempt/source

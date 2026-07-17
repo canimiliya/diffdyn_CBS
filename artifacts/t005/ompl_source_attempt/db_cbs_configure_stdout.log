@@ -1,0 +1,149 @@
+-- The C compiler identification is GNU 14.3.0
+-- The CXX compiler identification is GNU 14.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/cmake/Boost-1.74.0/BoostConfig.cmake (found suitable version "1.74.0", minimum required is "1.58") found components: program_options
+-- Found PkgConfig: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'yaml-cpp'
+--   Found yaml-cpp, version 0.8.0
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: program_options serialization stacktrace_basic
+-- Found ompl: /home/xianyang/.t005-mamba-home/ompl-1.6-prefix/include/ompl-1.6;/home/xianyang/.t005-mamba-home/env-crocoddyl/include;/home/xianyang/.t005-mamba-home/env-crocoddyl/include/eigen3
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- OMPL_FOUND: TRUE
+-- OMPL_INCLUDE_DIRS: /home/xianyang/.t005-mamba-home/ompl-1.6-prefix/include/ompl-1.6;/home/xianyang/.t005-mamba-home/env-crocoddyl/include;/home/xianyang/.t005-mamba-home/env-crocoddyl/include/eigen3
+-- OMPL_LIBRARIES: /home/xianyang/.t005-mamba-home/ompl-1.6-prefix/lib/libompl.so;/home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_serialization.so;/home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_filesystem.so;/home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_system.so;ode;rt
+-- OMPL_VERSION: 1.6.0
+-- crocoddyl FOUND. crocoddyl at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libcrocoddyl.so
+-- pinocchio FOUND. pinocchio at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libpinocchio.so
+-- boost_filesystem FOUND. boost_filesystem at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_filesystem.so
+-- boost_serialization FOUND. boost_serialization at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_serialization.so
+-- boost_system FOUND. boost_system at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_system.so
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: filesystem serialization system
+-- eigenpy FOUND. eigenpy at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libeigenpy.so
+-- Found Python3: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/python (found version "3.7.12") found components: Interpreter Development.Module NumPy
+-- PythonLibraryDirs: 
+-- PythonLibVersionString: 3.7.12
+-- Python site lib: lib/python3.7/site-packages
+-- Python include dirs: /home/xianyang/.t005-mamba-home/env-crocoddyl/include/python3.7m
+-- Checking for NumPy
+--   NUMPY_INCLUDE_DIRS=/home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy/core/include
+--   NUMPY_VERSION=1.21.6
+-- NumPy include dir: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy/core/include
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: python37
+-- Boost_PYTHON_LIBRARY: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_python37.so
+-- hpp-fcl FOUND. hpp-fcl at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libhpp-fcl.so
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: chrono serialization
+-- Default C++ standard: 201703
+-- Minimal C++ standard upgraded to 11
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- C++ standard sufficient: Minimal required 11, currently defined: 
+-- CROCO_VERSION: 
+-- FCL_INCLUDE_DIRS: /home/xianyang/.t005-mamba-home/env-crocoddyl/include
+-- FCL_LIBRARIES: fcl
+-- FCL_VERSION: 0.7.0
+-- Finding LZ4 libraries...
+-- Found: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/liblz4.so
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: program_options serialization stacktrace_basic
+-- pybind11 v2.12.0 dev1
+-- Performing Test HAS_FLTO
+-- Performing Test HAS_FLTO - Success
+-- Using the multi-header code from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/json/include/
+-- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: unit_test_framework
+-- Build type: Release
+-- Checking for module 'ode'
+--   Found ode, version 0.16.2
+-- Checking for module 'flann'
+--   Found flann, version 1.9.1
+-- Checking for module 'libspot'
+--   No package 'libspot' found
+-- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS) 
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Found PY_numpy: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy
+-- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS) 
+-- Could NOT find PY_pygccxml (missing: PY_PYGCCXML) 
+-- Could NOT find castxml (missing: CASTXML) 
+-- Checking for module 'yaml-cpp'
+--   Found yaml-cpp, version 0.8.0
+-- Found yaml-cpp: yaml-cpp
+-- The following features have been enabled:
+
+ * OMPL_VERSIONED_INSTALL, Whether to install header files in
+   <prefix>/include/ompl-X.Y/ompl, where X and Y are the major and minor
+   version numbers
+ * OMPL_BUILD_TESTS, Whether to build the unit tests.
+ * OMPL_BUILD_DEMOS, Whether to build the OMPL demo programs.
+
+-- The following OPTIONAL packages have been found:
+
+ * console_bridge
+ * Threads, <https://en.wikipedia.org/wiki/POSIX_Threads>
+   Pthreads is sometimes needed, depending on OS / compiler.
+ * ODE, <http://ode.org>
+   The Open Dynamics Engine can be used as a "black box" for kinodynamic planning.
+ * flann (required version >= 1.8.3), <https://github.com/mariusmuja/flann>
+   If detetected, FLANN can be used for nearest neighbor queries by OMPL.
+ * Python, <https://www.python.org>
+   Used for python bindings.
+ * PkgConfig, <https://www.freedesktop.org/wiki/Software/pkg-config/>
+   Used to find (compilation flags for) dependencies.
+
+-- The following REQUIRED packages have been found:
+
+ * boost_program_options (required version == 1.74.0)
+ * boost_serialization (required version == 1.74.0)
+ * boost_headers (required version == 1.74.0)
+ * boost_stacktrace_basic (required version == 1.74.0)
+ * ompl
+ * Python3
+ * crocoddyl
+ * fcl
+ * Eigen3, <http://eigen.tuxfamily.org>
+   A linear algebra library used throughout OMPL.
+ * Boost (required version >= 1.58), <https://www.boost.org>
+   Used throughout OMPL for data serialization, graphs, etc.
+ * yaml-cpp, <https://github.com/jbeder/yaml-cpp>
+   Used for parsing input data for the PlanarManipulator demo.
+
+-- The following features have been disabled:
+
+ * OMPL_BUILD_PYBINDINGS, Whether to build the Python bindings.
+ * OMPL_BUILD_PYTESTS, Whether to build/run the python binding unit tests.
+
+-- The following OPTIONAL packages have not been found:
+
+ * pypy, <https://pypy.org>
+   Used to speed up the generation of python bindings.
+ * MORSE, <https://www.openrobots.org/wiki/morse>
+   OMPL includes a plugin for the MORSE Robot Simulation engine.
+ * Triangle, <http://www.cs.cmu.edu/~quake/triangle.html>
+   Used to create triangular decompositions of polygonal 2D environments.
+ * spot, <http://spot.lrde.epita.fr>
+   Used for constructing finite automata from LTL formulae.
+ * Doxygen, <http://doxygen.org>
+   Used to create the OMPL documentation (i.e., https://ompl.kavrakilab.org).
+ * castxml, <https://github.com/CastXML/CastXML>
+   Used to generate Python bindings.
+
+-- The following Python modules were found:
+
+ * numpy
+
+-- The following Python modules were NOT found:
+
+ * pyplusplus pygccxml
+
+-- Configuring done (32.3s)
+-- Generating done (11.2s)
+-- Build files have been written to: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/ompl_source_attempt/db_cbs_build

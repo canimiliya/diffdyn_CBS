@@ -13,6 +13,13 @@
 - 证据、命令和原始配置/构建日志：`artifacts/t005/crocoddyl_attempt/`；状态记录：`artifacts/reproduction/kinodynamic/reproduction_status.json`。
 - 本轮未启动 T100 或其他后续任务。
 
+## T005 OMPL 1.6 源码兼容尝试（仍阻塞）
+
+- 官方 OMPL `1.6.0` tag（commit `e2994e580fcba0eb117e38bd1dc7439c4beb35ef`，BSD-3-Clause）已在 `artifacts/t005/ompl_source_attempt/source/` 外置获取且被 Git 忽略；未写入 `third_party/` 或 `src/`。
+- 使用 `/home/xianyang/.t005-mamba-home/env-crocoddyl` 的 conda-forge GCC、CMake、Boost、Eigen 等工具链，OMPL 1.6 已在独立前缀 `/home/xianyang/.t005-mamba-home/ompl-1.6-prefix` 配置、编译、安装成功；其 CMake probe 确认版本 1.6.0 和该独立前缀。
+- 以新 OMPL 重新配置 db-CBS 成功，原 `ControlDurationObjective.h` 缺失问题未再出现。db-CBS 新的首个错误是 `third_party/db-CBS/src/db_astar.hpp:7` 缺少 `msgpack.hpp`；未修改上游源码，也未进入 db-LaCAM。
+- T005 与 G0 仍未完成；没有 planner 实际运行结果。完整证据位于 `artifacts/t005/ompl_source_attempt/`。
+
 ## 最近一次成功命令
 
 ```powershell

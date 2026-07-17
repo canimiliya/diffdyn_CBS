@@ -98,6 +98,23 @@
       "ompl_1_6_query": "artifacts/t005/crocoddyl_attempt/repoquery_ompl_1_6.log"
     }
   },
+  "ompl_source_attempt": {
+    "official_repository": "https://github.com/ompl/ompl.git",
+    "tag": "1.6.0",
+    "commit": "e2994e580fcba0eb117e38bd1dc7439c4beb35ef",
+    "license": "BSD-3-Clause",
+    "install_prefix": "/home/xianyang/.t005-mamba-home/ompl-1.6-prefix",
+    "configure_exit_code": 0,
+    "build_exit_code": 0,
+    "install_exit_code": 0,
+    "probe_exit_code": 0,
+    "probe_version": "1.6.0",
+    "db_cbs_configure_exit_code": 0,
+    "db_cbs_build_exit_code": 1,
+    "resolved_missing_header": "ompl/base/objectives/ControlDurationObjective.h",
+    "new_first_error": "third_party/db-CBS/src/db_astar.hpp:7: msgpack.hpp: No such file or directory",
+    "evidence_directory": "artifacts/t005/ompl_source_attempt"
+  },
   "command_file": "artifacts/t005/command.txt",
   "environment_file": "artifacts/t005/environment.txt",
   "pip_freeze_file": "artifacts/t005/pip_freeze.txt",

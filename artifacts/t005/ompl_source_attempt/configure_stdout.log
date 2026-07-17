@@ -1,0 +1,77 @@
+-- The CXX compiler identification is GNU 14.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Build type: Release
+-- Found PkgConfig: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/pkg-config (found version "0.29.2")
+-- Checking for module 'ode'
+--   Found ode, version 0.16.2
+-- Checking for module 'flann'
+--   Found flann, version 1.9.1
+-- Checking for module 'libspot'
+--   No package 'libspot' found
+-- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS) 
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Found PY_numpy: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy
+-- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS) 
+-- Could NOT find PY_pygccxml (missing: PY_PYGCCXML) 
+-- Could NOT find castxml (missing: CASTXML) 
+-- The following features have been enabled:
+
+ * OMPL_VERSIONED_INSTALL, Whether to install header files in
+   <prefix>/include/ompl-X.Y/ompl, where X and Y are the major and minor
+   version numbers
+
+-- The following OPTIONAL packages have been found:
+
+ * Threads, <https://en.wikipedia.org/wiki/POSIX_Threads>
+   Pthreads is sometimes needed, depending on OS / compiler.
+ * ODE, <http://ode.org>
+   The Open Dynamics Engine can be used as a "black box" for kinodynamic planning.
+ * flann (required version >= 1.8.3), <https://github.com/mariusmuja/flann>
+   If detetected, FLANN can be used for nearest neighbor queries by OMPL.
+ * PkgConfig, <https://www.freedesktop.org/wiki/Software/pkg-config/>
+   Used to find (compilation flags for) dependencies.
+ * Python, <https://www.python.org>
+   Used for python bindings.
+
+-- The following REQUIRED packages have been found:
+
+ * Eigen3, <http://eigen.tuxfamily.org>
+   A linear algebra library used throughout OMPL.
+ * Boost (required version >= 1.58), <https://www.boost.org>
+   Used throughout OMPL for data serialization, graphs, etc.
+
+-- The following features have been disabled:
+
+ * OMPL_BUILD_PYBINDINGS, Whether to build the Python bindings.
+ * OMPL_BUILD_PYTESTS, Whether to build/run the python binding unit tests.
+ * OMPL_BUILD_TESTS, Whether to build the unit tests.
+ * OMPL_BUILD_DEMOS, Whether to build the OMPL demo programs.
+
+-- The following OPTIONAL packages have not been found:
+
+ * pypy, <https://pypy.org>
+   Used to speed up the generation of python bindings.
+ * MORSE, <https://www.openrobots.org/wiki/morse>
+   OMPL includes a plugin for the MORSE Robot Simulation engine.
+ * Triangle, <http://www.cs.cmu.edu/~quake/triangle.html>
+   Used to create triangular decompositions of polygonal 2D environments.
+ * spot, <http://spot.lrde.epita.fr>
+   Used for constructing finite automata from LTL formulae.
+ * Doxygen, <http://doxygen.org>
+   Used to create the OMPL documentation (i.e., https://ompl.kavrakilab.org).
+ * castxml, <https://github.com/CastXML/CastXML>
+   Used to generate Python bindings.
+
+-- The following Python modules were found:
+
+ * numpy
+
+-- The following Python modules were NOT found:
+
+ * pyplusplus pygccxml
+
+-- Configuring incomplete, errors occurred!
