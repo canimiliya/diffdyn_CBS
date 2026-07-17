@@ -1,0 +1,10 @@
+[clone] EECBS attempt 1/2
+Cloning into '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/EECBS'...
+[clone] db-CBS attempt 1/2
+Cloning into '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS'...
+[submodule] db-CBS attempt 1/2
+Submodule 'dynoplan' (git@github.com:quimortiz/dynoplan.git) registered for path 'dynoplan'
+Submodule 'k_cbs/K-CBS-Demos' (git@github.com:IMRCLab/K-CBS-Demos.git) registered for path 'k_cbs/K-CBS-Demos'
+Submodule 'Kinodynamic-Conflict-Based-Search' (git@github.com:IMRCLab/Kinodynamic-Conflict-Based-Search.git) registered for path 'k_cbs/Kinodynamic-Conflict-Based-Search'
+Submodule 's2m2' (git@github.com:IMRCLab/s2m2.git) registered for path 's2m2'
+Cloning into '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan'...

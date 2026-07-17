@@ -1,0 +1,118 @@
+{
+  "repositories": [
+    {
+      "name": "EECBS",
+      "directory": "EECBS",
+      "origin": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "status": "success",
+      "errors": [],
+      "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "current_branch": "main",
+      "exact_tag": "",
+      "actual_origin": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "license": "USC Research License",
+      "license_files": [
+        "license.md"
+      ],
+      "readme_files": [
+        "README.md"
+      ],
+      "submodules": [],
+      "submodules_initialized": true
+    },
+    {
+      "name": "db-CBS",
+      "directory": "db-CBS",
+      "origin": "https://github.com/IMRCLab/db-CBS.git",
+      "status": "failure",
+      "errors": [
+        "worktree_not_clean",
+        "submodule_uninitialized"
+      ],
+      "commit": "220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6",
+      "current_branch": "main",
+      "exact_tag": "",
+      "actual_origin": "https://github.com/IMRCLab/db-CBS.git",
+      "license": "MIT",
+      "license_files": [
+        "LICENSE"
+      ],
+      "readme_files": [
+        "README.md"
+      ],
+      "submodules": [
+        "4528dac35bf51ca46380e901b2273de1c3b33a03 dynoplan (remotes/origin/tmp-dev)",
+        "4e1fad64b2ffecff0449d920dca332bd2eac4aa1 dynoplan/deps/nigh (heads/master)",
+        "05bafb374e5b00e858d351e2e89d8f4b409f56ab dynoplan/dynobench (remotes/origin/tmp-dev)",
+        "5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json",
+        "8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11",
+        "757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)",
+        "626b66750d361b2760daea64e0b13c0fad028278 k_cbs/K-CBS-Demos (heads/main)",
+        "a30772771cbf491676ca05ec04cd6646b4bad9c5 k_cbs/Kinodynamic-Conflict-Based-Search (heads/main)",
+        "6271574eb8b7123292b7b6b1982d77edab037591 s2m2 (heads/main)"
+      ],
+      "submodules_initialized": false
+    },
+    {
+      "name": "db-LaCAM",
+      "directory": "db-lacam",
+      "origin": "https://github.com/IMRCLab/db-lacam.git",
+      "status": "success",
+      "errors": [],
+      "commit": "91dbf49239179280fc85789509811eac04a3d1a7",
+      "current_branch": "main",
+      "exact_tag": "",
+      "actual_origin": "https://github.com/IMRCLab/db-lacam.git",
+      "license": "UNCONFIRMED",
+      "license_files": [],
+      "readme_files": [
+        "README.md"
+      ],
+      "submodules": [
+        "cb84cf8f7b493f5319287d21390a6419d7d10df7 dynoplan (cb84cf8)",
+        "9f3b1a2095b24f9eb3689282dd7219fe2a48ef8b dynoplan/deps/nigh (9f3b1a2)",
+        "b1a500c1af44a0a10179165980d03d9d82350d27 dynoplan/dynobench (b1a500c)",
+        "5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json (5d27543)",
+        "8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11 (8d08dc6)",
+        "757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)"
+      ],
+      "submodules_initialized": true
+    },
+    {
+      "name": "APG trajectory tracking",
+      "directory": "apg_trajectory_tracking",
+      "origin": "https://github.com/lis-epfl/apg_trajectory_tracking.git",
+      "status": "success",
+      "errors": [],
+      "commit": "76fd27ac08450c4ea3c01cb633a58a892129469c",
+      "current_branch": "main",
+      "exact_tag": "",
+      "actual_origin": "https://github.com/lis-epfl/apg_trajectory_tracking.git",
+      "license": "UNCONFIRMED",
+      "license_files": [],
+      "readme_files": [
+        "README.md"
+      ],
+      "submodules": [],
+      "submodules_initialized": true
+    },
+    {
+      "name": "K-CBS",
+      "directory": "Kinodynamic-Conflict-Based-Search",
+      "origin": "https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git",
+      "status": "failure",
+      "errors": [
+        "directory_missing"
+      ]
+    },
+    {
+      "name": "mapf-visualizer",
+      "directory": "mapf-visualizer",
+      "origin": "https://github.com/Kei18/mapf-visualizer.git",
+      "status": "failure",
+      "errors": [
+        "directory_missing"
+      ]
+    }
+  ]
+}

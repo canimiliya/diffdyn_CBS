@@ -1,0 +1,12 @@
+git.exe : From https://github.com/pybind/pybind11
+At line:3 char:1
++ & git -c http.proxy= -c https.proxy= -c url.https://github.com/.inste ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (From https://github.com/pybind/pybind11:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ * branch            8d08dc64ca300342852ceaa7b1d65fe9f69dab06 -> FETCH_HEAD
+Submodule path 'dynoplan/dynobench/deps/pybind11': checked out '8d08dc64ca300342852ceaa7b1d65fe9f69dab06'
+From https://github.com/quimortiz/dynomotions
+ * branch            757b191827e7fedb11fba2f189b179e176de1956 -> FETCH_HEAD
+Submodule path 'dynoplan/dynomotions': checked out '757b191827e7fedb11fba2f189b179e176de1956'

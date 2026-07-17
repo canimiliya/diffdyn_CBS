@@ -1,0 +1,18 @@
+[K-CBS] round 1 Windows Git
+git.exe : Cloning into 'third_party/Kinodynamic-Conflict-Based-Search'...
+At line:22 char:11
++   $output=& git -c http.proxy=$proxy -c https.proxy=$proxy clone --de ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...ased-Search'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+exit=0
+[mapf-visualizer] round 1 Windows Git
+git.exe : Cloning into 'third_party/mapf-visualizer'...
+At line:22 char:11
++   $output=& git -c http.proxy=$proxy -c https.proxy=$proxy clone --de ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...-visualizer'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+exit=0
+kcbs_success=True
+mapf_success=True

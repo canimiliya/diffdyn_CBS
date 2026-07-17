@@ -1,0 +1,7 @@
+[skip] EECBS already exists and is clean
+[error] db-CBS has local changes; refusing to update
+[error] db-lacam has local changes; refusing to update
+[clone] apg_trajectory_tracking attempt 1/2
+Cloning into '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/apg_trajectory_tracking'...
+[clone] Kinodynamic-Conflict-Based-Search attempt 1/2
+Cloning into '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/Kinodynamic-Conflict-Based-Search'...

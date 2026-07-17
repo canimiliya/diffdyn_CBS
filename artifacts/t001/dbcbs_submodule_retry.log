@@ -1,0 +1,54 @@
+===== before =====
+ 4528dac35bf51ca46380e901b2273de1c3b33a03 dynoplan (remotes/origin/tmp-dev)
+ 4e1fad64b2ffecff0449d920dca332bd2eac4aa1 dynoplan/deps/nigh (heads/master)
+ 05bafb374e5b00e858d351e2e89d8f4b409f56ab dynoplan/dynobench (remotes/origin/tmp-dev)
+-5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json
+-8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11
+ 757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)
+ 626b66750d361b2760daea64e0b13c0fad028278 k_cbs/K-CBS-Demos (heads/main)
+ a30772771cbf491676ca05ec04cd6646b4bad9c5 k_cbs/Kinodynamic-Conflict-Based-Search (heads/main)
+ 6271574eb8b7123292b7b6b1982d77edab037591 s2m2 (heads/main)
+===== .gitmodules urls =====
+submodule.Kinodynamic-Conflict-Based-Search.url git@github.com:IMRCLab/Kinodynamic-Conflict-Based-Search.git
+submodule.k_cbs/K-CBS-Demos.url git@github.com:IMRCLab/K-CBS-Demos.git
+submodule.s2m2.url git@github.com:IMRCLab/s2m2.git
+submodule.dynoplan.url git@github.com:quimortiz/dynoplan.git
+===== sync =====
+Synchronizing submodule url for 'dynoplan'
+Synchronizing submodule url for 'dynoplan/deps/nigh'
+Synchronizing submodule url for 'dynoplan/dynobench'
+Synchronizing submodule url for 'dynoplan/dynobench/deps/json'
+Synchronizing submodule url for 'dynoplan/dynobench/deps/pybind11'
+Synchronizing submodule url for 'dynoplan/dynomotions'
+Synchronizing submodule url for 'k_cbs/K-CBS-Demos'
+Synchronizing submodule url for 'k_cbs/Kinodynamic-Conflict-Based-Search'
+Synchronizing submodule url for 's2m2'
+sync_exit=0
+===== update attempt 1/2 =====
+git.exe : Cloning into 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/json'
+...
+At line:19 char:11
++   $output=& git -C $repo -c http.proxy=$proxy -c https.proxy=$proxy - ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'D...h/deps/json'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Cloning into 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/pybind11'...
+From https://github.com/nlohmann/json
+ * branch            5d2754306d67d1e654a1a34e1d2e74439a9d53b3 -> FETCH_HEAD
+Submodule path 'dynoplan/dynobench/deps/json': checked out '5d2754306d67d1e654a1a34e1d2e74439a9d53b3'
+From https://github.com/pybind/pybind11
+ * branch            8d08dc64ca300342852ceaa7b1d65fe9f69dab06 -> FETCH_HEAD
+Submodule path 'dynoplan/dynobench/deps/pybind11': checked out '8d08dc64ca300342852ceaa7b1d65fe9f69dab06'
+update_exit=0
+===== after =====
+ 4528dac35bf51ca46380e901b2273de1c3b33a03 dynoplan (remotes/origin/tmp-dev)
+ 4e1fad64b2ffecff0449d920dca332bd2eac4aa1 dynoplan/deps/nigh (heads/master)
+ 05bafb374e5b00e858d351e2e89d8f4b409f56ab dynoplan/dynobench (remotes/origin/tmp-dev)
+ 5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json (5d27543)
+ 8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11 (8d08dc6)
+ 757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)
+ 626b66750d361b2760daea64e0b13c0fad028278 k_cbs/K-CBS-Demos (heads/main)
+ a30772771cbf491676ca05ec04cd6646b4bad9c5 k_cbs/Kinodynamic-Conflict-Based-Search (heads/main)
+ 6271574eb8b7123292b7b6b1982d77edab037591 s2m2 (heads/main)
+status_exit=0

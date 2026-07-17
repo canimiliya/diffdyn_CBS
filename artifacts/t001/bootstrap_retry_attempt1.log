@@ -1,0 +1,27 @@
+[skip] EECBS already exists and is clean
+fatal: run_command returned non-zero status for dynoplan/dynobench/deps/json
+.
+fatal: run_command returned non-zero status while recursing in the nested submodules of dynoplan/dynobench
+.
+fatal: run_command returned non-zero status while recursing in the nested submodules of dynoplan
+.
+[error] db-CBS has local changes inside an initialized submodule
+fatal: run_command returned non-zero status for dynoplan/dynobench/deps/pybind11
+.
+fatal: run_command returned non-zero status while recursing in the nested submodules of dynoplan/dynobench
+.
+fatal: run_command returned non-zero status while recursing in the nested submodules of dynoplan
+.
+[error] db-lacam has local changes inside an initialized submodule
+[skip] apg_trajectory_tracking already exists and is clean
+[error] Kinodynamic-Conflict-Based-Search has local changes; refusing to update
+[error] mapf-visualizer has local changes; refusing to update
+EECBS	06ec70585dc4ad73177580a4ef91138335fd4d24	main		https://github.com/Jiaoyang-Li/EECBS.git
+Kinodynamic-Conflict-Based-Search	a30772771cbf491676ca05ec04cd6646b4bad9c5	main		https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git
+apg_trajectory_tracking	76fd27ac08450c4ea3c01cb633a58a892129469c	main		https://github.com/lis-epfl/apg_trajectory_tracking.git
+db-CBS	220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6	main		https://github.com/IMRCLab/db-CBS.git
+db-lacam	91dbf49239179280fc85789509811eac04a3d1a7	main		https://github.com/IMRCLab/db-lacam.git
+mapf-visualizer	22f25eb559c3ae392eb97c18e6fc3129cf30d056	master		https://github.com/Kei18/mapf-visualizer.git
+Third-party commits written to /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/THIRD_PARTY_COMMITS.txt
+Next: inspect every LICENSE and record it in docs/02_OPEN_SOURCE_REUSE_MAP.md.
+[error] 4 repositories failed

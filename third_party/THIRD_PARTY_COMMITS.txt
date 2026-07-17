@@ -1,0 +1,7 @@
+name	commit	branch	tag	origin
+EECBS	06ec70585dc4ad73177580a4ef91138335fd4d24	main		https://github.com/Jiaoyang-Li/EECBS.git
+Kinodynamic-Conflict-Based-Search	a30772771cbf491676ca05ec04cd6646b4bad9c5	main		https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git
+apg_trajectory_tracking	76fd27ac08450c4ea3c01cb633a58a892129469c	main		https://github.com/lis-epfl/apg_trajectory_tracking.git
+db-CBS	220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6	main		https://github.com/IMRCLab/db-CBS.git
+db-lacam	91dbf49239179280fc85789509811eac04a3d1a7	main		https://github.com/IMRCLab/db-lacam.git
+mapf-visualizer	22f25eb559c3ae392eb97c18e6fc3129cf30d056	master		https://github.com/Kei18/mapf-visualizer.git

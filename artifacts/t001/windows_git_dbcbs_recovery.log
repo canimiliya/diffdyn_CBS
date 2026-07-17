@@ -1,0 +1,27 @@
+git.exe : Cloning into 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/json'
+...
+At line:3 char:1
++ & git -c http.proxy= -c https.proxy= -c url.https://github.com/.inste ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'D...h/deps/json'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+fatal: unable to access 'https://github.com/nlohmann/json/': Recv failure: Connection was reset
+fatal: clone of 'https://github.com/nlohmann/json' into submodule path 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/
+third_party/db-CBS/dynoplan/dynobench/deps/json' failed
+Failed to clone 'deps/json'. Retry scheduled
+Cloning into 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/pybind11'...
+fatal: unable to access 'https://github.com/pybind/pybind11/': Failed to connect to github.com port 443 after 21071 ms:
+ Could not connect to server
+fatal: clone of 'https://github.com/pybind/pybind11' into submodule path 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starte
+r/third_party/db-CBS/dynoplan/dynobench/deps/pybind11' failed
+Failed to clone 'deps/pybind11'. Retry scheduled
+Cloning into 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/dynobench/deps/json'...
+fatal: unable to access 'https://github.com/nlohmann/json/': Failed to connect to github.com port 443 after 21120 ms: C
+ould not connect to server
+fatal: clone of 'https://github.com/nlohmann/json' into submodule path 'D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/
+third_party/db-CBS/dynoplan/dynobench/deps/json' failed
+Failed to clone 'deps/json' a second time, aborting
+fatal: Failed to recurse into submodule path 'dynoplan/dynobench'
+Submodule path 'dynoplan/dynomotions': checked out '757b191827e7fedb11fba2f189b179e176de1956'
+fatal: Failed to recurse into submodule path 'dynoplan'

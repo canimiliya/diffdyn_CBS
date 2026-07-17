@@ -1,0 +1,15 @@
+
+
+ComputerName            : github.com
+RemoteAddress           : 20.205.243.166
+RemotePort              : 443
+NameResolutionResults   : 20.205.243.166
+MatchingIPsecRules      :
+NetworkIsolationContext : Internet
+IsAdmin                 : False
+InterfaceAlias          : WLAN
+SourceAddress           : 192.168.10.62
+NetRoute (NextHop)      : 192.168.10.1
+PingSucceeded           : True
+PingReplyDetails (RTT)  : 240 ms
+TcpTestSucceeded        : False

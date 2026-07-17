@@ -1,0 +1,36 @@
+T001 retry network diagnostic
+captured_at=2026-07-17
+
+===== DNS and TCP =====
+Resolve-DnsName github.com: 20.205.243.166
+Test-NetConnection github.com -Port 443: TcpTestSucceeded=True
+
+===== Proxy configuration (credentials redacted) =====
+git_global_http=http://127.0.0.1:7897
+git_global_https=http://127.0.0.1:7897
+git_system_http=<unset>
+git_system_https=<unset>
+env_HTTP_PROXY=http://127.0.0.1:7890
+env_HTTPS_PROXY=http://127.0.0.1:7890
+env_ALL_PROXY=<unset>
+
+===== Configured-path diagnostics =====
+Windows Git via global port 7897, aria K-CBS: exit=128, connection refused
+Windows Git via global port 7897, Jiaoyang MAPF-Visualizer: exit=128, connection refused
+Windows curl via environment port 7890: exit=0, HTTP 200
+WSL Git direct, aria K-CBS: exit=0, HEAD=e51b5c729ba5bbbbd4d0f6cb10575bdc6cda69d4
+WSL Git direct, Jiaoyang MAPF-Visualizer: exit=124, timeout
+WSL curl direct: exit=0, HTTP 200
+
+===== Corrected per-command proxy 127.0.0.1:7890 =====
+aria-systems-group/Kinodynamic-Conflict-Based-Search: exit=0, HEAD=e51b5c729ba5bbbbd4d0f6cb10575bdc6cda69d4
+IMRCLab/Kinodynamic-Conflict-Based-Search: exit=0, HEAD=a30772771cbf491676ca05ec04cd6646b4bad9c5
+Jiaoyang-Li/MAPF-Visualizer: exit=128, repository not found
+Kei18/mapf-visualizer: exit=0, HEAD=22f25eb559c3ae392eb97c18e6fc3129cf30d056
+curl https://github.com: exit=0, HTTP 200
+
+===== Source decision =====
+The project script and docs lock K-CBS to IMRCLab at a30772771cbf491676ca05ec04cd6646b4bad9c5.
+The aria repository has a different HEAD and was not substituted.
+The Jiaoyang MAPF-Visualizer repository does not exist; the project-locked Kei18 repository was retained.
+No proxy credentials, access tokens, response cookies, or authorization headers are stored.

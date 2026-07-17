@@ -1,0 +1,13 @@
+rebuild_index_and_worktree=third_party/db-CBS/k_cbs/K-CBS-Demos deleted_index_entries=19
+rebuild_index_and_worktree=third_party/db-CBS/k_cbs/Kinodynamic-Conflict-Based-Search deleted_index_entries=944
+rebuild_index_and_worktree=third_party/db-CBS/s2m2 deleted_index_entries=44
+===== submodule status after rebuild =====
+ 4528dac35bf51ca46380e901b2273de1c3b33a03 dynoplan (remotes/origin/tmp-dev)
+ 4e1fad64b2ffecff0449d920dca332bd2eac4aa1 dynoplan/deps/nigh (heads/master)
+ 05bafb374e5b00e858d351e2e89d8f4b409f56ab dynoplan/dynobench (remotes/origin/tmp-dev)
+ 5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json (5d27543)
+ 8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11 (8d08dc6)
+ 757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)
+ 626b66750d361b2760daea64e0b13c0fad028278 k_cbs/K-CBS-Demos (heads/main)
+ a30772771cbf491676ca05ec04cd6646b4bad9c5 k_cbs/Kinodynamic-Conflict-Based-Search (heads/main)
+ 6271574eb8b7123292b7b6b1982d77edab037591 s2m2 (heads/main)

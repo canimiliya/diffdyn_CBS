@@ -1,0 +1,38 @@
+git.exe : Cloning into 'third_party/Kinodynamic-Conflict-Based-Search'...
+At line:15 char:5
++     & git -c http.proxy= -c https.proxy= clone --depth 1 $Url $Path
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...ased-Search'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+fatal: unable to access 'https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git/': Failed to connect to githu
+b.com port 443 after 21083 ms: Could not connect to server
+git.exe : Cloning into 'third_party/Kinodynamic-Conflict-Based-Search'...
+At line:15 char:5
++     & git -c http.proxy= -c https.proxy= clone --depth 1 $Url $Path
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...ased-Search'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+fatal: unable to access 'https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git/': Failed to connect to githu
+b.com port 443 after 21192 ms: Could not connect to server
+git.exe : Cloning into 'third_party/mapf-visualizer'...
+At line:15 char:5
++     & git -c http.proxy= -c https.proxy= clone --depth 1 $Url $Path
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...-visualizer'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+fatal: unable to access 'https://github.com/Kei18/mapf-visualizer.git/': Failed to connect to github.com port 443 after
+ 21072 ms: Could not connect to server
+git.exe : Cloning into 'third_party/mapf-visualizer'...
+At line:15 char:5
++     & git -c http.proxy= -c https.proxy= clone --depth 1 $Url $Path
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 't...-visualizer'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+fatal: unable to access 'https://github.com/Kei18/mapf-visualizer.git/': Failed to connect to github.com port 443 after
+ 21094 ms: Could not connect to server
+kcbs_success=[clone] third_party/Kinodynamic-Conflict-Based-Search attempt 1/2 [clone] third_party/Kinodynamic-Conflict-Based-Search attempt 2/2 False
+mapf_visualizer_success=[clone] third_party/mapf-visualizer attempt 1/2 [clone] third_party/mapf-visualizer attempt 2/2 False

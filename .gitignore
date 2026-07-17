@@ -7,3 +7,8 @@ __pycache__/
 
 runs/*
 !runs/.gitkeep
+
+third_party/*
+!third_party/README.md
+!third_party/THIRD_PARTY_COMMITS.txt
+!third_party/THIRD_PARTY_MANIFEST.json

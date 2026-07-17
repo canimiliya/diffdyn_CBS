@@ -1,0 +1,16 @@
+git.exe : fatal: unable to access 'https://github.com/pybind/pybind11/': Failed to connect to github.com port 443 via 1
+27.0.0.1 after 2083 ms: Could not connect to server
+At line:3 char:1
++ & git -c url.https://github.com/.insteadOf=git@github.com: -c url.htt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Unable to fetch in submodule path 'dynoplan/dynobench/deps/pybind11'; trying to directly fetch 8d08dc64ca300342852ceaa7
+b1d65fe9f69dab06:
+fatal: unable to access 'https://github.com/pybind/pybind11/': Failed to connect to github.com port 443 via 127.0.0.1 a
+fter 2039 ms: Could not connect to server
+fatal: Fetched in submodule path 'dynoplan/dynobench/deps/pybind11', but it did not contain 8d08dc64ca300342852ceaa7b1d
+65fe9f69dab06. Direct fetching of that commit failed.
+fatal: Failed to recurse into submodule path 'dynoplan/dynobench'
+fatal: Failed to recurse into submodule path 'dynoplan'

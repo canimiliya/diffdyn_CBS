@@ -1,0 +1,5 @@
+# Run from the repository root
+bash -n scripts/bootstrap_third_party.sh
+bash scripts/bootstrap_third_party.sh
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe scripts/verify_third_party.py --output third_party/THIRD_PARTY_MANIFEST.json
