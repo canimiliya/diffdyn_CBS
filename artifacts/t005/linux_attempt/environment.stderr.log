@@ -1,0 +1,23 @@
+﻿wsl : $pattern
+At line:18 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/environment ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($pattern:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  find $prefix -iname $pattern -print
+done
+pkg-config --modversion yaml-cpp fcl ompl: -c: line 11: syntax error: unexpected end of file
+wsl : bash: line 1: which: command not found
+At line:2 char:1
++ wsl -e bash -lc "export PATH=/home/xianyang/.t005-mamba-home/env/bin: ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (bash: line 1: which: command not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+bash: line 1: which: command not found
+bash: line 1: find: command not found
+bash: line 1: find: command not found
+bash: line 1: find: command not found
+bash: line 1: find: command not found
+/usr/bin/env: ‘bash’: No such file or directory

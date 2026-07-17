@@ -2,7 +2,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T004 已完成；T005 因外部 C++ 依赖阻塞，尚未通过）`
+`G0：项目与第三方代码初始化（T004 已完成；T005 已建立 Linux 隔离依赖环境但仍受 Crocoddyl 阻塞，尚未通过）`
 
 ## 最近一次成功命令
 
@@ -23,9 +23,9 @@
 
 ## 当前阻塞
 
-- T005 已真实尝试 db-CBS 和 db-LaCAM 的官方外置 CMake 配置。两者均识别到 Boost 1.91.0，随后在 `find_package(Eigen3 REQUIRED)` 缺少 `Eigen3Config.cmake` 时退出；尚未生成 planner 二进制，不能伪造运行结果。
-- db-LaCAM README 的 standalone 路径还要求针对实例修改配置并取消注释第三方 `src/run_dblacam.cpp`；这与第三方源码只读约束冲突，未执行。
-- 未安装或改动系统级 Eigen3、yaml-cpp、FCL、OMPL、octomap、LZ4；继续需要项目隔离且 ABI 兼容的依赖前缀，或具备这些依赖的 Ubuntu 22.04 环境。
+- Windows MSYS2 的历史失败仍保留：db-CBS 与 db-LaCAM 在缺少 Eigen3 时退出。
+- 本轮 WSL Ubuntu 24.04 用户级 conda-forge 前缀已实际建立，使用 GCC 14.3.0、CMake 4.4.0，并定位到 Eigen、Boost、yaml-cpp、FCL、OMPL、OctoMap、libccd、LZ4 的同一 Linux ABI 包。
+- db-CBS 与 db-LaCAM 的官方外置 CMake 均已越过 Eigen3，随后在 `dynoplan/CMakeLists.txt` 无条件 `find_package(crocoddyl REQUIRED)` 时退出。Crocoddyl 与本次 FCL/OMPL 所需 Boost 版本在该 channel 中无可解组合；未混用 ABI、安装系统包或修改第三方 CMake。
 
 ## T005 阶段性证据
 
@@ -35,6 +35,7 @@
 - 自动校验：`scripts/verify_t005_kinodynamic_reproduction.py` 与 `tests/test_t005_kinodynamic_reproduction.py`；其验证已保存的阻塞证据、锁定 SHA、MIT 许可证、日志路径和第三方工作区清洁性，不把阻塞状态误报为成功。
 - 命令、环境、依赖清单和测试输出：`artifacts/t005/`。
 - T005 仍未完成，G0 仍未通过；本轮未启动 T100 或后续任务。
+- 新增 Linux 尝试日志：`artifacts/t005/linux_attempt/` 与 `artifacts/reproduction/kinodynamic/attempts/linux_db_cbs/`、`attempts/linux_db_lacam/`。
 
 ## T004 证据
 

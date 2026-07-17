@@ -8,3 +8,11 @@
 - 因官方二进制未生成，未运行 planner，也没有结果文件、求解指标或成功退出码。不得将本记录解释为 kinodynamic planner 的成功复现。
 - 未修改任何 `third_party/` 文件、场景、CMake 文件或子模块；未执行 `git reset --hard`、`git clean`、删除操作或网络下载。
 - 继续所需条件：提供一个项目隔离、与 MSYS2 UCRT ABI 兼容的 Eigen3、yaml-cpp、FCL、OMPL、octomap、LZ4 依赖前缀，或提供已具备这些依赖的 Ubuntu 22.04 构建环境；随后在外置构建目录重新执行本任务的官方 CMake 和 planner 命令。
+
+## WSL Linux 隔离依赖尝试
+
+- WSL Ubuntu 24.04.4 LTS 中建立了用户级 conda-forge 前缀 `/home/xianyang/.t005-mamba-home/env`，未使用 `sudo`、apt 或 Windows Conda C++ 库。
+- 同一前缀的编译器为 conda-forge GCC 14.3.0，CMake 4.4.0；实际找到 Eigen 5.0.1、Boost 1.74.0、yaml-cpp 0.8.0、FCL 0.7.0、OMPL 1.5.2、OctoMap、libccd 和 LZ4 的一致 Linux 包。
+- db-CBS 与 db-LaCAM 的官方 CMake 均已越过原 Windows 的 Eigen3 错误，在各自 `dynoplan/CMakeLists.txt` 的 `find_package(crocoddyl REQUIRED)` 处退出。原始 Linux 尝试分别保存在 `attempts/linux_db_cbs/` 和 `attempts/linux_db_lacam/`。
+- 对同一 conda-forge channel 的依赖求解表明 Crocoddyl 需要新 Boost 版本，而本次 FCL/OMPL 组合要求 Boost 1.74；没有引入跨 ABI 预编译库，也没有通过修改第三方 CMake 绕过该要求。
+- 因此仍未进行 build 或真实 planner 运行，T005 仍未完成。后续只能提供与该锁定源码兼容的 Crocoddyl 全套 Linux 前缀，或在官方支持的完整 Ubuntu 22.04/robotpkg 环境中重试。

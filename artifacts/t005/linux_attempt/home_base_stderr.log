@@ -1,0 +1,18 @@
+﻿wsl : error    libmamba Could not set lock (Resource temporarily unavailable)
+At line:8 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/home_base_s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error    libmam...ly unavailable):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning  libmamba Cannot lock '/home/xianyang/.mamba/pkgs'
+    Waiting for other mamba process to finish
+wsl : error    libmamba Could not set lock (Resource temporarily unavailable)
+At line:7 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/home_base_s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error    libmam...ly unavailable):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning  libmamba Cannot lock '/home/xianyang/.mamba/pkgs'
+    Waiting for other mamba process to finish

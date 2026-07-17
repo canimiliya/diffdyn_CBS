@@ -1,0 +1,31 @@
+﻿set -euo pipefail; mkdir -p '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba'; cd '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba'; HTTP_PROXY=http://127.0.0.1:7890 HTTPS_PROXY=http://127.0.0.1:7890 ALL_PROXY=http://127.0.0.1:7890 curl -fL --connect-timeout 20 --retry 1 'https://micro.mamba.pm/api/micromamba/linux-64/latest' -o micromamba.tar.bz2; tar -xjf micromamba.tar.bz2 --strip-components=1 bin/micromamba; ./micromamba --version
+set -euo pipefail; echo 'nameserver:'; grep nameserver /etc/resolv.conf || true; echo 'direct-curl:'; env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY curl -I --connect-timeout 20 https://micro.mamba.pm/api/micromamba/linux-64/latest
+set -euo pipefail; cd '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba'; env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY curl -fL --connect-timeout 20 --retry 1 'https://micro.mamba.pm/api/micromamba/linux-64/latest' -o micromamba.tar.bz2; tar -xjf micromamba.tar.bz2 --strip-components=1 bin/micromamba; ./micromamba --version
+set -euo pipefail; cd '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter'; export MAMBA_ROOT_PREFIX='/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/mamba_root'; '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba' create -y -p '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/.conda-t005-linux' -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 python=3.12
+set -euo pipefail; cd '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter'; export MAMBA_ROOT_PREFIX='/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/mamba_root'; '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba' create -y -p '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/.conda-t005-linux' -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 python=3.12
+set -euo pipefail; export MAMBA_ROOT_PREFIX=\C:\Users\z_xia/.mamba-t005; nohup '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba' create -y -p \C:\Users\z_xia/.conda-t005-linux -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 crocoddyl python=3.12 > '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/home_env_stdout.log' 2> '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/home_env_stderr.log' < /dev/null & echo \$!
+set -euo pipefail
+export MAMBA_ROOT_PREFIX="$HOME/.mamba-t005"
+"/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba" create -y -p "$HOME/.conda-t005-linux" -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 crocoddyl python=3.12
+set -euo pipefail
+export MAMBA_ROOT_PREFIX="$HOME/.mamba-t005"
+"/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba" create -y -p "$HOME/.conda-t005-linux-base" -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 python=3.12
+set -euo pipefail
+"/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba" --root-prefix /home/xianyang/.mamba-t005b create -y -p /home/xianyang/.conda-t005-linux-base -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 python=3.12
+set -euo pipefail
+export HOME=/home/xianyang/.t005-mamba-home
+mkdir -p "$HOME"
+"/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/micromamba/micromamba" create -y -p "$HOME/env" -c conda-forge --strict-channel-priority cmake ninja pkg-config compilers eigen yaml-cpp fcl ompl octomap libccd boost-cpp lz4 python=3.12
+set -euo pipefail
+prefix=/home/xianyang/.t005-mamba-home/env
+export PATH="$prefix/bin:$PATH"
+echo "CONDA_PREFIX=$prefix"
+which cmake
+cmake --version
+which x86_64-conda-linux-gnu-c++
+x86_64-conda-linux-gnu-c++ --version
+for pattern in Eigen3Config.cmake eigen3-config.cmake yaml-cpp-config.cmake fcl-config.cmake FCLConfig.cmake omplConfig.cmake OMPLConfig.cmake; do
+  echo "### $pattern"
+  find "$prefix" -iname "$pattern" -print
+done
+pkg-config --modversion yaml-cpp fcl ompl

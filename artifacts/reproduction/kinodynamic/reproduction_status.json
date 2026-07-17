@@ -1,7 +1,24 @@
 {
   "task": "T005",
+  "task_id": "T005",
   "outcome": "blocked",
-  "blocking_reason": "Windows MSYS2 UCRT 环境只安装了 Boost；db-CBS 与 db-LaCAM 的官方 CMake 配置均在必需的 Eigen3 CMake 包查找阶段失败。官方 README 指明其测试环境为 Ubuntu 22.04，且还要求 YAML-CPP、FCL、OMPL 等依赖。未修改第三方源码、CMake 或系统级依赖，故无法安全继续到真实 planner 运行。",
+  "status": "blocked",
+  "blocking_reason": "本轮已在 WSL Ubuntu 24.04 的用户级 conda-forge Linux 环境中建立一致的 CMake、GCC、Eigen、Boost、yaml-cpp、FCL、OMPL、OctoMap、libccd 与 LZ4 依赖前缀。db-CBS 与 db-LaCAM 官方 CMake 均越过旧的 Eigen3 阻塞，随后在各自 dynoplan 子目录无条件查找 crocoddyl 时失败。Crocoddyl 与该 FCL/OMPL 依赖集合在同一 conda-forge Linux ABI 中无可解版本组合；未混用 ABI、未修改第三方源码或 CMake，故尚不能生成真实 planner 二进制。",
+  "linux_isolated_environment": {
+    "platform": "WSL Ubuntu 24.04.4 LTS",
+    "prefix": "/home/xianyang/.t005-mamba-home/env",
+    "compiler": "conda-forge GCC 14.3.0",
+    "cmake_version": "4.4.0",
+    "dependencies": {
+      "eigen": "5.0.1",
+      "boost": "1.74.0",
+      "yaml-cpp": "0.8.0",
+      "fcl": "0.7.0",
+      "ompl": "1.5.2"
+    },
+    "environment_log": "artifacts/t005/linux_attempt/environment.txt",
+    "dependency_log": "artifacts/t005/linux_attempt/dependency_stdout.log"
+  },
   "attempts": [
     {
       "planner": "db-CBS",
@@ -16,6 +33,36 @@
       "run_exit_code": null,
       "stdout_log": "artifacts/reproduction/kinodynamic/db_cbs_stdout.log",
       "stderr_log": "artifacts/reproduction/kinodynamic/db_cbs_stderr.log",
+      "result_file": null
+    },
+    {
+      "planner": "db-CBS",
+      "repository": "https://github.com/IMRCLab/db-CBS.git",
+      "commit": "220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6",
+      "license": "MIT",
+      "license_file": "third_party/db-CBS/LICENSE.txt",
+      "official_example": "third_party/db-CBS/example/swap2_demo.yaml (2-robot double_integrator_0)",
+      "command": "cmake -S /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS -B /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/db_cbs_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/home/xianyang/.t005-mamba-home/env",
+      "configure_exit_code": 1,
+      "build_exit_code": null,
+      "run_exit_code": null,
+      "stdout_log": "artifacts/reproduction/kinodynamic/attempts/linux_db_cbs/configure_stdout.log",
+      "stderr_log": "artifacts/reproduction/kinodynamic/attempts/linux_db_cbs/configure_stderr.log",
+      "result_file": null
+    },
+    {
+      "planner": "db-LaCAM",
+      "repository": "https://github.com/IMRCLab/db-lacam.git",
+      "commit": "91dbf49239179280fc85789509811eac04a3d1a7",
+      "license": "MIT",
+      "license_file": "third_party/db-lacam/LICENSE.txt",
+      "official_example": "third_party/db-lacam/example/alcove-unicycle.yaml (official 2D visualization example)",
+      "command": "cmake -S /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-lacam -B /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/db_lacam_build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/home/xianyang/.t005-mamba-home/env",
+      "configure_exit_code": 1,
+      "build_exit_code": null,
+      "run_exit_code": null,
+      "stdout_log": "artifacts/reproduction/kinodynamic/attempts/linux_db_lacam/configure_stdout.log",
+      "stderr_log": "artifacts/reproduction/kinodynamic/attempts/linux_db_lacam/configure_stderr.log",
       "result_file": null
     },
     {

@@ -1,0 +1,58 @@
+﻿wsl :   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+At line:5 char:1
++ wsl -e bash -lc $command 1> artifacts/t005/linux_attempt/dependency_s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  % Total    % ...  Time  Current:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (7) Failed to connect to 127.0.0.1 port 7890 after 0 ms: Couldn't connect to server
+wsl :   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+At line:5 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/dependency_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  % Total    % ...  Time  Current:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+  0    31    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+wsl :   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+At line:5 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/dependency_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  % Total    % ...  Time  Current:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+100  4011    0  4011    0     0   1464      0 --:--:--  0:00:02 --:--:--  5263
+
+  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+  0 6720k    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
+  4 6720k    4  290k    0     0  60169      0  0:01:54  0:00:04  0:01:50  140k
+ 26 6720k   26 1752k    0     0   292k      0  0:00:22  0:00:05  0:00:17  562k
+ 79 6720k   79 5318k    0     0   767k      0  0:00:08  0:00:06  0:00:02 1309k
+ 97 6720k   97 6582k    0     0   832k      0  0:00:08  0:00:07  0:00:01 1305k
+100 6720k  100 6720k    0     0   846k      0  0:00:07  0:00:07 --:--:-- 1655k
+wsl : error    libmamba Could not set lock (Resource temporarily unavailable)
+At line:5 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/dependency_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error    libmam...ly unavailable):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+warning  libmamba Cannot lock '/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/linux_attempt/mamba_ro
+ot/pkgs'
+    Waiting for other mamba process to finish

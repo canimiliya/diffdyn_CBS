@@ -1,6 +1,7 @@
 .venv/
 .venv-apg/
 .venv-apg-runtime/
+.conda-t005-linux/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -19,3 +20,6 @@ third_party/*
 artifacts/t002/*_build/
 artifacts/t002/eecbs_help_t003.log
 artifacts/t005/*_build/
+artifacts/t005/linux_attempt/micromamba/
+artifacts/t005/linux_attempt/mamba_root/
+artifacts/t005/linux_attempt/*_build/

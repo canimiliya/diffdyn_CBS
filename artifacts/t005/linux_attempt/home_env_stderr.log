@@ -1,0 +1,110 @@
+﻿wsl : error    libmamba Could not solve for environment specs
+At line:9 char:1
++ wsl -e bash -lc $command 1>> artifacts/t005/linux_attempt/home_env_st ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error    libmam...vironment specs:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    The following packages are incompatible
+    ├─ boost-cpp =* * is installable with the potential options
+    │  ├─ boost-cpp [1.63.0|1.64.0|...|1.85.0], which can be installed;
+    │  ├─ boost-cpp 1.82.0 would require
+    │  │  └─ libboost-devel ==1.82.0 h00ab1b0_2, which requires
+    │  │     └─ libboost-headers ==1.82.0 ha770c72_2, which can be installed;
+    │  ├─ boost-cpp 1.78.0 conflicts with any installable versions previously reported;
+    │  ├─ boost-cpp 1.75.0 conflicts with any installable versions previously reported;
+    │  ├─ boost-cpp 1.74.0 conflicts with any installable versions previously reported;
+    │  └─ boost-cpp 1.72.0 conflicts with any installable versions previously reported;
+    ├─ crocoddyl =* * is not installable because there are no viable options
+    │  ├─ crocoddyl [2.1.0|2.2.0|...|3.2.1] would require
+    │  │  └─ libboost [>=1.86.0,<1.87.0a0 *|>=1.88.0,<1.89.0a0 *|>=1.90.0,<1.91.0a0 *], which requires
+    │  │     └─ boost-cpp <0.0a0 *, which conflicts with any installable versions previously reported;
+    │  ├─ crocoddyl 2.1.0 would require
+    │  │  ├─ libboost >=1.84.0,<1.85.0a0 *, which requires
+    │  │  │  └─ boost-cpp =1.84.0 *, which conflicts with any installable versions previously reported;
+    │  │  └─ pinocchio >=3.1.0,<3.1.1.0a0 * but there are no viable options
+    │  │     ├─ pinocchio [2.7.0|2.7.1|3.0.0|3.1.0] would require
+    │  │     │  ├─ hpp-fcl >=2.4.4,<2.4.5.0a0 * with the potential options
+    │  │     │  │  ├─ hpp-fcl 2.4.4 would require
+    │  │     │  │  │  ├─ assimp >=5.4.1,<5.4.2.0a0 *, which requires
+    │  │     │  │  │  │  └─ libboost >=1.84.0,<1.85.0a0 *, which cannot be installed (as previously explained);
+    │  │     │  │  │  └─ octomap >=1.9.8,<1.10.0a0 *, which can be installed;
+    │  │     │  │  ├─ hpp-fcl [2.4.0|2.4.1|2.4.4] would require
+    │  │     │  │  │  └─ octomap >=1.9.8,<1.10.0a0 *, which can be installed;
+    │  │     │  │  └─ hpp-fcl 2.4.4 would require
+    │  │     │  │     ├─ libboost >=1.82.0,<1.83.0a0 *, which requires
+    │  │     │  │     │  └─ boost-cpp =1.82.0 *, which conflicts with any installable versions previously reported;
+    │  │     │  │     └─ octomap >=1.9.8,<1.10.0a0 *, which can be installed;
+    │  │     │  └─ libboost [>=1.82.0,<1.83.0a0 *|>=1.84.0,<1.85.0a0 *], which cannot be installed (as previously expla
+ined);
+    │  │     └─ pinocchio 3.1.0 would require
+    │  │        └─ libboost >=1.86.0,<1.87.0a0 *, which cannot be installed (as previously explained);
+    │  ├─ crocoddyl 2.1.0 would require
+    │  │  ├─ libboost >=1.84.0,<1.85.0a0 *, which cannot be installed (as previously explained);
+    │  │  └─ pinocchio [>=2.7.1,<2.7.2.0a0 *|>=3.0.0,<3.0.1.0a0 *], which cannot be installed (as previously explained)
+;
+    │  └─ crocoddyl [2.0.0|2.0.2] would require
+    │     ├─ eigenpy [>=3.1.4,<3.1.5.0a0 *|>=3.2.0,<3.2.1.0a0 *|>=3.3.0,<3.3.1.0a0 *|>=3.5.0,<3.5.1.0a0 *], which requi
+res
+    │     │  └─ libboost-python-devel =* * but there are no viable options
+    │     │     ├─ libboost-python-devel [1.86.0|1.87.0|...|1.91.0] would require
+    │     │     │  └─ libboost-devel [==1.86.0 h00ab1b0_0|==1.86.0 h00ab1b0_1|...|==1.91.0 hfcd1e18_0], which requires
+    │     │     │     └─ boost-cpp <0.0a0 *, which conflicts with any installable versions previously reported;
+    │     │     ├─ libboost-python-devel 1.85.0 would require
+    │     │     │  └─ libboost-devel [==1.85.0 h00ab1b0_0|==1.85.0 h00ab1b0_1|==1.85.0 h00ab1b0_2|==1.85.0 h00ab1b0_3|=
+=1.85.0 h00ab1b0_4], which requires
+    │     │     │     └─ boost-cpp =1.85.0 *, which conflicts with any installable versions previously reported;
+    │     │     ├─ libboost-python-devel 1.84.0 would require
+    │     │     │  └─ libboost-devel [==1.84.0 h00ab1b0_0|==1.84.0 h00ab1b0_1|...|==1.84.0 h1a2810e_7], which requires
+    │     │     │     └─ boost-cpp =1.84.0 *, which conflicts with any installable versions previously reported;
+    │     │     ├─ libboost-python-devel 1.83.0 would require
+    │     │     │  └─ libboost-devel ==1.83.0 h00ab1b0_0, which requires
+    │     │     │     └─ boost-cpp =1.83.0 *, which conflicts with any installable versions previously reported;
+    │     │     ├─ libboost-python-devel 1.82.0 would require
+    │     │     │  └─ libboost-devel ==1.82.0 h00ab1b0_6, which conflicts with any installable versions previously repo
+rted;
+    │     │     ├─ libboost-python-devel 1.82.0 would require
+    │     │     │  └─ libboost-devel ==1.82.0 h00ab1b0_5, which conflicts with any installable versions previously repo
+rted;
+    │     │     ├─ libboost-python-devel 1.82.0 would require
+    │     │     │  └─ libboost-devel ==1.82.0 h00ab1b0_4, which conflicts with any installable versions previously repo
+rted;
+    │     │     └─ libboost-python-devel 1.82.0 would require
+    │     │        └─ libboost-headers ==1.82.0 ha770c72_3, which conflicts with any installable versions previously re
+ported;
+    │     ├─ libboost >=1.82.0,<1.83.0a0 *, which cannot be installed (as previously explained);
+    │     └─ pinocchio [>=2.6.21,<2.6.22.0a0 *|>=2.7.0,<2.7.1.0a0 *] with the potential options
+    │        ├─ pinocchio [2.7.0|2.7.1|3.0.0|3.1.0], which cannot be installed (as previously explained);
+    │        ├─ pinocchio 2.7.0 would require
+    │        │  ├─ hpp-fcl >=2.4.1,<2.4.2.0a0 *, which can be installed (as previously explained);
+    │        │  └─ libboost >=1.82.0,<1.83.0a0 *, which cannot be installed (as previously explained);
+    │        └─ pinocchio 2.6.21 would require
+    │           └─ hpp-fcl >=2.4.0,<2.4.1.0a0 *, which can be installed (as previously explained);
+    ├─ fcl =* * is installable with the potential options
+    │  ├─ fcl 0.7.0 would require
+    │  │  └─ octomap >=1.10.0,<1.11.0a0 *, which conflicts with any installable versions previously reported;
+    │  ├─ fcl 0.7.0 would require
+    │  │  └─ libccd-double >=2.1,<2.2.0a0 *, which requires
+    │  │     └─ libccd <1 *, which can be installed;
+    │  ├─ fcl 0.7.0 would require
+    │  │  └─ boost-cpp >=1.78.0,<1.78.1.0a0 *, which conflicts with any installable versions previously reported;
+    │  ├─ fcl [0.6.1|0.7.0] would require
+    │  │  └─ boost-cpp >=1.74.0,<1.74.1.0a0 *, which conflicts with any installable versions previously reported;
+    │  └─ fcl [0.6.0|0.6.1] would require
+    │     └─ boost-cpp >=1.72.0,<1.72.1.0a0 *, which conflicts with any installable versions previously reported;
+    ├─ libccd =* * is not installable because it conflicts with any installable versions previously reported;
+    └─ ompl =* * is not installable because there are no viable options
+       ├─ ompl [1.6.0|1.7.0] would require
+       │  └─ libboost [>=1.86.0,<1.87.0a0 *|>=1.88.0,<1.89.0a0 *|>=1.90.0,<1.91.0a0 *], which cannot be installed (as p
+reviously explained);
+       ├─ ompl 1.6.0 would require
+       │  └─ libboost >=1.84.0,<1.85.0a0 *, which cannot be installed (as previously explained);
+       ├─ ompl [1.5.2|1.6.0] would require
+       │  └─ libboost >=1.82.0,<1.83.0a0 *, which cannot be installed (as previously explained);
+       ├─ ompl [1.4.2|1.5.2] would require
+       │  └─ boost-cpp >=1.74.0,<1.74.1.0a0 *, which conflicts with any installable versions previously reported;
+       ├─ ompl [1.5.0|1.5.2] would require
+       │  └─ boost-cpp >=1.75.0,<1.75.1.0a0 *, which conflicts with any installable versions previously reported;
+       └─ ompl 1.4.2 would require
+          └─ boost-cpp >=1.72.0,<1.72.1.0a0 *, which conflicts with any installable versions previously reported.
+critical libmamba Could not solve for environment specs
