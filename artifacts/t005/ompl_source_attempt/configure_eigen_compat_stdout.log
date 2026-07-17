@@ -12,12 +12,12 @@
 --   Found flann, version 1.9.1
 -- Checking for module 'libspot'
 --   No package 'libspot' found
--- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS) 
--- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS)
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE)
 -- Found PY_numpy: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy
--- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS) 
--- Could NOT find PY_pygccxml (missing: PY_PYGCCXML) 
--- Could NOT find castxml (missing: CASTXML) 
+-- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS)
+-- Could NOT find PY_pygccxml (missing: PY_PYGCCXML)
+-- Could NOT find castxml (missing: CASTXML)
 -- The following features have been enabled:
 
  * OMPL_VERSIONED_INSTALL, Whether to install header files in

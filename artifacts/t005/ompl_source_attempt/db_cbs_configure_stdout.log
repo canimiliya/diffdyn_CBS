@@ -31,7 +31,7 @@
 -- Found Boost: /home/xianyang/.t005-mamba-home/env-crocoddyl/include (found version "1.74.0") found components: filesystem serialization system
 -- eigenpy FOUND. eigenpy at /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libeigenpy.so
 -- Found Python3: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/python (found version "3.7.12") found components: Interpreter Development.Module NumPy
--- PythonLibraryDirs: 
+-- PythonLibraryDirs:
 -- PythonLibVersionString: 3.7.12
 -- Python site lib: lib/python3.7/site-packages
 -- Python include dirs: /home/xianyang/.t005-mamba-home/env-crocoddyl/include/python3.7m
@@ -48,8 +48,8 @@
 -- C++ standard sufficient: Minimal required 11, currently defined: 17
 -- C++ standard sufficient: Minimal required 11, currently defined: 17
 -- C++ standard sufficient: Minimal required 11, currently defined: 17
--- C++ standard sufficient: Minimal required 11, currently defined: 
--- CROCO_VERSION: 
+-- C++ standard sufficient: Minimal required 11, currently defined:
+-- CROCO_VERSION:
 -- FCL_INCLUDE_DIRS: /home/xianyang/.t005-mamba-home/env-crocoddyl/include
 -- FCL_LIBRARIES: fcl
 -- FCL_VERSION: 0.7.0
@@ -68,12 +68,12 @@
 --   Found flann, version 1.9.1
 -- Checking for module 'libspot'
 --   No package 'libspot' found
--- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS) 
--- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Could NOT find spot (missing: SPOT_LIBRARIES SPOT_INCLUDE_DIRS)
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE)
 -- Found PY_numpy: /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/python3.7/site-packages/numpy
--- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS) 
--- Could NOT find PY_pygccxml (missing: PY_PYGCCXML) 
--- Could NOT find castxml (missing: CASTXML) 
+-- Could NOT find PY_pyplusplus (missing: PY_PYPLUSPLUS)
+-- Could NOT find PY_pygccxml (missing: PY_PYGCCXML)
+-- Could NOT find castxml (missing: CASTXML)
 -- Checking for module 'yaml-cpp'
 --   Found yaml-cpp, version 0.8.0
 -- Found yaml-cpp: yaml-cpp
