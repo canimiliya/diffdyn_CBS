@@ -1,0 +1,24 @@
+以下命令均已在项目根目录 `D:\Desktop\diffdyn_cbs\diffdyn_cbs_mvp_starter` 实际执行。
+
+```powershell
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git log -5 --oneline
+git -C third_party/db-CBS status --short
+git -C third_party/db-CBS rev-parse HEAD
+git -C third_party/db-lacam status --short
+git -C third_party/db-lacam rev-parse HEAD
+git -C third_party/db-lacam submodule status --recursive
+cmake -S third_party/db-CBS -B artifacts/t005/db_cbs_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER='C:/msys64/ucrt64/bin/g++.exe' '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'
+cmake -S third_party/db-lacam -B artifacts/t005/db_lacam_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER='C:/msys64/ucrt64/bin/g++.exe' '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'
+.venv/Scripts/python.exe -m pip freeze
+.venv/Scripts/python.exe scripts/verify_t005_kinodynamic_reproduction.py
+.venv/Scripts/python.exe -m pytest -q
+git -C third_party/EECBS status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/Kinodynamic-Conflict-Based-Search status --short
+git -C third_party/mapf-visualizer status --short
+```
+
+两次 CMake 配置均在 `find_package(Eigen3 REQUIRED)` 处失败，因而没有生成官方 planner 二进制；没有执行伪造的 planner 运行命令。

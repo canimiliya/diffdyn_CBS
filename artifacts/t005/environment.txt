@@ -1,0 +1,17 @@
+﻿OS: Microsoft Windows NT 10.0.19045.0
+Python:
+Python 3.13.9
+CMake:
+cmake version 4.4.0
+Compiler:
+g++.exe (Rev5, Built by MSYS2 project) 16.1.0
+CPU:
+Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+db-CBS commit:
+220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6
+db-LaCAM commit:
+91dbf49239179280fc85789509811eac04a3d1a7
+MSYS dependency packages:
+bash-completion 2.17.0-2
+mingw-w64-ucrt-x86_64-boost 1.91.0-3
+mingw-w64-ucrt-x86_64-boost-libs 1.91.0-3

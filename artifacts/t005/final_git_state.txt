@@ -1,0 +1,12 @@
+﻿git status --short
+ M .gitignore
+?? artifacts/reproduction/kinodynamic/
+?? artifacts/t005/
+?? scripts/verify_t005_kinodynamic_reproduction.py
+?? tests/test_t005_kinodynamic_reproduction.py
+git -C third_party/db-CBS status --short
+git -C third_party/db-lacam status --short
+git -C third_party/EECBS status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/Kinodynamic-Conflict-Based-Search status --short
+git -C third_party/mapf-visualizer status --short

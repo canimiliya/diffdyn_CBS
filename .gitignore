@@ -18,3 +18,4 @@ third_party/*
 
 artifacts/t002/*_build/
 artifacts/t002/eecbs_help_t003.log
+artifacts/t005/*_build/

@@ -2,7 +2,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T004 已完成；外部实例复现待 T005）`
+`G0：项目与第三方代码初始化（T004 已完成；T005 因外部 C++ 依赖阻塞，尚未通过）`
 
 ## 最近一次成功命令
 
@@ -17,14 +17,24 @@
 - [x] 第三方仓库下载并固定 commit
 - [x] Python 环境建立
 - [x] 基础单元测试框架建立
-- [ ] APG 官方最小示例复现
-- [ ] EECBS 官方小实例复现
+- [x] APG 官方最小示例复现
+- [x] EECBS 官方小实例复现
 - [ ] db-CBS 或 db-LaCAM 官方示例复现
 
 ## 当前阻塞
 
-- db-CBS 与 db-LaCAM 的 MSYS CMake 配置缺少 Eigen3；K-CBS 缺少可被 FindBoost 识别的 `system` 组件。
-- 外部实例复现仍待 T005；本轮未启动该任务。
+- T005 已真实尝试 db-CBS 和 db-LaCAM 的官方外置 CMake 配置。两者均识别到 Boost 1.91.0，随后在 `find_package(Eigen3 REQUIRED)` 缺少 `Eigen3Config.cmake` 时退出；尚未生成 planner 二进制，不能伪造运行结果。
+- db-LaCAM README 的 standalone 路径还要求针对实例修改配置并取消注释第三方 `src/run_dblacam.cpp`；这与第三方源码只读约束冲突，未执行。
+- 未安装或改动系统级 Eigen3、yaml-cpp、FCL、OMPL、octomap、LZ4；继续需要项目隔离且 ABI 兼容的依赖前缀，或具备这些依赖的 Ubuntu 22.04 环境。
+
+## T005 阶段性证据
+
+- 状态、原始 CMake stdout/stderr 与说明：`artifacts/reproduction/kinodynamic/`。
+- db-CBS 尝试：锁定 commit `220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6`，官方 `example/swap2_demo.yaml` 两机器人示例；外置配置退出码为 1。
+- db-LaCAM 回退尝试：锁定 commit `91dbf49239179280fc85789509811eac04a3d1a7`，README 指明的 `example/alcove-unicycle.yaml` 2D 示例；外置配置退出码为 1。
+- 自动校验：`scripts/verify_t005_kinodynamic_reproduction.py` 与 `tests/test_t005_kinodynamic_reproduction.py`；其验证已保存的阻塞证据、锁定 SHA、MIT 许可证、日志路径和第三方工作区清洁性，不把阻塞状态误报为成功。
+- 命令、环境、依赖清单和测试输出：`artifacts/t005/`。
+- T005 仍未完成，G0 仍未通过；本轮未启动 T100 或后续任务。
 
 ## T004 证据
 
@@ -78,4 +88,4 @@
 
 ## 下一项唯一任务
 
-执行 T005：尝试复现 db-CBS；若依赖过重，至少复现 db-LaCAM 的一个 2D 示例；本轮未启动。
+继续 T005：在可用的隔离依赖前缀或 Ubuntu 22.04 依赖环境中重新执行 db-CBS；若仍不可行，再完成 db-LaCAM 的官方 2D 示例。本轮未启动后续任务。

@@ -1,0 +1,29 @@
+﻿git status --short
+ M .gitignore
+?? artifacts/reproduction/kinodynamic/
+?? artifacts/t005/
+?? scripts/verify_t005_kinodynamic_reproduction.py
+?? tests/test_t005_kinodynamic_reproduction.py
+git branch --show-current
+main
+git rev-parse HEAD
+eb51381b2b3a24b755edb8d6ded3899f4ca25fd9
+git log -5 --oneline
+eb51381 test(t004): verify APG CartPole forward and backward pass
+253a131 test(t003): reproduce EECBS random-32-32-20 instance
+741ce76 chore(t002): record third-party runtime status
+6b174a2 chore(t001): bootstrap and lock third-party repositories
+8e2b840 T000 initialize project repository and test environment
+git -C third_party/db-CBS status --short
+git -C third_party/db-CBS rev-parse HEAD
+220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6
+git -C third_party/db-lacam status --short
+git -C third_party/db-lacam rev-parse HEAD
+91dbf49239179280fc85789509811eac04a3d1a7
+git -C third_party/db-lacam submodule status --recursive
+ cb84cf8f7b493f5319287d21390a6419d7d10df7 dynoplan (cb84cf8)
+ 9f3b1a2095b24f9eb3689282dd7219fe2a48ef8b dynoplan/deps/nigh (9f3b1a2)
+ b1a500c1af44a0a10179165980d03d9d82350d27 dynoplan/dynobench (b1a500c)
+ 5d2754306d67d1e654a1a34e1d2e74439a9d53b3 dynoplan/dynobench/deps/json (5d27543)
+ 8d08dc64ca300342852ceaa7b1d65fe9f69dab06 dynoplan/dynobench/deps/pybind11 (8d08dc6)
+ 757b191827e7fedb11fba2f189b179e176de1956 dynoplan/dynomotions (757b191)
