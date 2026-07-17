@@ -1,0 +1,13 @@
+# Commands actually executed from the repository root
+git status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/apg_trajectory_tracking rev-parse HEAD
+D:/ANACONDA/envs/drones/python.exe -m venv .venv-apg-runtime
+.venv-apg-runtime/Scripts/python.exe -m pip install --proxy http://127.0.0.1:7890 torch numpy casadi gym matplotlib scipy pyglet ruamel.yaml tqdm pandas scikit-learn pyquaternion tensorboard
+$env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONPATH='D:\Desktop\diffdyn_cbs\diffdyn_cbs_mvp_starter\third_party\apg_trajectory_tracking;D:\ANACONDA\envs\drones\Lib\site-packages'; Push-Location third_party/apg_trajectory_tracking; ..\..\.venv-apg-runtime\Scripts\python.exe -B scripts/train_cartpole.py --help; Pop-Location
+$env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONPATH='D:\ANACONDA\envs\drones\Lib\site-packages'; .venv-apg-runtime/Scripts/python.exe -B scripts/reproduce_apg_cartpole_minimal.py --output artifacts/reproduction/apg/reproduction_status.json
+.venv-apg-runtime/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe scripts/verify_t004_apg_reproduction.py
+.venv/Scripts/python.exe -m pytest -q
+git status --short
+git -C third_party/apg_trajectory_tracking status --short

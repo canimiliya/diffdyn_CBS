@@ -1,0 +1,7 @@
+python=3.10.20 (.venv-apg-runtime)
+torch=2.9.1 (read-only via D:\ANACONDA\envs\drones\Lib\site-packages)
+casadi=3.7.2 (.venv-apg-runtime)
+numpy=2.2.6 (.venv-apg-runtime)
+device=cpu
+apg_commit=76fd27ac08450c4ea3c01cb633a58a892129469c
+environment_strategy=isolated Python 3.10 venv with temporary read-only PyTorch path because isolated torch pip installation stalled

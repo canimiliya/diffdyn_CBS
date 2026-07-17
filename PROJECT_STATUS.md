@@ -2,7 +2,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T003 已完成；外部实例复现待 T004-T005）`
+`G0：项目与第三方代码初始化（T004 已完成；外部实例复现待 T005）`
 
 ## 最近一次成功命令
 
@@ -23,9 +23,18 @@
 
 ## 当前阻塞
 
-- APG CartPole 入口缺少 `casadi`；未在 T002 擅自安装第三方训练依赖。
 - db-CBS 与 db-LaCAM 的 MSYS CMake 配置缺少 Eigen3；K-CBS 缺少可被 FindBoost 识别的 `system` 组件。
-- 这些状态已如实记录，不影响 T002 的记录任务；外部实例复现仍分别由 T003、T004、T005 处理。
+- 外部实例复现仍待 T005；本轮未启动该任务。
+
+## T004 证据
+
+- 复现模式：`minimal_forward_backward`；官方完整训练入口先行尝试，但缺少安全缩短训练和重定向输出的 CLI 参数，且公共导入链缺少 `scikit-learn`，因此转入保底路径。
+- 官方调用：`CartpoleDynamics` 与 `Net` 均从 `third_party/apg_trajectory_tracking/` 导入；4 步 rollout 后完成状态损失、backward 和 SGD 更新。
+- 环境：Python 3.10.20、PyTorch 2.9.1、CasADi 3.7.2、CPU。隔离环境为 `.venv-apg-runtime/`；PyTorch 仅通过临时只读路径复用既有 `drones` 环境。
+- 结果：loss `0.3717883229255676`，gradient norm `4.108252442261498`，10 个参数梯度非零，梯度有限，optimizer step 改变参数。
+- 状态、命令和原始日志：`artifacts/reproduction/apg/`。
+- 自动校验：`scripts/verify_t004_apg_reproduction.py`、`tests/test_t004_apg_reproduction.py`。
+- 许可证边界：APG 仍为 `NO_LICENSE_FILE_FOUND`；只导入和运行官方代码，未复制源码或修改第三方仓库。
 
 ## T003 证据
 
@@ -69,4 +78,4 @@
 
 ## 下一项唯一任务
 
-执行 T004：复现 APG 官方 CartPole 训练或最小前向/反向示例；本轮未启动。
+执行 T005：尝试复现 db-CBS；若依赖过重，至少复现 db-LaCAM 的一个 2D 示例；本轮未启动。
