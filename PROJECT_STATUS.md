@@ -2,7 +2,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T001 已完成）`
+`G0：项目与第三方代码初始化（T002 已完成；外部实例复现待 T003-T005）`
 
 ## 最近一次成功命令
 
@@ -23,7 +23,17 @@
 
 ## 当前阻塞
 
-暂无。
+- APG CartPole 入口缺少 `casadi`；未在 T002 擅自安装第三方训练依赖。
+- db-CBS 与 db-LaCAM 的 MSYS CMake 配置缺少 Eigen3；K-CBS 缺少可被 FindBoost 识别的 `system` 组件。
+- 这些状态已如实记录，不影响 T002 的记录任务；外部实例复现仍分别由 T003、T004、T005 处理。
+
+## T002 证据
+
+- 结构化运行状态：`third_party/THIRD_PARTY_RUNTIME_STATUS.json`，与 T001 manifest 的目录、commit、地址和许可证交叉校验。
+- 自动校验：`scripts/verify_t002_runtime_status.py`、`tests/test_t002_runtime_status.py`。
+- 日志与命令：`artifacts/t002/`。
+- 设计决定：仅在 `artifacts/t002/` 外置构建目录执行无场景探测；不修改第三方源码，不安装额外依赖，不运行 EECBS 实例、APG 训练或 kinodynamic 示例。
+- 运行结果：EECBS 已成功编译并打印 CLI 帮助；APG、db-CBS、db-LaCAM、K-CBS 的阻断原因均写入状态文件和原始日志；mapf-visualizer 为可选可视化器，未在源树内构建。
 
 ## T001 证据
 
@@ -49,4 +59,4 @@
 
 ## 下一项唯一任务
 
-执行 T002：正式记录第三方 commit、许可证和可运行状态；不得提前进行 T003。
+执行 T003：复现 EECBS 官方 `random-32-32-20` 小实例；本轮未启动。

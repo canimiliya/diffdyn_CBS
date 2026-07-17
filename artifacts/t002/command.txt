@@ -1,0 +1,3 @@
+# Run from the repository root
+.venv/Scripts/python.exe scripts/verify_t002_runtime_status.py
+.venv/Scripts/python.exe -m pytest -q

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scope": "T002 runtime probes only; benchmark and training reproductions are reserved for T003-T005.",
+  "repositories": [
+    {
+      "name": "EECBS",
+      "directory": "EECBS",
+      "origin": "https://github.com/Jiaoyang-Li/EECBS.git",
+      "commit": "06ec70585dc4ad73177580a4ef91138335fd4d24",
+      "license": "USC Research License",
+      "license_files": ["license.md"],
+      "probe_status": "runnable",
+      "probe_command": "cmake -S third_party/EECBS -B artifacts/t002/eecbs_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'; cmake --build artifacts/t002/eecbs_build --parallel 2; artifacts/t002/eecbs_build/eecbs.exe --help",
+      "probe_result": "Configured and built successfully. The executable printed its complete option list; upstream returns exit code 1 for --help.",
+      "log_files": ["artifacts/t002/eecbs_configure_retry2.log", "artifacts/t002/eecbs_build.log", "artifacts/t002/eecbs_help.log"],
+      "reproduction_status": "not_started_reserved_for_t003"
+    },
+    {
+      "name": "db-CBS",
+      "directory": "db-CBS",
+      "origin": "https://github.com/IMRCLab/db-CBS.git",
+      "commit": "220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6",
+      "license": "MIT",
+      "license_files": ["LICENSE"],
+      "probe_status": "blocked",
+      "probe_command": "cmake -S third_party/db-CBS -B artifacts/t002/db_cbs_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'",
+      "probe_result": "CMake found Boost but stopped because Eigen3 is not installed in the current MSYS environment.",
+      "log_files": ["artifacts/t002/db_cbs_configure.log"],
+      "reproduction_status": "not_started_reserved_for_t005"
+    },
+    {
+      "name": "db-LaCAM",
+      "directory": "db-lacam",
+      "origin": "https://github.com/IMRCLab/db-lacam.git",
+      "commit": "91dbf49239179280fc85789509811eac04a3d1a7",
+      "license": "MIT",
+      "license_files": ["docs/LICENSE.txt"],
+      "probe_status": "blocked",
+      "probe_command": "cmake -S third_party/db-lacam -B artifacts/t002/db_lacam_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'",
+      "probe_result": "CMake found Boost but stopped because Eigen3 is not installed in the current MSYS environment.",
+      "log_files": ["artifacts/t002/db_lacam_configure.log"],
+      "reproduction_status": "not_started_reserved_for_t005"
+    },
+    {
+      "name": "APG trajectory tracking",
+      "directory": "apg_trajectory_tracking",
+      "origin": "https://github.com/lis-epfl/apg_trajectory_tracking.git",
+      "commit": "76fd27ac08450c4ea3c01cb633a58a892129469c",
+      "license": "NO_LICENSE_FILE_FOUND",
+      "license_files": [],
+      "probe_status": "blocked",
+      "probe_command": "$env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONPATH=(Resolve-Path 'third_party/apg_trajectory_tracking').Path; Push-Location third_party/apg_trajectory_tracking; ..\\..\\.venv\\Scripts\\python.exe -B scripts/train_cartpole.py --help; Pop-Location",
+      "probe_result": "The CartPole entrypoint reaches APG imports but is blocked by ModuleNotFoundError: casadi. No dependency was installed during T002.",
+      "log_files": ["artifacts/t002/apg_cartpole_help_retry.log"],
+      "reproduction_status": "not_started_reserved_for_t004"
+    },
+    {
+      "name": "K-CBS",
+      "directory": "Kinodynamic-Conflict-Based-Search",
+      "origin": "https://github.com/IMRCLab/Kinodynamic-Conflict-Based-Search.git",
+      "commit": "a30772771cbf491676ca05ec04cd6646b4bad9c5",
+      "license": "BSD-3-Clause",
+      "license_files": ["LICENSE"],
+      "probe_status": "blocked",
+      "probe_command": "cmake -S third_party/Kinodynamic-Conflict-Based-Search -B artifacts/t002/k_cbs_build -G 'MinGW Makefiles' -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe '-DCMAKE_POLICY_VERSION_MINIMUM=3.5'",
+      "probe_result": "CMake stopped because the current MSYS Boost installation does not expose the required system component to FindBoost.",
+      "log_files": ["artifacts/t002/k_cbs_configure.log"],
+      "reproduction_status": "not_started_optional_reference"
+    },
+    {
+      "name": "mapf-visualizer",
+      "directory": "mapf-visualizer",
+      "origin": "https://github.com/Kei18/mapf-visualizer.git",
+      "commit": "22f25eb559c3ae392eb97c18e6fc3129cf30d056",
+      "license": "MIT",
+      "license_files": ["LICENCE.txt"],
+      "probe_status": "not_probed",
+      "probe_command": "Not executed: its Makefile builds inside the third-party source tree and this optional visualizer is outside T002/G0 required runtime probes.",
+      "probe_result": "Source, README, license, and initialized openFrameworks submodules were verified in T001; no source-tree build was started.",
+      "log_files": ["artifacts/t002/probe_summary.md"],
+      "reproduction_status": "not_started_optional_visualizer"
+    }
+  ]
+}
