@@ -5,7 +5,7 @@
 - [x] T000 建立 Git 仓库、Python 虚拟环境、pytest 和基础目录。
 - [x] T001 执行 `scripts/bootstrap_third_party.sh`。
 - [x] T002 记录第三方 commit、许可证和可运行状态。
-- [ ] T003 复现 EECBS 官方 `random-32-32-20` 小实例。
+- [x] T003 复现 EECBS 官方 `random-32-32-20` 小实例。
 - [ ] T004 复现 APG 官方 CartPole 训练或最小前向/反向示例。
 - [ ] T005 尝试复现 db-CBS；若依赖过重，至少复现 db-LaCAM 的一个 2D 示例。
 

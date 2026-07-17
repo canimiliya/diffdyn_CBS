@@ -15,3 +15,4 @@ third_party/*
 !third_party/THIRD_PARTY_RUNTIME_STATUS.json
 
 artifacts/t002/*_build/
+artifacts/t002/eecbs_help_t003.log

@@ -1,0 +1,1 @@
+﻿os=Microsoft Windows NT 10.0.19045.0 python=Python 3.13.9 cmake=cmake version 4.4.0 compiler=g++.exe (Rev5, Built by MSYS2 project) 16.1.0 eecbs_commit=06ec70585dc4ad73177580a4ef91138335fd4d24 cpu=Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz threads=default (EECBS command has no thread option)

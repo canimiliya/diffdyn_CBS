@@ -2,7 +2,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T002 已完成；外部实例复现待 T003-T005）`
+`G0：项目与第三方代码初始化（T003 已完成；外部实例复现待 T004-T005）`
 
 ## 最近一次成功命令
 
@@ -26,6 +26,16 @@
 - APG CartPole 入口缺少 `casadi`；未在 T002 擅自安装第三方训练依赖。
 - db-CBS 与 db-LaCAM 的 MSYS CMake 配置缺少 Eigen3；K-CBS 缺少可被 FindBoost 识别的 `system` 组件。
 - 这些状态已如实记录，不影响 T002 的记录任务；外部实例复现仍分别由 T003、T004、T005 处理。
+
+## T003 证据
+
+- 复现状态：`artifacts/reproduction/eecbs/reproduction_status.json`。
+- 输入：`third_party/EECBS/random-32-32-20.map` 与 `random-32-32-20-random-1.scen` 的前 4 个官方场景行。
+- 命令：外置 EECBS 二进制以 `-k 4 -t 60 --suboptimality=1.2` 运行；完整命令见 `artifacts/reproduction/eecbs/command.txt`。
+- 结果：退出码 0，求解成功；runtime 0.004 秒，solution cost 101，高层 expanded/generated 为 1/1，低层 expanded/generated 为 472/1011。官方 CSV 未提供 makespan，记录为 `null`。
+- 日志和结果：`artifacts/reproduction/eecbs/`，包含原始 stdout、stderr、CSV、路径文件、输入 SHA256、环境和说明。
+- 自动校验：`scripts/verify_t003_eecbs_reproduction.py`、`tests/test_t003_eecbs_reproduction.py`。
+- 限制：这是离散 MAPF 外部参考，不是连续动力学规划复现，也不支持关于 DiffGuide-CBS 或 APG 的性能结论。
 
 ## T002 证据
 
@@ -59,4 +69,4 @@
 
 ## 下一项唯一任务
 
-执行 T003：复现 EECBS 官方 `random-32-32-20` 小实例；本轮未启动。
+执行 T004：复现 APG 官方 CartPole 训练或最小前向/反向示例；本轮未启动。

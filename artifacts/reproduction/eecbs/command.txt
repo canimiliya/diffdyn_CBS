@@ -1,0 +1,11 @@
+# Commands actually executed from the repository root
+git status --short
+git -C third_party/EECBS status --short
+git -C third_party/EECBS rev-parse HEAD
+Get-ChildItem third_party/EECBS -Recurse | Where-Object { $_.Name -match 'random-32-32-20' }
+artifacts/t002/eecbs_build/eecbs.exe --help
+artifacts/t002/eecbs_build/eecbs.exe -m third_party/EECBS/random-32-32-20.map -a third_party/EECBS/random-32-32-20-random-1.scen -o artifacts/reproduction/eecbs/result_files/statistics.csv --outputPaths=artifacts/reproduction/eecbs/result_files/paths.txt -k 4 -t 60 --suboptimality=1.2 1> artifacts/reproduction/eecbs/stdout.log 2> artifacts/reproduction/eecbs/stderr.log
+.venv/Scripts/python.exe scripts/verify_t003_eecbs_reproduction.py
+.venv/Scripts/python.exe -m pytest -q
+git status --short
+git -C third_party/EECBS status --short

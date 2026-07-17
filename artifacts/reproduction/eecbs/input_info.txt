@@ -1,0 +1,6 @@
+﻿map=third_party/EECBS/random-32-32-20.map
+scenario=third_party/EECBS/random-32-32-20-random-1.scen
+scenario_type=version 1 MovingAI scenario
+agents=4 (first four scenario rows after header)
+map_sha256=8C5A83498AB92A2579AEEF91C5F42D9ECF9019EF038CF98E623061A15BEB6F56
+scenario_sha256=C239C49E4AFAAC2A4FF7BA9D005F56F2081B64055E524CC49918521C9BD58A40
