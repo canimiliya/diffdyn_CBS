@@ -1,0 +1,10 @@
+the option '--cfg' is required but missing
+
+Allowed options:
+  --help                produce help message
+  -i [ --input ] arg    input file (yaml)
+  -o [ --output ] arg   output file (yaml)
+  --joint arg           joint output file (yaml)
+  --optimization arg    optimization file (yaml)
+  -c [ --cfg ] arg      configuration file (yaml)
+

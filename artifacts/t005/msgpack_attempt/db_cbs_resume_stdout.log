@@ -1,0 +1,105 @@
+[1/48] Building CXX object dynoplan/test/CMakeFiles/test_optimization.dir/optimization/test_optimization_base.cpp.o
+[2/48] Building CXX object dynoplan/test/CMakeFiles/test_optimization.dir/optimization/test_optimization_0.cpp.o
+[3/48] Building CXX object dynoplan/dynobench/CMakeFiles/robot_python.dir/src/model_robot_python_bindings.cpp.o
+[4/48] Building CXX object dynoplan/test/CMakeFiles/test_optimization.dir/optimization/test_optimization_1.cpp.o
+[5/48] Building CXX object dynoplan/test/CMakeFiles/test_optimization.dir/optimization/test_optimization_cli.cpp.o
+[6/48] Building CXX object dynoplan/test/CMakeFiles/test_dbastar.dir/dbastar/test_dbastar_base.cpp.o
+[7/48] Building CXX object dynoplan/test/CMakeFiles/test_optimization.dir/optimization/test_optimization_multirobot.cpp.o
+[8/48] Building CXX object dynoplan/test/CMakeFiles/test_dbastar.dir/dbastar/test_dbastar_cli.cpp.o
+[9/48] Building CXX object dynoplan/test/CMakeFiles/test_sst.dir/sst/test_sst_base.cpp.o
+[10/48] Building CXX object dynoplan/test/CMakeFiles/test_dbastar.dir/dbastar/test_dbastar_0.cpp.o
+In file included from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/sp_thread_sleep.hpp:22,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/yield_k.hpp:23,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock.hpp:42,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_pool.hpp:25,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/shared_ptr.hpp:29,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/shared_ptr.hpp:17,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options/options_description.hpp:16,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options.hpp:15,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/dbastar/dbastar.hpp:17,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/test/dbastar/test_dbastar_0.cpp:2:
+/home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/detail/iterator.hpp:13:1: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
+   13 | BOOST_HEADER_DEPRECATED("<iterator>")
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[11/48] Building CXX object dynoplan/test/CMakeFiles/test_sst.dir/sst/test_sst_cli.cpp.o
+[12/48] Building CXX object dynoplan/test/CMakeFiles/test_dbrrt.dir/dbrrt/test_dbrrt_base.cpp.o
+[13/48] Building CXX object dynoplan/test/CMakeFiles/test_sst.dir/sst/test_sst_0.cpp.o
+[14/48] Building CXX object dynoplan/test/CMakeFiles/test_dbrrt.dir/dbrrt/test_dbrrt_cli.cpp.o
+[15/48] Building CXX object dynoplan/test/CMakeFiles/test_primitives.dir/primitives/test_primitives_base.cpp.o
+[16/48] Building CXX object dynoplan/test/CMakeFiles/test_dbrrt.dir/dbrrt/test_dbrrt_0.cpp.o
+In file included from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/sp_thread_sleep.hpp:22,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/yield_k.hpp:23,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock.hpp:42,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_pool.hpp:25,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/shared_ptr.hpp:29,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/shared_ptr.hpp:17,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options/options_description.hpp:16,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options.hpp:15,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/dbastar/dbastar.hpp:17,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/dbrrt/dbrrt.hpp:2,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/test/dbrrt/test_dbrrt_0.cpp:1:
+/home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/detail/iterator.hpp:13:1: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
+   13 | BOOST_HEADER_DEPRECATED("<iterator>")
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[17/48] Building CXX object dynoplan/test/CMakeFiles/test_primitives.dir/primitives/test_primitives_cli.cpp.o
+[18/48] Building CXX object dynoplan/test/CMakeFiles/test_idbastar.dir/idbastar/test_idbastar_base.cpp.o
+[19/48] Building CXX object dynoplan/test/CMakeFiles/test_primitives.dir/primitives/test_primitives_0.cpp.o
+In file included from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/sp_thread_sleep.hpp:22,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/yield_k.hpp:23,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock.hpp:42,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_pool.hpp:25,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/shared_ptr.hpp:29,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/shared_ptr.hpp:17,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options/options_description.hpp:16,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options.hpp:15,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/dbastar/dbastar.hpp:17,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/test/primitives/test_primitives_0.cpp:2:
+/home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/detail/iterator.hpp:13:1: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
+   13 | BOOST_HEADER_DEPRECATED("<iterator>")
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[20/48] Building CXX object dynoplan/test/CMakeFiles/test_idbastar.dir/idbastar/test_idbastar_cli.cpp.o
+[21/48] Building CXX object dynoplan/test/CMakeFiles/test_rrt_to.dir/rrt_to/test_rrt_to_base.cpp.o
+[22/48] Building CXX object dynoplan/test/CMakeFiles/test_idbastar.dir/idbastar/test_idbastar_0.cpp.o
+In file included from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/sp_thread_sleep.hpp:22,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/yield_k.hpp:23,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock.hpp:42,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_pool.hpp:25,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/shared_ptr.hpp:29,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/property_map/vector_property_map.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/property_map/property_map.hpp:602,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/graph/graphviz.hpp:19,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/idbastar/idbastar.hpp:2,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/test/idbastar/test_idbastar_0.cpp:1:
+/home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/detail/iterator.hpp:13:1: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
+   13 | BOOST_HEADER_DEPRECATED("<iterator>")
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[23/48] Building CXX object dynoplan/test/CMakeFiles/test_rrt_to.dir/rrt_to/test_rrt_to_cli.cpp.o
+[24/48] Creating library symlink k_cbs/Kinodynamic-Conflict-Based-Search/lib/libompl.so.17 k_cbs/Kinodynamic-Conflict-Based-Search/lib/libompl.so
+[25/48] Linking CXX executable main_ompl
+[26/48] Building CXX object dynoplan/test/CMakeFiles/test_rrt_to.dir/rrt_to/test_rrt_to_0.cpp.o
+In file included from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/sp_thread_sleep.hpp:22,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/yield_k.hpp:23,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_gcc_atomic.hpp:14,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock.hpp:42,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/detail/spinlock_pool.hpp:25,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/smart_ptr/shared_ptr.hpp:29,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/shared_ptr.hpp:17,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options/options_description.hpp:16,
+                 from /home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/program_options.hpp:15,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/include/dynoplan/dbastar/dbastar.hpp:17,
+                 from /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/dynoplan/test/rrt_to/test_rrt_to_0.cpp:2:
+/home/xianyang/.t005-mamba-home/env-crocoddyl/include/boost/detail/iterator.hpp:13:1: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
+   13 | BOOST_HEADER_DEPRECATED("<iterator>")
+      | ^~~~~~~~~~~~~~~~~~~~~~~
+[27/48] Linking CXX executable main_kcbs
+[28/48] Linking CXX executable db_cbs
+FAILED: [code=1] db_cbs 
+: && /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++ -Wall -Wextra -O3 -DNDEBUG  CMakeFiles/db_cbs.dir/src/db_cbs.cpp.o -o db_cbs  -Wl,-rpath,/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/msgpack_attempt/db_cbs_build/k_cbs/Kinodynamic-Conflict-Based-Search/lib  dynoplan/liboptimization.a  libmotion_planning_common.a  -lyaml-cpp  k_cbs/Kinodynamic-Conflict-Based-Search/lib/libompl.so.1.6.0  dynoplan/dynobench/libdynobench.a  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_program_options.so.1.74.0  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libfcl.so.0.7.0  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libccd.so.2.0  -lm  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/liboctomap.so.1.9.8  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/liboctomath.so.1.9.8  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_stacktrace_basic.so.1.74.0  -ldl  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libcrocoddyl.so  -lyaml-cpp  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_serialization.so.1.74.0  -lipopt  -lode  -lrt  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_serialization.so.1.74.0  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_filesystem.so  /home/xianyang/.t005-mamba-home/env-crocoddyl/lib/libboost_system.so && :
+/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/x86_64-conda-linux-gnu-ld: cannot find -lipopt: No such file or directory
+collect2: error: ld returned 1 exit status
+[29/48] Linking CXX executable main_ompl_geometric
+ninja: build stopped: subcommand failed.

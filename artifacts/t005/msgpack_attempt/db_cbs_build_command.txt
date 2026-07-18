@@ -1,0 +1,1 @@
+CPATH=/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/msgpack_attempt/source/include cmake --build artifacts/t005/msgpack_attempt/db_cbs_build --parallel 2

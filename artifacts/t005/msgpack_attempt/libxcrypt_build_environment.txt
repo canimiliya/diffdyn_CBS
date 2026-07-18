@@ -1,0 +1,4 @@
+CPATH=/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/msgpack_attempt/source/include:/home/xianyang/.t005-mamba-home/libxcrypt-prefix/include
+LIBRARY_PATH=/home/xianyang/.t005-mamba-home/libxcrypt-prefix/lib
+LD_LIBRARY_PATH=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix/lib:/home/xianyang/.t005-mamba-home/env-crocoddyl/lib:/home/xianyang/.t005-mamba-home/libxcrypt-prefix/lib:
+/home/xianyang/.t005-mamba-home/libxcrypt-prefix/include/crypt.h

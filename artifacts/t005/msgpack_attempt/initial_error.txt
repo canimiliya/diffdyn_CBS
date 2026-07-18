@@ -1,0 +1,23 @@
+db-CBS MessagePack build failure
+
+Source: third_party/db-CBS/src/db_astar.hpp:7
+Include: #include <msgpack.hpp>
+Missing header: msgpack.hpp
+Compiler: /home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++
+Build directory: artifacts/t005/ompl_source_attempt/db_cbs_build
+Current include search paths:
+- third_party/db-CBS/deps/libMultiRobotPlanning/include
+- third_party/db-CBS/k_cbs/Kinodynamic-Conflict-Based-Search/src
+- the generated K-CBS source directory
+- third_party/db-CBS/dynoplan/include
+- third_party/db-CBS/dynoplan/dynobench/include
+- third_party/db-CBS/dynoplan/dynobench/deps/json/include
+- /home/xianyang/.t005-mamba-home/env-crocoddyl/include/eigen3
+- /home/xianyang/.t005-mamba-home/env-crocoddyl/include
+
+Complete failing compile command is preserved in:
+artifacts/t005/ompl_source_attempt/db_cbs_build_stdout.log
+
+No msgpack.hpp exists under the Crocoddyl or source-built OMPL prefixes.
+db-CBS CI explicitly installs Ubuntu package libmsgpack-dev.
+The db-CBS target does not explicitly link a MessagePack library.

@@ -1,0 +1,9 @@
+List of packages in environment: "/home/xianyang/.t005-mamba-home/libxcrypt-prefix"
+
+  Name           Version  Build        Channel    
+────────────────────────────────────────────────────
+  _openmp_mutex  4.5      20_gnu       conda-forge
+  libgcc         15.2.0   he0feb66_19  conda-forge
+  libgcc-ng      15.2.0   h69a702a_19  conda-forge
+  libgomp        15.2.0   he0feb66_19  conda-forge
+  libxcrypt      4.4.36   hd590300_1   conda-forge

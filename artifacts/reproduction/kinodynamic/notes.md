@@ -16,3 +16,17 @@
 - db-CBS 与 db-LaCAM 的官方 CMake 均已越过原 Windows 的 Eigen3 错误，在各自 `dynoplan/CMakeLists.txt` 的 `find_package(crocoddyl REQUIRED)` 处退出。原始 Linux 尝试分别保存在 `attempts/linux_db_cbs/` 和 `attempts/linux_db_lacam/`。
 - 对同一 conda-forge channel 的依赖求解表明 Crocoddyl 需要新 Boost 版本，而本次 FCL/OMPL 组合要求 Boost 1.74；没有引入跨 ABI 预编译库，也没有通过修改第三方 CMake 绕过该要求。
 - 因此仍未进行 build 或真实 planner 运行，T005 仍未完成。后续只能提供与该锁定源码兼容的 Crocoddyl 全套 Linux 前缀，或在官方支持的完整 Ubuntu 22.04/robotpkg 环境中重试。
+# T005 MessagePack and db-CBS runtime continuation
+
+- MessagePack C++ header dependency was resolved without changing third-party source.
+- The real `db_cbs` executable was produced successfully.
+- The official two-robot `swap2_demo.yaml` was run twice with the official default
+  db-CBS configuration and official motion primitives.
+- Both runs aborted with exit code 134 after entering search:
+  `Internal error: constraint violation in solution!`
+- No non-empty solution file was produced, so T005 remains blocked and Gate G0
+  remains incomplete.
+- The motion archive is linked by the official db-CBS README. No license file was
+  found inside that archive, so its asset license is recorded without inference as
+  `NO_LICENSE_FILE_FOUND`.
+- No third-party source or CMake file was modified. T100 was not started.

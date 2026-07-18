@@ -83,6 +83,29 @@ def validate_status(status: dict[str, Any], *, require_success: bool = False) ->
     if outcome == "blocked":
         if not status.get("blocking_reason"):
             errors.append("blocked 状态必须记录 blocking_reason")
+        msgpack = status.get("msgpack_source")
+        if not isinstance(msgpack, dict):
+            errors.append("blocked 状态缺少 MessagePack 来源证据")
+        else:
+            if msgpack.get("commit") != "6e7deb809120881634b3ca895e66b2a946084f34":
+                errors.append("MessagePack commit 不匹配")
+            if msgpack.get("license") != "BSL-1.0":
+                errors.append("MessagePack license 必须记录为 BSL-1.0")
+            if msgpack.get("probe_compile_exit_code") != 0 or msgpack.get("probe_run_exit_code") != 0:
+                errors.append("MessagePack probe 必须编译并运行成功")
+            try:
+                if not _inside_root(msgpack["include_path"]).is_file():
+                    errors.append("msgpack.hpp 证据文件不存在")
+            except (KeyError, TypeError, ValueError):
+                errors.append("msgpack.hpp 路径无效")
+        if status.get("build_exit_code") == 0 and status.get("run_exit_code") is not None:
+            if status.get("real_planner_execution") is not True:
+                errors.append("已有运行退出码时必须记录真实 planner 执行")
+            try:
+                if not _inside_root(status["run_command"]).is_file():
+                    errors.append("run_command 证据文件不存在")
+            except (KeyError, TypeError, ValueError):
+                errors.append("run_command 路径无效")
     if require_success and outcome != "succeeded":
         errors.append("T005 尚未成功复现，不能作为 Gate G0 通过证据")
     if outcome == "succeeded":

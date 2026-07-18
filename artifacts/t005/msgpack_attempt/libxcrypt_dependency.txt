@@ -1,0 +1,6 @@
+Package: libxcrypt
+Version: 4.4.36
+Channel: conda-forge
+License: LGPL-2.1-or-later
+Install prefix: /home/xianyang/.t005-mamba-home/libxcrypt-prefix
+Reason: env-crocoddyl Python 3.7 Python.h includes crypt.h, but the base prefix does not contain that development header.

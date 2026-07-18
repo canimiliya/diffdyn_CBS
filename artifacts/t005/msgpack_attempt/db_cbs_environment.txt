@@ -1,0 +1,12 @@
+PATH=/home/xianyang/.t005-mamba-home/env-crocoddyl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Users/z_xia/.codex/tmp/arg0/codex-arg01WD1N4:/mnt/c/Users/z_xia/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA NvDLISR:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/nodejs/:/mnt/d/Git/cmd:/mnt/d/MATLAB_2024b/runtime/win64:/mnt/d/MATLAB_2024b/bin:/mnt/d/Trae CN/bin:/mnt/c/Users/z_xia/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/z_xia/AppData/Roaming/npm:/mnt/d/Microsoft VS Code/bin:/mnt/c/Users/z_xia/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Anaconda (Anacon):/mnt/d/ANACONDA/Library/bin:/mnt/d/ANACONDA:/mnt/d/ANACONDA/Scripts:/mnt/d/texlive/2025/bin/windows:/mnt/c/Users/z_xia/AppData/Local/Microsoft/WinGet/Packages/oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe/poppler-25.07.0/Library/bin:/mnt/c/msys64/ucrt64/bin:/mnt/c/Users/z_xia/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback:/mnt/c/Users/z_xia/AppData/Local/OpenAI/Codex/bin/ada252862d154cdd:/mnt/c/Program Files/WindowsApps/OpenAI.Codex_26.715.2305.0_x64__2p2nqsd0c76g0/app/resources
+CMAKE_PREFIX_PATH=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix:/home/xianyang/.t005-mamba-home/env-crocoddyl
+LD_LIBRARY_PATH=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix/lib:/home/xianyang/.t005-mamba-home/env-crocoddyl/lib:
+PKG_CONFIG_PATH=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix/lib/pkgconfig:/home/xianyang/.t005-mamba-home/env-crocoddyl/lib/pkgconfig:/home/xianyang/.t005-mamba-home/env-crocoddyl/share/pkgconfig
+CPATH=/mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/msgpack_attempt/source/include
+cc=/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/cc
+c++=/home/xianyang/.t005-mamba-home/env-crocoddyl/bin/c++
+c++ (conda-forge gcc 14.3.0-19) 14.3.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+

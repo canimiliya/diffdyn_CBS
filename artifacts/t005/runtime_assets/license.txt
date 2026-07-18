@@ -1,0 +1,4 @@
+NO_LICENSE_FILE_FOUND
+
+The official db-CBS README links this asset archive but does not state a separate
+license for the motion primitive data, and the archive contains no license file.

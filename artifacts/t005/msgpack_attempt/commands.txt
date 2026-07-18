@@ -1,0 +1,20 @@
+git status --short
+git rev-parse HEAD
+git -C third_party/db-CBS status --short
+git -C third_party/db-CBS/dynoplan status --short
+git -C third_party/db-lacam status --short
+git -C third_party/db-lacam/dynoplan status --short
+.venv/Scripts/python.exe -m pytest -q
+bash artifacts/t005/msgpack_attempt/run_probe.sh
+bash artifacts/t005/msgpack_attempt/configure_db_cbs.sh
+bash artifacts/t005/msgpack_attempt/build_db_cbs.sh
+bash artifacts/t005/msgpack_attempt/create_libxcrypt_prefix.sh
+bash artifacts/t005/msgpack_attempt/resume_db_cbs_with_libxcrypt.sh
+bash artifacts/t005/msgpack_attempt/create_ipopt_prefix.sh
+bash artifacts/t005/msgpack_attempt/resume_db_cbs_with_ipopt.sh
+curl.exe -k -L --connect-timeout 20 --max-time 600 --retry 1 --proxy http://127.0.0.1:7890 -o artifacts/t005/runtime_assets/motions_download.zip https://tubcloud.tu-berlin.de/s/CijbRaJadf6JwH3/download
+bash artifacts/t005/msgpack_attempt/run_db_cbs_swap2.sh
+bash artifacts/t005/msgpack_attempt/run_db_cbs_swap2.sh
+.venv/Scripts/python.exe scripts/verify_t005_kinodynamic_reproduction.py
+.venv/Scripts/python.exe -m pytest -q
+git diff --check

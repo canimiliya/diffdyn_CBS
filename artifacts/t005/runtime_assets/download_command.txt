@@ -1,0 +1,1 @@
+curl.exe -k -L --connect-timeout 20 --max-time 600 --retry 1 --proxy http://127.0.0.1:7890 -o artifacts/t005/runtime_assets/motions_download.zip https://tubcloud.tu-berlin.de/s/CijbRaJadf6JwH3/download

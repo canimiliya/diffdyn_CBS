@@ -1,0 +1,22 @@
+[1/20] Linking CXX executable dynoplan/main_rrt_to
+[2/20] Linking CXX executable dynoplan/main_primitives
+[3/20] Linking CXX executable dynoplan/from_boost_to_msgpack
+[4/20] Linking CXX executable db_cbs
+[5/20] Linking CXX executable dynoplan/main_optimization
+[6/20] Linking CXX executable dynoplan/main_sst
+[7/20] Linking CXX executable dynoplan/main_multirobot_optimization
+[8/20] Linking CXX executable dynoplan/main_dbastar
+[9/20] Linking CXX executable dynoplan/main_idbastar
+[10/20] Linking CXX executable dynoplan/dynobench/check_trajectory
+[11/20] Linking CXX executable dynoplan/main_dbrrt
+[12/20] Linking CXX executable dynoplan/dynobench/check_trajectory_multirobot
+[13/20] Linking CXX executable dynoplan/test/test_optimization
+[14/20] Linking CXX shared module dynoplan/dynobench/robot_python.cpython-37m-x86_64-linux-gnu.so
+lto-wrapper: warning: using serial compilation of 4 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+[15/20] Linking CXX executable dynoplan/test/test_dbastar
+[16/20] Linking CXX executable dynoplan/test/test_sst
+[17/20] Linking CXX executable dynoplan/test/test_primitives
+[18/20] Linking CXX executable dynoplan/test/test_dbrrt
+[19/20] Linking CXX executable dynoplan/test/test_idbastar
+[20/20] Linking CXX executable dynoplan/test/test_rrt_to

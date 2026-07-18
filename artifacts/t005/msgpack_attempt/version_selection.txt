@@ -1,0 +1,4 @@
+db-CBS commit 220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6 is dated 2024-07-10.
+Its CI installs libmsgpack-dev without pinning a version.
+Official stable C++ tag cpp-3.3.0 exists, contains include/msgpack.hpp, and provides the legacy unpacker/object APIs used by db-CBS.
+The source is used header-only; db-CBS does not declare a MessagePack link library.

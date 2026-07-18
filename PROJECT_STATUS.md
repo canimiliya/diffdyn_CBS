@@ -1,5 +1,14 @@
 # PROJECT_STATUS
 
+## T005 MessagePack 与 db-CBS 运行推进（仍阻塞）
+
+- 官方 MessagePack C++ `cpp-3.3.0`（commit `6e7deb809120881634b3ca895e66b2a946084f34`，BSL-1.0）通过外置源码头文件注入；最小 round-trip probe 编译、运行退出码均为 0。
+- db-CBS 在全新外置构建目录中配置、构建退出码均为 0。除 MessagePack 外，构建明确需要的 libxcrypt 4.4.36 与 Ipopt 3.14.19 均放在独立前缀，原 Crocoddyl 与 OMPL 前缀未修改。
+- 从 db-CBS 官方 README 指向的 TUB Cloud 下载运动原语归档，SHA256 为 `59ca076ae5a92d02542c145dc7fd58a09fbf49801b92ae3d71bb3274948b4e21`；归档未包含独立许可证文件。
+- 使用未修改的官方 `example/swap2_demo.yaml` 和 `example/algorithms.yaml` 中 `db-cbs.default` 配置真实运行两次。两次均加载 `double_integrator_0_sorted.msgpack`、进入低层和高层搜索，随后在同一处触发上游异常 `Internal error: constraint violation in solution!`，退出码 134，未生成成功解。
+- T005 保持未完成，G0 保持未通过；下一项唯一任务仍为继续 T005。本轮未启动 T100。
+- 证据：`artifacts/t005/msgpack_attempt/`、`artifacts/t005/runtime_assets/` 与 `artifacts/reproduction/kinodynamic/reproduction_status.json`。
+
 ## 当前 Gate
 
 `G0：项目与第三方代码初始化（T004 已完成；T005 已建立 Linux 隔离依赖环境但仍受 Crocoddyl 阻塞，尚未通过）`

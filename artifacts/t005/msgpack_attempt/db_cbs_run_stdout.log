@@ -1,0 +1,19 @@
+Info: 0 states are invalid of 21484
+There are 1000 motions!
+loaded motions for double_integrator_0
+There are 960 duplicate motions!
+There are 40 motions enabled.
+No solution found!
+computed heuristic with 26 entries.
+No solution found!
+computed heuristic with 29 entries.
+Search with delta=0.5 and motions=1000
+There are 834 duplicate motions!
+There are 166 motions enabled.
+High Level Node Cost: 3.8
+High Level Node Cost: 7.3
+VIOLATION 0 20 39
+Compound state [
+RealVectorState [0.307369 -0.133574]
+RealVectorState [-0.450149 -0.0996845]
+]

@@ -1,0 +1,6 @@
+Package: ipopt
+Version: 3.14.19
+Channel: conda-forge
+License: EPL-1.0
+Install prefix: /home/xianyang/.t005-mamba-home/ipopt-prefix
+Reason: third_party/db-CBS/dynoplan/CMakeLists.txt explicitly links libipopt.so.
