@@ -1,5 +1,14 @@
 # PROJECT_STATUS
 
+## T102 动力学速度与加速度边界（已完成）
+
+- `DifferentiableDoubleIntegrator` 新增可独立启用的 `vmax`、`amax`，省略时保持 T101 无边界行为。
+- `clamp_action` 与 `clamp_velocity` 使用二维 L2 球投影，支持任意前导维、dtype/device 保持及 autograd，不采用逐轴裁剪。
+- `step` 先投影动作，再用 T101 解析公式更新位置和候选速度，最后只投影下一速度；`rollout` 逐步复用相同语义。
+- T102 专用测试 `33 passed`；T101 回归 `37 passed, 1 skipped`；自动验收通过；全量测试 `116 passed, 1 skipped`。
+- 未使用 NumPy、detach 或 no_grad；未实现位置边界、SDF、碰撞检测或 T103。
+- 当前 Gate 为 G1；下一项唯一任务为 T103。
+
 ## T101 可微二维双积分器（已完成）
 
 - 新增 `DifferentiableDoubleIntegrator`，以解析恒加速度离散公式实现批次张量 `step` 和多步 `rollout`。
@@ -41,7 +50,7 @@
 
 ## 当前 Gate
 
-`G1：无学习的单机器人动力学搜索（T100–T101 已完成，进行中）`
+`G1：无学习的单机器人动力学搜索（T100–T102 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
@@ -144,4 +153,4 @@
 
 ## 下一项唯一任务
 
-T102：实现速度、加速度边界测试。本轮未启动 T102。
+T103：实现圆盘机器人与栅格障碍的 SDF/距离查询。本轮未启动 T103。

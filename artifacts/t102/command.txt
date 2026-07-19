@@ -1,0 +1,12 @@
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git log -5 --oneline
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest tests/test_dynamics_bounds.py -q
+.venv/Scripts/python.exe -m pytest tests/test_double_integrator.py -q
+.venv/Scripts/python.exe scripts/verify_t102_dynamics_bounds.py
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git diff --stat
+git status --short
