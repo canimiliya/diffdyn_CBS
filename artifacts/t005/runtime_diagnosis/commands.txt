@@ -1,0 +1,17 @@
+git status --short
+git rev-parse HEAD
+git log -5 --oneline
+.venv/Scripts/python.exe -m pytest -q
+git -C third_party/db-CBS status --short
+git -C third_party/db-CBS/dynoplan status --short
+git -C third_party/db-lacam status --short
+git -C third_party/db-lacam/dynoplan status --short
+file artifacts/t005/msgpack_attempt/db_cbs_build/db_cbs
+ldd artifacts/t005/msgpack_attempt/db_cbs_build/db_cbs
+.venv/Scripts/python.exe scripts/reproduce_t005_dbcbs_official_cases.py swap1_double_integrator.yaml --output-dir artifacts/t005/runtime_diagnosis/db_cbs_swap1_double_integrator --timeout 120
+.venv/Scripts/python.exe scripts/reproduce_t005_dbcbs_official_cases.py swap2_double_integrator.yaml --output-dir artifacts/t005/runtime_diagnosis/db_cbs_swap2_double_integrator --timeout 600
+wsl bash artifacts/t005/runtime_diagnosis/run_db_cbs_checker.sh
+.venv/Scripts/python.exe scripts/verify_t005_kinodynamic_reproduction.py --require-success
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git status --short

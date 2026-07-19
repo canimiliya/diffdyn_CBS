@@ -1,0 +1,1 @@
+./dynoplan/dynobench/check_trajectory_multirobot --result_file artifacts/t005/runtime_diagnosis/db_cbs_swap2_double_integrator/result_dbcbs_opt.yaml --env_file third_party/db-CBS/example/swap2_double_integrator.yaml --models_base_path ../dynoplan/dynobench/models/ --goal_tol 999999

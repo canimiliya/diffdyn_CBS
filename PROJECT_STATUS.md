@@ -1,6 +1,18 @@
 # PROJECT_STATUS
 
-## T005 MessagePack 与 db-CBS 运行推进（仍阻塞）
+## T005 正式 db-CBS 二维 benchmark 复现（已完成）
+
+- 锁定 commit `220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6` 的 db-CBS 使用正式启用的 `swap1_double_integrator.yaml` 与 `swap2_double_integrator.yaml` 实例运行成功。
+- 配置严格由 `third_party/db-CBS/example/algorithms.yaml` 的 `db-cbs.default` 提取；配置文件 SHA256 为 `46d89961022178535c031d65597fcbca3d6f1860ee32758544d0acaf698f8f72`。
+- 单机器人诊断退出码为 0，原始、联合及优化结果均非空，最终轨迹检查通过。
+- 正式双机器人实例首次运行即成功，无需重复；退出码为 0，solution cost 为 `12.2`，优化动作数为 `[69, 73]`，最终碰撞量为 `0`。
+- 官方 benchmark 同款 `check_trajectory_multirobot` 检查器退出码为 0；最大状态跳跃、状态边界、控制边界和最大碰撞均为 0。
+- T005 已完成，Gate G0 已通过；下一项唯一任务为 T100，但本轮未启动 T100。
+- 证据目录：`artifacts/t005/runtime_diagnosis/`；结构化状态：`artifacts/reproduction/kinodynamic/reproduction_status.json`。
+
+## T005 MessagePack 与 db-CBS 运行推进（历史阶段）
+
+以下内容记录当时的阶段性阻塞，已被上方正式 benchmark 成功结果取代。
 
 - 官方 MessagePack C++ `cpp-3.3.0`（commit `6e7deb809120881634b3ca895e66b2a946084f34`，BSL-1.0）通过外置源码头文件注入；最小 round-trip probe 编译、运行退出码均为 0。
 - db-CBS 在全新外置构建目录中配置、构建退出码均为 0。除 MessagePack 外，构建明确需要的 libxcrypt 4.4.36 与 Ipopt 3.14.19 均放在独立前缀，原 Crocoddyl 与 OMPL 前缀未修改。
@@ -11,7 +23,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T004 已完成；T005 已建立 Linux 隔离依赖环境但仍受 Crocoddyl 阻塞，尚未通过）`
+`G0：项目与第三方代码初始化（T000–T005 均已完成，已通过）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
@@ -114,4 +126,4 @@
 
 ## 下一项唯一任务
 
-继续 T005：在可用的隔离依赖前缀或 Ubuntu 22.04 依赖环境中重新执行 db-CBS；若仍不可行，再完成 db-LaCAM 的官方 2D 示例。本轮未启动后续任务。
+T100：定义 `State2D`、`Control2D`、`Trajectory` 数据结构。本轮未启动 T100。

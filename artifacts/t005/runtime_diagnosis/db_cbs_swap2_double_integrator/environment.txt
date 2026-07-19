@@ -1,0 +1,8 @@
+BASE_PREFIX=/home/xianyang/.t005-mamba-home/env-crocoddyl
+OMPL_PREFIX=/home/xianyang/.t005-mamba-home/ompl-1.6-prefix
+LIBXCRYPT_PREFIX=/home/xianyang/.t005-mamba-home/libxcrypt-prefix
+IPOPT_PREFIX=/home/xianyang/.t005-mamba-home/ipopt-prefix
+input_sha256=463ad6e378c6d205ad48f2a488ec35fd1320e7e0fdeb0c0301e2eae7206596eb
+algorithms_yaml_sha256=46d89961022178535c031d65597fcbca3d6f1860ee32758544d0acaf698f8f72
+motion_sha256=66b6a39765d554105d9ecd6b1bd2244673568e116c749871fe8936338d83454e
+random_seed=not exposed by db_cbs CLI

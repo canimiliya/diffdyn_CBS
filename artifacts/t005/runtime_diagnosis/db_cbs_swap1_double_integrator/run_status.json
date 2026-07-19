@@ -1,0 +1,10 @@
+{
+  "instance": "swap1_double_integrator.yaml",
+  "exit_code": 0,
+  "timeout_seconds": 120,
+  "result_files": {
+    "result_dbcbs.yaml": 4402,
+    "dbcbs_joint.yaml": 4402,
+    "result_dbcbs_opt.yaml": 5469
+  }
+}

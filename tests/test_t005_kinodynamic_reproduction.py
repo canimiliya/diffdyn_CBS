@@ -7,36 +7,26 @@ from scripts.verify_t005_kinodynamic_reproduction import (
 )
 
 
-def test_saved_t005_evidence_is_structurally_valid() -> None:
-    assert load_and_validate() == []
+def test_saved_t005_success_evidence_is_valid() -> None:
+    assert load_and_validate(require_success=True) == []
 
 
-def test_t005_does_not_claim_success_while_blocked() -> None:
-    assert load_and_validate(require_success=True)
-
-
-def test_success_status_requires_real_execution_evidence() -> None:
+def test_success_requires_official_multirobot_instance() -> None:
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
-    status["outcome"] = "succeeded"
-    status["status"] = "success"
+    status["official_instance"] = "swap1_double_integrator.yaml"
 
-    assert validate_status(status)
+    assert "db-CBS 成功证据必须使用 swap2_double_integrator.yaml" in validate_status(status)
 
 
-def test_saved_t005_evidence_proves_msgpack_is_resolved() -> None:
+def test_success_requires_nonempty_results() -> None:
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
-    msgpack = status["msgpack_source"]
+    status["result_files"] = []
 
-    assert msgpack["probe_compile_exit_code"] == 0
-    assert msgpack["probe_run_exit_code"] == 0
-    assert status["configure_exit_code"] == 0
-    assert status["build_exit_code"] == 0
+    assert "成功状态必须记录三个非空结果文件" in validate_status(status)
 
 
-def test_failed_real_run_is_not_misreported_as_success() -> None:
+def test_failed_checker_cannot_be_reported_as_success() -> None:
     status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    status["checker_exit_code"] = 1
 
-    assert status["real_planner_execution"] is True
-    assert status["run_exit_code"] != 0
-    assert status["solution_success"] is False
-    assert status["outcome"] == "blocked"
+    assert "checker_exit_code 必须为 0" in validate_status(status)

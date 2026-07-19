@@ -18,6 +18,19 @@
 - 因此仍未进行 build 或真实 planner 运行，T005 仍未完成。后续只能提供与该锁定源码兼容的 Crocoddyl 全套 Linux 前缀，或在官方支持的完整 Ubuntu 22.04/robotpkg 环境中重试。
 # T005 MessagePack and db-CBS runtime continuation
 
+## Official benchmark success
+
+- The formally enabled `swap1_double_integrator.yaml` diagnostic case completed
+  with all three output files and a feasible optimized trajectory.
+- The formally enabled two-robot `swap2_double_integrator.yaml` case completed on
+  its first run with solution cost 12.2 and all three output files.
+- The benchmark's official `check_trajectory_multirobot` command returned zero;
+  its report recorded zero maximum collision and finite goal distance.
+- The earlier `swap2_demo.yaml` constraint exception is therefore specific to
+  that demo execution and does not block reproduction of the enabled benchmark.
+- db-LaCAM fallback was not entered because db-CBS met every T005 success gate.
+- No third-party source or configuration file was changed. T100 was not started.
+
 - MessagePack C++ header dependency was resolved without changing third-party source.
 - The real `db_cbs` executable was produced successfully.
 - The official two-robot `swap2_demo.yaml` was run twice with the official default

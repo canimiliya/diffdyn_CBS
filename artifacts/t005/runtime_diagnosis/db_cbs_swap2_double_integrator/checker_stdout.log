@@ -1,0 +1,33 @@
+input 
+models_base_path: ../dynoplan/dynobench/models/
+env_file: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/example/swap2_double_integrator.yaml
+result_file: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/runtime_diagnosis/db_cbs_swap2_double_integrator/result_dbcbs_opt.yaml
+traj_tol: 0.01
+goal_tol: 999999
+col_tol: 0.01
+x_bound_tol: 0.01
+u_bound_tol: 0.01
+***
+Loading yaml file: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/third_party/db-CBS/example/swap2_double_integrator.yaml
+8
+Loading file: /mnt/d/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/t005/runtime_diagnosis/db_cbs_swap2_double_integrator/result_dbcbs_opt.yaml
+warning: for uzero I use zeros, which will not make sense for quadrotor
+robot types are 
+Robot Factory: loading file: ../dynoplan/dynobench/models/double_integrator_0.yaml
+dynamics: integrator2_2d
+loading file: ../dynoplan/dynobench/models/double_integrator_0.yaml
+init done
+Robot Factory: loading file: ../dynoplan/dynobench/models/double_integrator_0.yaml
+dynamics: integrator2_2d
+loading file: ../dynoplan/dynobench/models/double_integrator_0.yaml
+init done
+init done
+states.back(): [3.99987,2.5,0.00018172,7.1932e-06,1.00004,2.5,-3.58712e-05,1.42987e-06]
+goal: [4,2.5,0,0,1,2.5,0,0]
+ -- Checking trajectory -- 
+max_jump: 0
+x_bound_distance: 0
+u_bound_distance: 0
+goal_distance: 0.000278881
+start_distance: 0
+max_collision: 0
