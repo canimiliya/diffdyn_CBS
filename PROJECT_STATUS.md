@@ -1,5 +1,14 @@
 # PROJECT_STATUS
 
+## T101 可微二维双积分器（已完成）
+
+- 新增 `DifferentiableDoubleIntegrator`，以解析恒加速度离散公式实现批次张量 `step` 和多步 `rollout`。
+- `step` 接口为 `[batch, 4] + [batch, 2] -> [batch, 4]`；`rollout` 为 `[batch, 4] + [batch, horizon, 2] -> [batch, horizon + 1, 4]`，包含初始状态并支持零 horizon。
+- 输入验证覆盖 Tensor 类型、浮点 dtype、shape、batch、dtype 和 device 一致性；输出保持 dtype、device 与 autograd 计算图。
+- 专用测试 `37 passed, 1 skipped`；跳过项仅为当前 CPU 环境无法执行的 CUDA/CPU device mismatch 测试。自动验收通过，全量测试 `83 passed, 1 skipped`。
+- 大 action 按解析公式直接传播；未实现速度或加速度裁剪、碰撞、原语、搜索或 T102。
+- 当前 Gate 为 G1；下一项唯一任务为 T102。
+
 ## T100 核心规划数据结构（已完成）
 
 - 新增不可变、带 slots 的 `State2D` 和 `Control2D`，验证数值有限性，并拒绝非法离散时间步。
@@ -32,7 +41,7 @@
 
 ## 当前 Gate
 
-`G1：无学习的单机器人动力学搜索（T100 已完成，进行中）`
+`G1：无学习的单机器人动力学搜索（T100–T101 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
@@ -135,4 +144,4 @@
 
 ## 下一项唯一任务
 
-T101：实现可微二维双积分器 `DifferentiableDoubleIntegrator`。本轮未启动 T101。
+T102：实现速度、加速度边界测试。本轮未启动 T102。
