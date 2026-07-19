@@ -1,0 +1,4 @@
+platform=Windows PowerShell with project virtual environment
+python=3.13.9
+implementation=standard-library dataclasses only
+third_party_dependencies=none

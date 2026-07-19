@@ -13,7 +13,7 @@
 
 ## Gate G1：无学习的单机器人动力学搜索
 
-- [ ] T100 定义 `State2D`、`Control2D`、`Trajectory` 数据结构。
+- [x] T100 定义 `State2D`、`Control2D`、`Trajectory` 数据结构。
 - [ ] T101 实现可微二维双积分器 `DifferentiableDoubleIntegrator`。
 - [ ] T102 实现速度、加速度边界测试。
 - [ ] T103 实现圆盘机器人与栅格障碍的 SDF/距离查询。

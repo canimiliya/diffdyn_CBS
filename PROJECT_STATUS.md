@@ -1,5 +1,14 @@
 # PROJECT_STATUS
 
+## T100 核心规划数据结构（已完成）
+
+- 新增不可变、带 slots 的 `State2D` 和 `Control2D`，验证数值有限性，并拒绝非法离散时间步。
+- 新增 `Trajectory`，验证非空状态序列、状态/控制长度关系、元素类型、非负有限 cost 和严格递增时间。
+- `Trajectory` 防御性复制输入列表，并提供 `start`、`end`、`duration_steps` 与控制段数量接口。
+- 专用测试 `31 passed`，自动验收输出 `T100 core types validation passed`，全量测试 `46 passed`。
+- 未引入第三方依赖；未实现动力学、边界裁剪、碰撞检测或 T101。
+- 当前 Gate 为 G1；下一项唯一任务为 T101。
+
 ## T005 正式 db-CBS 二维 benchmark 复现（已完成）
 
 - 锁定 commit `220fc05c8f9dfe41ce02fa0d6bffea9eb71886a6` 的 db-CBS 使用正式启用的 `swap1_double_integrator.yaml` 与 `swap2_double_integrator.yaml` 实例运行成功。
@@ -23,7 +32,7 @@
 
 ## 当前 Gate
 
-`G0：项目与第三方代码初始化（T000–T005 均已完成，已通过）`
+`G1：无学习的单机器人动力学搜索（T100 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
@@ -126,4 +135,4 @@
 
 ## 下一项唯一任务
 
-T100：定义 `State2D`、`Control2D`、`Trajectory` 数据结构。本轮未启动 T100。
+T101：实现可微二维双积分器 `DifferentiableDoubleIntegrator`。本轮未启动 T101。
