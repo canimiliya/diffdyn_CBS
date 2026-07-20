@@ -1,0 +1,8 @@
+{
+  "dynamics_replay_valid": null,
+  "expected_failure": true,
+  "finite_termination": true,
+  "minimum_sampled_clearance": null,
+  "space_time_valid": null,
+  "static_valid": null
+}

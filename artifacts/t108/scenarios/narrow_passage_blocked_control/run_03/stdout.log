@@ -1,0 +1,1 @@
+narrow_passage_blocked_control run=03 success=False reason=expansion_limit expansions=3000 generated=14995 accepted=4193 cost=None time=2.821486s

@@ -1,0 +1,12 @@
+{
+  "accepted": 72,
+  "closed_size": 24,
+  "expansions": 24,
+  "generated": 115,
+  "number_of_controls": 8,
+  "number_of_states": 9,
+  "planning_time_seconds": 0.021361399965826422,
+  "reopened": 0,
+  "solution_cost": 4.0,
+  "termination_reason": "goal_reached"
+}

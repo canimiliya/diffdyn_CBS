@@ -1,0 +1,1 @@
+time_forbidden run=03 success=True reason=goal_reached expansions=24 generated=115 accepted=72 cost=4.0 time=0.021577s

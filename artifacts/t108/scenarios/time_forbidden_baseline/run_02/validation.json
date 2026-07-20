@@ -1,0 +1,15 @@
+{
+  "actions_valid": true,
+  "cost_valid": true,
+  "dynamics_replay_valid": true,
+  "minimum_sampled_clearance": 0.75,
+  "position_goal_valid": true,
+  "shape_valid": true,
+  "space_time_valid": true,
+  "speeds_valid": true,
+  "start_valid": true,
+  "states_finite": true,
+  "static_valid": true,
+  "time_valid": true,
+  "velocity_goal_valid": true
+}

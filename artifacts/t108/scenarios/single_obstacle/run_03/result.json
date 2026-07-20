@@ -1,0 +1,9 @@
+{
+  "pruned_closed": 104,
+  "pruned_constraints": 0,
+  "pruned_static": 413,
+  "pruned_time": 0,
+  "solution_cost": 7.0,
+  "success": true,
+  "termination_reason": "goal_reached"
+}

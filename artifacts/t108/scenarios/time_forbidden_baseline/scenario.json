@@ -1,0 +1,47 @@
+{
+  "constraints": [],
+  "dynamics": {
+    "amax": 1.0,
+    "dt": 0.5,
+    "vmax": 1.5
+  },
+  "expected_success": true,
+  "goal": {
+    "px": 3,
+    "py": 3,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  },
+  "map": {
+    "height": 24,
+    "occupied_cells": [],
+    "origin_x": 0.0,
+    "origin_y": 0.0,
+    "resolution": 0.25,
+    "width": 40
+  },
+  "name": "time_forbidden_baseline",
+  "primitive_library": {
+    "acceleration_levels": 1,
+    "primitive_steps": 2
+  },
+  "robot_radius": 0.2,
+  "safety_margin": 0.05,
+  "search_config": {
+    "goal_position_tolerance": 0.13,
+    "goal_velocity_tolerance": 0.13,
+    "heuristic_weight": 1.0,
+    "max_expansions": 5000,
+    "max_time_steps": 32,
+    "position_resolution": 0.125,
+    "velocity_resolution": 0.25
+  },
+  "start": {
+    "px": 1,
+    "py": 3,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  }
+}

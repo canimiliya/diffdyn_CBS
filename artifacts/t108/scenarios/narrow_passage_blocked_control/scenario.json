@@ -1,0 +1,224 @@
+{
+  "constraints": [],
+  "dynamics": {
+    "amax": 1.0,
+    "dt": 0.5,
+    "vmax": 1.5
+  },
+  "expected_success": false,
+  "goal": {
+    "px": 5,
+    "py": 3.25,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  },
+  "map": {
+    "height": 24,
+    "occupied_cells": [
+      {
+        "col": 11,
+        "row": 0
+      },
+      {
+        "col": 12,
+        "row": 0
+      },
+      {
+        "col": 11,
+        "row": 1
+      },
+      {
+        "col": 12,
+        "row": 1
+      },
+      {
+        "col": 11,
+        "row": 2
+      },
+      {
+        "col": 12,
+        "row": 2
+      },
+      {
+        "col": 11,
+        "row": 3
+      },
+      {
+        "col": 12,
+        "row": 3
+      },
+      {
+        "col": 11,
+        "row": 4
+      },
+      {
+        "col": 12,
+        "row": 4
+      },
+      {
+        "col": 11,
+        "row": 5
+      },
+      {
+        "col": 12,
+        "row": 5
+      },
+      {
+        "col": 11,
+        "row": 6
+      },
+      {
+        "col": 12,
+        "row": 6
+      },
+      {
+        "col": 11,
+        "row": 7
+      },
+      {
+        "col": 12,
+        "row": 7
+      },
+      {
+        "col": 11,
+        "row": 8
+      },
+      {
+        "col": 12,
+        "row": 8
+      },
+      {
+        "col": 11,
+        "row": 9
+      },
+      {
+        "col": 12,
+        "row": 9
+      },
+      {
+        "col": 11,
+        "row": 10
+      },
+      {
+        "col": 12,
+        "row": 10
+      },
+      {
+        "col": 11,
+        "row": 11
+      },
+      {
+        "col": 12,
+        "row": 11
+      },
+      {
+        "col": 11,
+        "row": 14
+      },
+      {
+        "col": 12,
+        "row": 14
+      },
+      {
+        "col": 11,
+        "row": 15
+      },
+      {
+        "col": 12,
+        "row": 15
+      },
+      {
+        "col": 11,
+        "row": 16
+      },
+      {
+        "col": 12,
+        "row": 16
+      },
+      {
+        "col": 11,
+        "row": 17
+      },
+      {
+        "col": 12,
+        "row": 17
+      },
+      {
+        "col": 11,
+        "row": 18
+      },
+      {
+        "col": 12,
+        "row": 18
+      },
+      {
+        "col": 11,
+        "row": 19
+      },
+      {
+        "col": 12,
+        "row": 19
+      },
+      {
+        "col": 11,
+        "row": 20
+      },
+      {
+        "col": 12,
+        "row": 20
+      },
+      {
+        "col": 11,
+        "row": 21
+      },
+      {
+        "col": 12,
+        "row": 21
+      },
+      {
+        "col": 11,
+        "row": 22
+      },
+      {
+        "col": 12,
+        "row": 22
+      },
+      {
+        "col": 11,
+        "row": 23
+      },
+      {
+        "col": 12,
+        "row": 23
+      }
+    ],
+    "origin_x": 0.0,
+    "origin_y": 0.0,
+    "resolution": 0.25,
+    "width": 40
+  },
+  "name": "narrow_passage_blocked_control",
+  "primitive_library": {
+    "acceleration_levels": 1,
+    "primitive_steps": 2
+  },
+  "robot_radius": 0.2,
+  "safety_margin": 0.05,
+  "search_config": {
+    "goal_position_tolerance": 0.13,
+    "goal_velocity_tolerance": 0.13,
+    "heuristic_weight": 1.0,
+    "max_expansions": 3000,
+    "max_time_steps": 32,
+    "position_resolution": 0.125,
+    "velocity_resolution": 0.25
+  },
+  "start": {
+    "px": 1,
+    "py": 3.25,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  }
+}

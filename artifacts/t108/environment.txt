@@ -1,0 +1,7 @@
+OS: Microsoft Windows 10 家庭中文版 10.0.19045
+CPU: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+Python: 3.13.9
+pytest: 9.1.1
+PyTorch: 2.13.0+cpu
+CUDA available: False
+Project baseline commit: fba3d96e9bbbf8108b6df84cea13fddb3a667827

@@ -92,11 +92,18 @@ class MotionPrimitiveAStarResult:
     planning_time_seconds: float
     solution_cost: float | None
     termination_reason: str
+    pruned_time: int = 0
+    pruned_static: int = 0
+    pruned_constraints: int = 0
+    pruned_closed: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.success, bool):
             raise TypeError("success must be a bool")
-        for name in ("expansions", "generated", "accepted", "reopened", "closed_size"):
+        for name in (
+            "expansions", "generated", "accepted", "reopened", "closed_size",
+            "pruned_time", "pruned_static", "pruned_constraints", "pruned_closed",
+        ):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, int):
                 raise TypeError(f"{name} must be a non-negative integer")
@@ -308,6 +315,10 @@ class MotionPrimitiveAStar:
         closed_size: int,
         started_at: float,
         termination_reason: str,
+        pruned_time: int = 0,
+        pruned_static: int = 0,
+        pruned_constraints: int = 0,
+        pruned_closed: int = 0,
     ) -> MotionPrimitiveAStarResult:
         return MotionPrimitiveAStarResult(
             success=success,
@@ -320,6 +331,10 @@ class MotionPrimitiveAStar:
             planning_time_seconds=time.perf_counter() - started_at,
             solution_cost=trajectory.cost if trajectory is not None else None,
             termination_reason=termination_reason,
+            pruned_time=pruned_time,
+            pruned_static=pruned_static,
+            pruned_constraints=pruned_constraints,
+            pruned_closed=pruned_closed,
         )
 
     def plan(
@@ -366,7 +381,7 @@ class MotionPrimitiveAStar:
             (self.config.heuristic_weight * root_h, root_h, 0.0, root.node_id)
         ]
         expansions = generated = accepted = reopened = 0
-        pruned_time = 0
+        pruned_time = pruned_static = pruned_constraints = pruned_closed = 0
         next_node_id = 1
         edge_cost = self.primitive_library.primitive_steps * self.dynamics.dt
 
@@ -390,6 +405,9 @@ class MotionPrimitiveAStar:
                         generated=generated, accepted=accepted, reopened=reopened,
                         closed_size=len(closed_keys), started_at=started_at,
                         termination_reason=reason,
+                        pruned_time=pruned_time, pruned_static=pruned_static,
+                        pruned_constraints=pruned_constraints,
+                        pruned_closed=pruned_closed,
                     )
 
             if expansions >= self.config.max_expansions:
@@ -398,6 +416,9 @@ class MotionPrimitiveAStar:
                     generated=generated, accepted=accepted, reopened=reopened,
                     closed_size=len(closed_keys), started_at=started_at,
                     termination_reason="expansion_limit",
+                    pruned_time=pruned_time, pruned_static=pruned_static,
+                    pruned_constraints=pruned_constraints,
+                    pruned_closed=pruned_closed,
                 )
 
             initial = torch.tensor(
@@ -426,6 +447,7 @@ class MotionPrimitiveAStar:
                 if not self.static_collision_checker.trajectory_static_valid(
                     local, radius=radius, safety_margin=safety_margin
                 ):
+                    pruned_static += 1
                     continue
                 if not all(
                     self.space_time_collision_checker.segment_constraints_valid(
@@ -433,12 +455,14 @@ class MotionPrimitiveAStar:
                     )
                     for first, second in zip(local_states, local_states[1:])
                 ):
+                    pruned_constraints += 1
                     continue
                 child = local_states[-1]
                 child_key = self._key(child)
                 child_g = node.g + edge_cost
                 old_g = best_g.get(child_key)
                 if old_g is not None and child_g >= old_g - self._G_TOLERANCE:
+                    pruned_closed += 1
                     continue
                 if old_g is not None:
                     reopened += 1
@@ -465,4 +489,6 @@ class MotionPrimitiveAStar:
             generated=generated, accepted=accepted, reopened=reopened,
             closed_size=len(closed_keys), started_at=started_at,
             termination_reason=reason,
+            pruned_time=pruned_time, pruned_static=pruned_static,
+            pruned_constraints=pruned_constraints, pruned_closed=pruned_closed,
         )
