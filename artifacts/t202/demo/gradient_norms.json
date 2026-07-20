@@ -1,0 +1,11 @@
+{
+  "goal_grad_norm": 122.92005157470703,
+  "obstacle_grad_norm": 2.9808952604071237e-06,
+  "dynamic_grad_norm": 0.7351224422454834,
+  "control_grad_norm": 0.3773936629295349,
+  "smoothness_grad_norm": 0.0066088722087442875,
+  "boundary_grad_norm": 0.0,
+  "total_grad_norm": 122.83256530761719,
+  "initial_state_grad_norm": 28.69146156311035,
+  "num_nonfinite_gradients": 0
+}

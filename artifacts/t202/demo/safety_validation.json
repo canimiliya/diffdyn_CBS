@@ -1,0 +1,32 @@
+{
+  "trajectories": [
+    {
+      "batch_index": 0,
+      "static_valid_t104": true,
+      "dynamic_valid_t105": false,
+      "num_constraints": 1
+    },
+    {
+      "batch_index": 1,
+      "static_valid_t104": false,
+      "dynamic_valid_t105": false,
+      "num_constraints": 1
+    },
+    {
+      "batch_index": 2,
+      "static_valid_t104": true,
+      "dynamic_valid_t105": true,
+      "num_constraints": 1
+    },
+    {
+      "batch_index": 3,
+      "static_valid_t104": true,
+      "dynamic_valid_t105": true,
+      "num_constraints": 0
+    }
+  ],
+  "all_static_valid": false,
+  "all_dynamic_valid": false,
+  "warning": "Randomly initialized policy trajectories may be unsafe.",
+  "distinction": "T202 losses are differentiable signals; T104/T105 are independent safety checks."
+}

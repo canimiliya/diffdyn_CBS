@@ -1,0 +1,8 @@
+total=70.411613464
+components=goal:70.299812317, obstacle:0.000000007, dynamic:0.111671411, control:0.012747770, smoothness:0.000189339, boundary:0.000000000
+rollout_forward_seconds=0.030749600
+loss_forward_seconds=0.002494100
+backward_seconds=0.022466200
+total_grad_norm=122.832565308
+Loss values and gradients do not mean the policy has been trained.
+T202 APG loss demo completed

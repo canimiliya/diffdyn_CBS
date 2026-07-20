@@ -1,0 +1,10 @@
+{
+  "rollout_forward_seconds": 0.030749599973205477,
+  "loss_forward_seconds": 0.0024941000156104565,
+  "backward_seconds": 0.022466199996415526,
+  "policy_num_parameters": 20997,
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "peak_cuda_memory_bytes": null
+}

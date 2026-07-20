@@ -1,0 +1,27 @@
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git log -8 --oneline
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_losses.py -q
+.venv/Scripts/python.exe scripts/run_t202_apg_loss_demo.py
+.venv/Scripts/python.exe scripts/verify_t202_apg_losses.py
+.venv/Scripts/python.exe -m pytest tests/test_apg_policy.py tests/test_apg_rollout.py -q
+.venv/Scripts/python.exe -m pytest tests/test_policy_contracts.py tests/test_policy_observation_builder.py -q
+.venv/Scripts/python.exe -m pytest tests/test_double_integrator.py tests/test_dynamics_bounds.py tests/test_grid_sdf.py tests/test_fixed_primitives.py -q
+.venv/Scripts/python.exe -m pytest tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_policy.py tests/test_apg_rollout.py tests/test_policy_contracts.py tests/test_policy_observation_builder.py tests/test_double_integrator.py tests/test_dynamics_bounds.py tests/test_grid_sdf.py tests/test_fixed_primitives.py tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py -q
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git diff --stat
+git status --short
+git -C third_party/EECBS status --short
+git -C third_party/db-CBS status --short
+git -C third_party/db-lacam status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/K-CBS status --short
+git -C third_party/Kinodynamic-Conflict-Based-Search status --short
+git -C third_party/mapf-visualizer status --short
+git commit -m "feat(t202): implement differentiable APG loss suite"
+git rev-parse HEAD
+git status --short

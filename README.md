@@ -65,6 +65,18 @@ rollout 以 temperature Softmax 得到 `[B,N]` 权重，并将完整
 软控制通常不等于任何真实离散原语，只用于保持 BPTT 梯度；真实搜索仍
 使用完整离散原语库。T201 没有正式损失、optimizer、训练或搜索集成。
 
+## T202 可微 APG 损失
+
+`APGLoss` 在 T201 rollout 上计算六个零维可微组件：终端位置/速度目标误差、
+T103 SDF 静态净空软铰链、闭区间时空圆禁区软铰链、软控制能量、相邻微步
+控制差和二维速度/加速度越界。`APGLossConfig` 显式保存六个非负权重及
+softness，不进行自动权重归一化或自适应调整。
+
+静态与动态惩罚使用数值稳定的 `softplus(z/beta)*beta`。这些损失是训练
+信号，不替代 T104/T105 的独立连续安全检查；硬边界 T201 rollout 的
+boundary loss 通常为零。T202 没有 optimizer、参数更新、curriculum、
+训练、PPO 或搜索集成。
+
 ## 5. 环境建议
 
 默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。

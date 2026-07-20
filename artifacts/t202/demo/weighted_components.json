@@ -1,0 +1,38 @@
+{
+  "goal": {
+    "unweighted": 70.29981231689453,
+    "weight": 1.0,
+    "weighted": 70.29981231689453,
+    "absolute_fraction": 0.998412182546622
+  },
+  "obstacle": {
+    "unweighted": 6.61631593956713e-09,
+    "weight": 1.0,
+    "weighted": 6.61631593956713e-09,
+    "absolute_fraction": 9.396625993628303e-11
+  },
+  "dynamic": {
+    "unweighted": 0.11167141050100327,
+    "weight": 1.0,
+    "weighted": 0.11167141050100327,
+    "absolute_fraction": 0.0015859800049504832
+  },
+  "control": {
+    "unweighted": 0.012747770175337791,
+    "weight": 0.01,
+    "weighted": 0.00012747770175337793,
+    "absolute_fraction": 1.810464156858502e-06
+  },
+  "smoothness": {
+    "unweighted": 0.0001893389708129689,
+    "weight": 0.01,
+    "weighted": 1.893389708129689e-06,
+    "absolute_fraction": 2.689030437782229e-08
+  },
+  "boundary": {
+    "unweighted": 0.0,
+    "weight": 1.0,
+    "weighted": 0.0,
+    "absolute_fraction": 0.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "terminal_position_error": 8.28889274597168,
+  "terminal_velocity_error": 0.3177965581417084,
+  "minimum_static_clearance": 0.21749058365821838,
+  "minimum_dynamic_clearance": -0.699999988079071,
+  "maximum_speed": 0.4207374155521393,
+  "maximum_acceleration": 0.16091382503509521
+}

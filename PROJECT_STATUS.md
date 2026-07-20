@@ -1,5 +1,27 @@
 # PROJECT_STATUS
 
+## T202 六类可微 APG 损失（已完成）
+
+- 新增严格的 `APGLossConfig`、`APGLossResult` 和 `APGLoss`，实现目标、
+  T103 静态 SDF、闭区间动态圆禁区、控制、平滑及二维动力学边界六类损失。
+- 静态和动态项使用稳定 Softplus 平滑铰链；动态 active mask 完全张量化，
+  支持 `M=0`、无 active constraint 和 padding，禁区半径不重复叠加机器人半径。
+- 总损失严格按六个显式非负权重相加；全零权重仍返回可 backward 的零 Tensor。
+  没有自动权重归一化、running statistics 或 adaptive weighting。
+- 真实 T201 rollout 的 total、策略参数和初始状态梯度有限；六个组件已独立
+  诊断。硬边界 rollout 的 boundary 为零，人工二维 L2 越界数据产生正惩罚。
+- demo 中 goal 项占绝对加权和约 `99.84%`，如实记录为 T203/T204 调参风险，
+  本轮未自动改变权重或宣称权重已调优。
+- T104/T105 仅在 loss 计算后独立报告安全性；随机初始化策略的四条轨迹并非
+  全部安全，未将可微损失误报为安全真值或训练成功。
+- 演示和证据位于 `artifacts/t202/`。未引入依赖，未实现 optimizer、参数
+  更新、curriculum、训练、PPO 或搜索集成，也未修改第三方源码。
+- T202 专用测试 `72 passed, 1 skipped`；T201 回归 `40 passed, 2 skipped`；
+  T200 回归 `48 passed, 1 skipped`；动力学/几何/原语回归
+  `143 passed, 2 skipped`；T107/T108 回归 `26 passed`；独立验收通过，
+  全量测试 `438 passed, 6 skipped`。
+- 当前 Gate 为 G2：T200–T202 已完成；下一项唯一任务为 T203，本轮未启动。
+
 ## T201 闭环可微 APG rollout（已完成）
 
 - 新增两层 128 单元 Tanh MLP，输入 T200 flatten observation，输出全部

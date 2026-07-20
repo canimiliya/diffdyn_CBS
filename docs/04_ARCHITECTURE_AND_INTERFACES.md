@@ -195,6 +195,32 @@ BPTT 路径为最终测试标量，经双积分器、软控制、Softmax、raw s
 观察回到策略参数及初始状态。软混合控制不一定是一个真实离散原语，也不
 作为搜索输出；T202 才定义正式损失，T300/T301 才把分数用于离散搜索排序。
 
+### T202 六类可微损失
+
+设 `soft_hinge(z; beta) = softplus(z / beta) * beta`。六个组件为：
+
+```text
+goal       = mean(||pT-pg||² + goal_velocity_scale * ||vT-vg||²)
+obstacle   = mean(soft_hinge(-static_clearance; obstacle_softness)²)
+dynamic    = sum(active * soft_hinge(-dynamic_clearance; dynamic_softness)²)
+             / max(sum(active), 1)
+control    = mean(||u||²)
+smoothness = mean(||u[t]-u[t-1]||²)，T<2 时为可微零
+boundary   = mean(ReLU(||v||-vmax)²) + mean(ReLU(||u||-amax)²)
+```
+
+动态 active mask 同时要求 constraint mask 为真，且 rollout 整数时间位于
+闭区间 `[start_step,end_step]`。`M=0` 或没有 active constraint 时 dynamic
+loss 和 minimum dynamic clearance 均约定为有限零标量。动态禁止半径已是
+机器人中心完整禁区，不重复加 robot radius。
+
+总损失严格为六个配置权重与对应组件的乘积之和，不自动归一化权重，也不
+使用 running statistics 或 adaptive weighting。静态项使用 T103 可微 SDF；
+T104/T105 bool 检查只用于损失计算后的独立安全验证。由于 T201 硬投影速度
+且软控制位于原语凸包，真实 rollout 的 boundary loss 通常为零；人工越界
+数据仅用于单元测试。T203 才定义 curriculum，本阶段没有 optimizer、参数
+更新或训练结论；T300/T301 才接入搜索排序。
+
 策略观察不包含原语 ID；输出列按固定库 primitive ID 对齐为 raw scores。
 
 ## 7. 原语排序接口

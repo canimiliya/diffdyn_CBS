@@ -1,0 +1,21 @@
+{
+  "batch": 4,
+  "decision_horizon": 8,
+  "primitive_steps": 2,
+  "micro_steps": 16,
+  "num_primitives": 5,
+  "temperature": 0.8,
+  "robot_radius": 0.2,
+  "safety_margin": 0.05,
+  "loss_config": {
+    "goal_weight": 1.0,
+    "obstacle_weight": 1.0,
+    "dynamic_weight": 1.0,
+    "control_weight": 0.01,
+    "smoothness_weight": 0.01,
+    "boundary_weight": 1.0,
+    "goal_velocity_scale": 1.0,
+    "obstacle_softness": 0.05,
+    "dynamic_softness": 0.05
+  }
+}
