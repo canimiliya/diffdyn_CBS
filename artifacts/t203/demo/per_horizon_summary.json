@@ -1,0 +1,22 @@
+[
+  {
+    "decision_horizon": 4,
+    "updates": 2,
+    "all_finite": true
+  },
+  {
+    "decision_horizon": 8,
+    "updates": 2,
+    "all_finite": true
+  },
+  {
+    "decision_horizon": 16,
+    "updates": 2,
+    "all_finite": true
+  },
+  {
+    "decision_horizon": 32,
+    "updates": 3,
+    "all_finite": true
+  }
+]

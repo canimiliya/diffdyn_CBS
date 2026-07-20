@@ -1,0 +1,6 @@
+updates=9
+horizons=[4, 4, 8, 8, 16, 16, 32, 32, 32]
+any_clipped=True
+parameters_unchanged=True
+deterministic=True
+T203 curriculum and gradient clipping demo completed

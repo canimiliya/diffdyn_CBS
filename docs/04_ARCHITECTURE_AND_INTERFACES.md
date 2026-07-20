@@ -223,6 +223,18 @@ T104/T105 bool 检查只用于损失计算后的独立安全验证。由于 T201
 
 策略观察不包含原语 ID；输出列按固定库 primitive ID 对齐为 raw scores。
 
+### T203 短视界课程与全局梯度裁剪
+
+课程配置由严格递增的 `(decision_horizon, num_updates)` 阶段组成。update index
+采用零起始、左闭右开阶段区间；超过全部名义更新数后继续使用最终阶段，且
+`stage_update_index` 继续增长。课程对象不保存当前阶段或更新计数。
+
+rollout 的 `decision_horizon` 关键字参数只影响当前前向传播，不修改
+`APGRolloutConfig`。梯度裁剪对所有非空参数梯度联合计算 L2 范数，并通过
+`torch.nn.utils.clip_grad_norm_` 施加单一比例；无梯度和全零梯度是合法输入，
+非有限或稀疏梯度在任何修改前失败。该接口不清空梯度、不创建 optimizer、
+不执行参数更新。
+
 ## 7. 原语排序接口
 
 ```python

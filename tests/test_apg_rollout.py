@@ -292,6 +292,28 @@ def test_repeated_rollout_is_deterministic() -> None:
         torch.testing.assert_close(getattr(first, name), getattr(second, name))
 
 
+@pytest.mark.parametrize("horizon", [4, 8, 16, 32])
+def test_decision_horizon_override_preserves_config_and_shapes(horizon: int) -> None:
+    rollout = make_rollout(horizon=3)
+    result = rollout(make_batch(1), robot_radius=.2, decision_horizon=horizon)
+    assert rollout.config.decision_horizon == 3
+    assert result.states.shape == (1, horizon * 2 + 1, 4)
+    assert result.decision_states.shape == (1, horizon + 1, 4)
+    assert result.controls.shape == (1, horizon * 2, 2)
+    assert result.primitive_scores.shape == (1, horizon, 5)
+
+
+def test_decision_horizon_override_validation_and_default_compatibility() -> None:
+    rollout = make_rollout(horizon=3)
+    batch = make_batch(1)
+    default = rollout(batch, robot_radius=.2)
+    explicit = rollout(batch, robot_radius=.2, decision_horizon=3)
+    torch.testing.assert_close(default.states, explicit.states)
+    for value in (0, -1, 1.5, True):
+        with pytest.raises((TypeError, ValueError)):
+            rollout(batch, robot_radius=.2, decision_horizon=value)  # type: ignore[arg-type]
+
+
 def test_core_training_path_contains_no_forbidden_discrete_or_detach_operations() -> None:
     root = Path(__file__).parents[1] / "src" / "diffguide_cbs"
     paths = [

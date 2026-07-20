@@ -1,0 +1,5 @@
+{
+  "max_norm": 1.0,
+  "any_clipped": true,
+  "all_after_within_limit": true
+}

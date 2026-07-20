@@ -5,6 +5,13 @@ from .policy import APGPolicyConfig, APGPrimitivePolicy
 from .rollout import APGRollout, APGRolloutBatch, APGRolloutConfig, APGRolloutResult
 
 __all__ = [
+    "APGCurriculum",
+    "APGCurriculumConfig",
+    "APGCurriculumProgress",
+    "APGCurriculumStage",
+    "APGGradientClipConfig",
+    "APGGradientClipResult",
+    "clip_apg_gradients",
     "APGPolicyConfig",
     "APGPrimitivePolicy",
     "APGLoss",
@@ -15,3 +22,14 @@ __all__ = [
     "APGRolloutConfig",
     "APGRolloutResult",
 ]
+from .curriculum import (
+    APGCurriculum,
+    APGCurriculumConfig,
+    APGCurriculumProgress,
+    APGCurriculumStage,
+)
+from .gradients import (
+    APGGradientClipConfig,
+    APGGradientClipResult,
+    clip_apg_gradients,
+)

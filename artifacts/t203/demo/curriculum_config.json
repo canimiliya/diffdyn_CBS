@@ -1,0 +1,24 @@
+{
+  "stages": [
+    {
+      "decision_horizon": 4,
+      "num_updates": 2
+    },
+    {
+      "decision_horizon": 8,
+      "num_updates": 2
+    },
+    {
+      "decision_horizon": 16,
+      "num_updates": 2
+    },
+    {
+      "decision_horizon": 32,
+      "num_updates": 2
+    }
+  ],
+  "total_scheduled_updates": 8,
+  "batch_size": 4,
+  "primitive_steps": 2,
+  "temperature": 0.8
+}

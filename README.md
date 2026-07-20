@@ -77,6 +77,16 @@ softness，不进行自动权重归一化或自适应调整。
 boundary loss 通常为零。T202 没有 optimizer、参数更新、curriculum、
 训练、PPO 或搜索集成。
 
+## T203 短视界 curriculum 与梯度裁剪
+
+`APGCurriculum` 将零起始的 update index 确定性映射到严格递增的 decision
+horizon；名义调度结束后保持最终视界，不持有隐式更新状态。`APGRollout.forward`
+可按单次调用覆写视界，默认行为仍使用 T201 配置。
+
+`clip_apg_gradients` 在完整 APG 参数集合上计算二范数并使用一个全局系数裁剪；
+它先检查全部已有梯度，拒绝非有限值和稀疏梯度，且不创建 optimizer、不更新参数。
+T203 仅提供训练稳定性基础设施，没有任务数据集、训练循环、PPO 或搜索集成。
+
 ## 5. 环境建议
 
 默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。

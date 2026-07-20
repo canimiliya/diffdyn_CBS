@@ -1,5 +1,25 @@
 # PROJECT_STATUS
 
+## T203 短视界 curriculum 与梯度裁剪（已完成）
+
+- 新增不可变课程阶段、配置和进度记录；调度为 `4/8/16/32`，每阶段 2 个
+  update，零起始、左闭右开，名义调度结束后稳定停留在最终视界。
+- T201 rollout 新增单次 `decision_horizon` 覆写；默认输出兼容原行为，覆写
+  不修改配置，4/8/16/32 视界均完成真实前向、损失和反向传播。
+- 新增 APG 全局 L2 梯度裁剪。裁剪前检查有限性及稀疏布局，无梯度和零梯度
+  保持稳定；裁剪不改变参数、不清空梯度，也不创建或调用 optimizer。
+- 确定性演示使用 `B=4`、`P=2`、temperature `0.8`、CPU float32 和
+  `max_norm=1.0`，覆盖 9 个 update（含调度结束后一步），至少一次真实裁剪，
+  重复执行指标一致且参数不变。
+- 实现与证据位于 `src/diffguide_cbs/apg/`、`tests/test_apg_curriculum*.py`、
+  `tests/test_apg_gradient_clipping.py`、`scripts/*t203*` 和 `artifacts/t203/`。
+- 课程、裁剪、集成测试分别为 `7 passed`、`3 passed`、`1 passed`；T201/T202
+  回归 `117 passed, 3 skipped`，T200 回归 `48 passed, 1 skipped`，组件回归
+  `189 passed, 2 skipped`，T107/T108 回归 `26 passed`，独立验证通过，全量
+  测试 `454 passed, 6 skipped`。
+- 未增加依赖，未修改第三方源码；未实现数据集、optimizer、训练、PPO、
+  搜索或 CBS。本轮未启动 T204，下一项唯一任务为 T204。
+
 ## T202 六类可微 APG 损失（已完成）
 
 - 新增严格的 `APGLossConfig`、`APGLossResult` 和 `APGLoss`，实现目标、

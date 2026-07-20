@@ -223,6 +223,7 @@ class APGRollout(nn.Module):
         *,
         robot_radius: float,
         safety_margin: float = 0.0,
+        decision_horizon: int | None = None,
     ) -> APGRolloutResult:
         if not isinstance(batch, APGRolloutBatch):
             raise TypeError("batch must be an APGRolloutBatch")
@@ -235,6 +236,14 @@ class APGRollout(nn.Module):
             raise ValueError("rollout batch and policy device must match")
         if batch.initial_states.device != self.observation_builder.map_sdf.sdf_grid.device:
             raise ValueError("rollout batch and map SDF device must match")
+        if decision_horizon is None:
+            effective_horizon = self.config.decision_horizon
+        else:
+            if isinstance(decision_horizon, bool) or not isinstance(decision_horizon, int):
+                raise TypeError("decision_horizon must be a positive integer")
+            if decision_horizon < 1:
+                raise ValueError("decision_horizon must be a positive integer")
+            effective_horizon = decision_horizon
 
         primitive_controls = self.primitive_library.to_action_tensor(
             dtype=batch.initial_states.dtype, device=batch.initial_states.device
@@ -247,7 +256,7 @@ class APGRollout(nn.Module):
         scores = []
         weights = []
         observations = []
-        for _ in range(self.config.decision_horizon):
+        for _ in range(effective_horizon):
             observation = self.observation_builder.build_from_tensors(
                 current_states,
                 batch.goals,
@@ -275,7 +284,7 @@ class APGRollout(nn.Module):
             weights.append(step_weights)
             observations.append(observation.flatten())
 
-        total_steps = self.config.decision_horizon * self.primitive_library.primitive_steps
+        total_steps = effective_horizon * self.primitive_library.primitive_steps
         time_offsets = torch.arange(
             total_steps + 1, dtype=batch.start_steps.dtype, device=batch.start_steps.device
         )

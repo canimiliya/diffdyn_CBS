@@ -1,0 +1,14 @@
+task=T203
+platform=Windows
+python=3.13.9
+torch=2.13.0+cpu
+device=CPU
+dtype=torch.float32
+batch_size=4
+primitive_steps=2
+decision_horizons=4,8,16,32
+updates_per_stage=2
+temperature=0.8
+gradient_max_norm=1.0
+random_seed=203
+optimizer=none
