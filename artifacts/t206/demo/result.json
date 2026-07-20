@@ -1,0 +1,146 @@
+{
+  "actor_changed": true,
+  "critic_changed": true,
+  "last_metrics": {
+    "actor_grad_norm": 0.5085913836956024,
+    "approx_kl": 0.0008827559649944305,
+    "clip_coefficient": 0.10408985439206442,
+    "clip_fraction": 0.0,
+    "combined_grad_norm": 9.71358878884566,
+    "critic_grad_norm": 9.69557523727417,
+    "entropy": 0.42269033938646317,
+    "environment_transitions": 64,
+    "horizon": 2,
+    "optimizer_steps": 4,
+    "policy_loss": -0.0012143664062023163,
+    "ratio_mean": 0.9991568624973297,
+    "ratio_std": 0.0051973582939535135,
+    "total_loss": 5.719469308853149,
+    "update": 20,
+    "value_loss": 11.44982123374939
+  },
+  "validation": {
+    "any_safety_violation_rate": 1.0,
+    "count": 8,
+    "dynamics_violation_rate": 0.0,
+    "family_metrics": {
+      "open_space": {
+        "success_rate": 0.0
+      }
+    },
+    "goal_reach_rate": 0.0,
+    "mean_episode_length": 6.0,
+    "mean_return": -15.62,
+    "rows": [
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0000",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0001",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0002",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0003",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0004",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0005",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0006",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      },
+      {
+        "dynamics_violation": false,
+        "episode_length": 6,
+        "family": "open_space",
+        "goal_reached": false,
+        "return": -15.62,
+        "spacetime_violation": false,
+        "static_violation": true,
+        "success": false,
+        "task_id": "validation-open_space-0007",
+        "terminal_position_error": 7.0,
+        "terminal_velocity_error": 1.5
+      }
+    ],
+    "spacetime_violation_rate": 0.0,
+    "static_violation_rate": 1.0,
+    "success_rate": 0.0,
+    "terminal_position_error_mean": 7.0,
+    "terminal_velocity_error_mean": 1.5
+  }
+}

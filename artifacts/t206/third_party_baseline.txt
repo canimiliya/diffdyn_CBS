@@ -1,0 +1,6 @@
+EECBS: clean
+db-CBS: clean
+db-lacam: clean
+apg_trajectory_tracking: clean
+Kinodynamic-Conflict-Based-Search: clean
+mapf-visualizer: clean

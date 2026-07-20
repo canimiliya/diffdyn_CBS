@@ -32,4 +32,5 @@ artifacts/t005/msgpack_attempt/probe/msgpack_probe
 artifacts/t005/msgpack_attempt/motions
 artifacts/t005/msgpack_attempt/dynoplan
 artifacts/t005/runtime_assets/extracted/
+artifacts/t206/**/*.pt
 artifacts/t005/runtime_assets/motions_download.zip

@@ -1,0 +1,17 @@
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest -q tests/test_t206_ppo_models.py tests/test_t206_ppo_env.py tests/test_t206_ppo_buffer.py tests/test_t206_ppo_objective.py tests/test_t206_ppo_training.py tests/test_t206_data_guard.py tests/test_t206_acceptance.py
+.venv/Scripts/python.exe scripts/t206_demo.py --seed 20600 --updates 20 --output artifacts/t206/demo
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p1.json --seed 20601 --updates 1000 --output artifacts/t206/runs/p1/seed_20601
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p1.json --seed 20602 --updates 1000 --output artifacts/t206/runs/p1/seed_20602
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p1.json --seed 20603 --updates 1000 --output artifacts/t206/runs/p1/seed_20603
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p2.json --seed 20601 --updates 1000 --output artifacts/t206/runs/p2/seed_20601
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p2.json --seed 20602 --updates 1000 --output artifacts/t206/runs/p2/seed_20602
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p2.json --seed 20603 --updates 1000 --output artifacts/t206/runs/p2/seed_20603
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p3.json --seed 20601 --updates 1000 --output artifacts/t206/runs/p3/seed_20601
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p3.json --seed 20602 --updates 1000 --output artifacts/t206/runs/p3/seed_20602
+.venv/Scripts/python.exe scripts/t206_train_ppo.py --config configs/t206/ppo_p3.json --seed 20603 --updates 1000 --output artifacts/t206/runs/p3/seed_20603
+.venv/Scripts/python.exe scripts/t206_validate_ppo.py --runs-root artifacts/t206/runs --output artifacts/t206/validation
+.venv/Scripts/python.exe scripts/t206_freeze_selection.py --validation artifacts/t206/validation --output artifacts/t206/frozen_selection.json
+.venv/Scripts/python.exe scripts/t206_test_ppo.py --selection artifacts/t206/frozen_selection.json --final-holdout data/apg_tasks/final_holdout_v1 --random-trials 10 --output artifacts/t206
+.venv/Scripts/python.exe scripts/t206_accept.py --artifacts artifacts/t206
+.venv/Scripts/python.exe -m pytest -q

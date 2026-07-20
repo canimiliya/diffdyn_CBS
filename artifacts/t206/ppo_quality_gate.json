@@ -1,0 +1,8 @@
+{
+  "dynamics": true,
+  "families": true,
+  "passed": true,
+  "random_difference": true,
+  "safety": true,
+  "success": true
+}

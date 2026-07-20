@@ -1,0 +1,2 @@
+tests/test_t206_ppo_training.py included in dedicated suite: passed
+Two PPO updates completed; actor and critic changed; validation ran without test/holdout access.

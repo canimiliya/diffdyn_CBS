@@ -1,0 +1,13 @@
+{
+  "actor_parameter_count": 20997,
+  "actor_parameter_delta_norm": 8.187724113464355,
+  "all_training_metrics_finite": true,
+  "candidate_id": "p1",
+  "critic_parameter_count": 20481,
+  "critic_parameter_delta_norm": 14.656909942626953,
+  "environment_transitions": 256000,
+  "optimizer_steps": 16000,
+  "seed": 20603,
+  "total_updates": 1000,
+  "wall_seconds": 2037.7788722999976
+}

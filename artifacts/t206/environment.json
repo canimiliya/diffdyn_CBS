@@ -1,0 +1,14 @@
+{
+  "task": "T206",
+  "algorithm": "PPO",
+  "python_version": "3.13.9",
+  "torch_version": "2.13.0+cpu",
+  "device": "cpu",
+  "start_git_head": "d1054cd215e51b3f3ddc5f4d7e75af2754094bec",
+  "observation_dim": 29,
+  "num_primitives": 5,
+  "primitive_steps": 2,
+  "actor_parameter_count": 20997,
+  "critic_parameter_count": 20481,
+  "total_parameter_count": 41478
+}

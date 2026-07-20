@@ -370,3 +370,28 @@ T105：实现机器人轨迹与时空约束的连续碰撞检测。本轮未启�
   搜索器及第三方源码均未修改。
 - 当前 Gate 为 G2；T205 已完成。下一项唯一任务为 T206，但本轮未启动；
   未实现 PPO、搜索接入、CBS 或后续任务。
+## T206 普通 PPO baseline（已完成）
+
+- 实现离散 `Categorical(logits)` PPO actor、独立 critic、T200 observation 环境、
+  固定原语 transition、on-policy buffer、GAE、clipped objective、训练器和确定性评估。
+  Actor/critic 参数量分别为 `20,997/20,481`；validation/test 使用稳定 argmax。
+- Reward 使用固定 progress、goal、静态碰撞、时空碰撞、控制、时间和动力学项；
+  transition 复用 T101/T102、T104、T105 和 T106。正式训练前发现并修复局部 transition
+  错误应用终点永久等待的问题；无效运行完整隔离，未混入正式结果。
+- 预注册 P1/P2/P3 和种子 `20601/20602/20603`。每 run 完成 1000 updates、
+  256,000 environment transitions 和 16,000 optimizer steps；只使用 train，
+  每 50 updates 在完整 validation 上确定性评估。
+- validation-only 选择 P1：mean success `50%`、any-safety violation `0%`、
+  dynamics violation `0%`；open/time 为 `100%`，static/mixed 为 `0%`。
+  Validation Gate 通过，选择和三个 checkpoint 已冻结。
+- APG Final Holdout v1 未重新生成，SHA-256 保持
+  `6ebbf73780ccb6734a020cb1d69102176f26a0c011c8dfdbcd77416d17bbdf9a`。
+  冻结后只评估一次并创建访问锁。PPO 三 seed 均为 `50%`，mean/std 为 `50%/0%`；
+  uniform random 10 trials mean/std 为 `0.625%/0.7655%`，差值 `49.375` 个百分点。
+- PPO family success：open `100%`、time `100%`、static `0%`、mixed `0%`；
+  static、spacetime、dynamics violation 均为 `0%`。Final PPO quality Gate 通过。
+- APG/PPO 仅作独立策略质量并列报告：APG `58.33%`、PPO `50%`。这不是搜索性能结论；
+  本轮未接入 MotionPrimitiveAStar，未实现 T300/T301。
+- 专用测试 `12 passed`，集成测试包含其中，独立验收输出
+  `T206 PPO training and quality validation passed`，全量测试
+  `511 passed, 7 skipped`。T206 已完成；下一项唯一任务为 T207，本轮未启动。

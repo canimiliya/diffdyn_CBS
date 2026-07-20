@@ -1,0 +1,23 @@
+{
+  "task": "T206",
+  "candidates": {
+    "p1": {"learning_rate": 0.0003, "entropy_coef": 0.01},
+    "p2": {"learning_rate": 0.0001, "entropy_coef": 0.01},
+    "p3": {"learning_rate": 0.0003, "entropy_coef": 0.02}
+  },
+  "seeds": [20601, 20602, 20603],
+  "updates_per_run": 1000,
+  "transitions_per_update": 256,
+  "update_epochs": 4,
+  "minibatch_size": 64,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_range": 0.2,
+  "value_coef": 0.5,
+  "max_grad_norm": 1.0,
+  "train_split_only": true,
+  "selection_split": "validation",
+  "original_test_access": false,
+  "final_holdout_access_before_freeze": false,
+  "final_holdout_expected_sha256": "6ebbf73780ccb6734a020cb1d69102176f26a0c011c8dfdbcd77416d17bbdf9a"
+}
