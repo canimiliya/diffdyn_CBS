@@ -6,7 +6,7 @@ import math
 from collections.abc import Sequence
 from numbers import Real
 
-from diffguide_cbs.core import SpaceTimeConstraint, Trajectory
+from diffguide_cbs.core import SpaceTimeConstraint, State2D, Trajectory
 
 
 def _point_to_segment_distance_sq(
@@ -63,6 +63,45 @@ class SpaceTimeCollisionChecker:
                     return False
         return True
 
+    @staticmethod
+    def _validated_constraints(
+        constraints: Sequence[SpaceTimeConstraint],
+    ) -> tuple[SpaceTimeConstraint, ...]:
+        if isinstance(constraints, (str, bytes)) or not isinstance(constraints, Sequence):
+            raise TypeError("constraints must be a sequence of SpaceTimeConstraint values")
+        frozen_constraints = tuple(constraints)
+        if any(not isinstance(item, SpaceTimeConstraint) for item in frozen_constraints):
+            raise TypeError("constraints must contain only SpaceTimeConstraint values")
+        return frozen_constraints
+
+    def segment_constraints_valid(
+        self,
+        start: State2D,
+        end: State2D,
+        constraints: Sequence[SpaceTimeConstraint],
+    ) -> bool:
+        """Check only the closed segment interval, without endpoint waiting."""
+        if not isinstance(start, State2D):
+            raise TypeError("start must be a State2D")
+        if not isinstance(end, State2D):
+            raise TypeError("end must be a State2D")
+        if end.t <= start.t:
+            raise ValueError("end.t must be greater than start.t")
+        frozen_constraints = self._validated_constraints(constraints)
+        for constraint in frozen_constraints:
+            overlap_start = max(start.t, constraint.start_step)
+            overlap_end = min(end.t, constraint.end_step)
+            if overlap_start > overlap_end:
+                continue
+            ax, ay = self._position_at(start, end, overlap_start)
+            bx, by = self._position_at(start, end, overlap_end)
+            distance_sq = _point_to_segment_distance_sq(
+                constraint.center_x, constraint.center_y, ax, ay, bx, by
+            )
+            if distance_sq <= constraint.radius**2 + self._tolerance:
+                return False
+        return True
+
     def trajectory_constraints_valid(
         self,
         trajectory: Trajectory,
@@ -70,11 +109,7 @@ class SpaceTimeCollisionChecker:
     ) -> bool:
         if not isinstance(trajectory, Trajectory):
             raise TypeError("trajectory must be a Trajectory")
-        if isinstance(constraints, (str, bytes)) or not isinstance(constraints, Sequence):
-            raise TypeError("constraints must be a sequence of SpaceTimeConstraint values")
-        frozen_constraints = tuple(constraints)
-        if any(not isinstance(item, SpaceTimeConstraint) for item in frozen_constraints):
-            raise TypeError("constraints must contain only SpaceTimeConstraint values")
+        frozen_constraints = self._validated_constraints(constraints)
         return all(
             self._constraint_valid(trajectory, constraint)
             for constraint in frozen_constraints

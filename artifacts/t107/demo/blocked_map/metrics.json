@@ -1,0 +1,13 @@
+{
+  "accepted": 1487,
+  "expansions": 1000,
+  "generated": 4995,
+  "number_of_controls": 0,
+  "number_of_states": 0,
+  "planning_time_seconds": 0.9776840000413358,
+  "reopened": 0,
+  "scenario": "blocked_map",
+  "solution_cost": null,
+  "success": false,
+  "termination_reason": "expansion_limit"
+}

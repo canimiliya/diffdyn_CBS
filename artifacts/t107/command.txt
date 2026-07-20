@@ -1,0 +1,22 @@
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git log -8 --oneline
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest tests/test_dynamic_collision.py -q
+.venv/Scripts/python.exe -m pytest tests/test_motion_primitive_astar.py -q
+.venv/Scripts/python.exe -m pytest tests/test_core_types.py tests/test_double_integrator.py tests/test_dynamics_bounds.py tests/test_grid_sdf.py tests/test_static_collision.py tests/test_dynamic_collision.py tests/test_fixed_primitives.py -q
+.venv/Scripts/python.exe scripts/verify_t107_motion_primitive_astar.py
+.venv/Scripts/python.exe scripts/run_t107_single_agent_demo.py
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git diff --stat
+git status --short
+git -C third_party/EECBS status --short
+git -C third_party/db-CBS status --short
+git -C third_party/db-lacam status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/Kinodynamic-Conflict-Based-Search status --short
+git -C third_party/mapf-visualizer status --short
+git rev-parse HEAD
+git status --short

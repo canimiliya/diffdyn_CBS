@@ -1,0 +1,6 @@
+{
+  "metrics_file": "metrics.json",
+  "success": false,
+  "termination_reason": "expansion_limit",
+  "trajectory_file": "trajectory.json"
+}

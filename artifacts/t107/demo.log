@@ -1,0 +1,4 @@
+open_map: success=True reason=goal_reached expansions=9 generated=40 accepted=35 cost=3.0 time=0.009097s
+wall_with_gap: success=True reason=goal_reached expansions=201 generated=1000 accepted=493 cost=7.0 time=0.183230s
+blocked_map: success=False reason=expansion_limit expansions=1000 generated=4995 accepted=1487 cost=None time=0.977684s
+space_time_detour: success=True reason=goal_reached expansions=24 generated=115 accepted=74 cost=4.0 time=0.023752s

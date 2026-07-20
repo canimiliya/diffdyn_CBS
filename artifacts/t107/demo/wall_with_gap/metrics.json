@@ -1,0 +1,13 @@
+{
+  "accepted": 493,
+  "expansions": 201,
+  "generated": 1000,
+  "number_of_controls": 14,
+  "number_of_states": 15,
+  "planning_time_seconds": 0.1832297000219114,
+  "reopened": 0,
+  "scenario": "wall_with_gap",
+  "solution_cost": 7.0,
+  "success": true,
+  "termination_reason": "goal_reached"
+}

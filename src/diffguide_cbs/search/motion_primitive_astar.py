@@ -1,0 +1,468 @@
+"""Deterministic, non-learning motion-primitive A* for a planar double integrator."""
+
+from __future__ import annotations
+
+import heapq
+import math
+import time
+from collections.abc import Sequence
+from dataclasses import dataclass
+from numbers import Real
+
+import torch
+
+from diffguide_cbs.collision import SpaceTimeCollisionChecker, StaticCollisionChecker
+from diffguide_cbs.core import Control2D, SpaceTimeConstraint, State2D, Trajectory
+from diffguide_cbs.dynamics import DifferentiableDoubleIntegrator
+from diffguide_cbs.primitives import FixedMotionPrimitiveLibrary
+
+
+def _positive_real(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{name} must be a finite positive real number")
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a finite positive real number")
+    return float(value)
+
+
+def _nonnegative_real(value: float, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise TypeError(f"{name} must be a finite non-negative real number")
+    if not math.isfinite(value) or value < 0:
+        raise ValueError(f"{name} must be a finite non-negative real number")
+    return float(value)
+
+
+def _positive_int(value: int, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be a positive integer")
+    if value < 1:
+        raise ValueError(f"{name} must be a positive integer")
+    return value
+
+
+@dataclass(frozen=True, slots=True)
+class MotionPrimitiveAStarConfig:
+    position_resolution: float
+    velocity_resolution: float
+    goal_position_tolerance: float
+    goal_velocity_tolerance: float
+    max_expansions: int
+    max_time_steps: int
+    heuristic_weight: float = 1.0
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self, "position_resolution",
+            _positive_real(self.position_resolution, "position_resolution"),
+        )
+        object.__setattr__(
+            self, "velocity_resolution",
+            _positive_real(self.velocity_resolution, "velocity_resolution"),
+        )
+        object.__setattr__(
+            self, "goal_position_tolerance",
+            _nonnegative_real(self.goal_position_tolerance, "goal_position_tolerance"),
+        )
+        object.__setattr__(
+            self, "goal_velocity_tolerance",
+            _nonnegative_real(self.goal_velocity_tolerance, "goal_velocity_tolerance"),
+        )
+        object.__setattr__(
+            self, "max_expansions", _positive_int(self.max_expansions, "max_expansions")
+        )
+        object.__setattr__(
+            self, "max_time_steps", _positive_int(self.max_time_steps, "max_time_steps")
+        )
+        object.__setattr__(
+            self, "heuristic_weight",
+            _nonnegative_real(self.heuristic_weight, "heuristic_weight"),
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class MotionPrimitiveAStarResult:
+    success: bool
+    trajectory: Trajectory | None
+    expansions: int
+    generated: int
+    accepted: int
+    reopened: int
+    closed_size: int
+    planning_time_seconds: float
+    solution_cost: float | None
+    termination_reason: str
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.success, bool):
+            raise TypeError("success must be a bool")
+        for name in ("expansions", "generated", "accepted", "reopened", "closed_size"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"{name} must be a non-negative integer")
+            if value < 0:
+                raise ValueError(f"{name} must be a non-negative integer")
+        _nonnegative_real(self.planning_time_seconds, "planning_time_seconds")
+        if not isinstance(self.termination_reason, str) or not self.termination_reason:
+            raise ValueError("termination_reason must be a non-empty string")
+        if self.success:
+            if not isinstance(self.trajectory, Trajectory):
+                raise ValueError("successful result requires a trajectory")
+            if self.solution_cost is None:
+                raise ValueError("successful result requires solution_cost")
+            _nonnegative_real(self.solution_cost, "solution_cost")
+        elif self.trajectory is not None or self.solution_cost is not None:
+            raise ValueError("failed result must not contain trajectory or solution_cost")
+
+
+@dataclass(slots=True)
+class _SearchNode:
+    node_id: int
+    state: State2D
+    g: float
+    h: float
+    parent_id: int | None
+    primitive_id: int | None
+    segment_states: tuple[State2D, ...]
+    segment_controls: tuple[Control2D, ...]
+
+
+def _quantize(value: float, resolution: float) -> int:
+    scaled = value / resolution
+    return math.floor(scaled + 0.5) if scaled >= 0 else math.ceil(scaled - 0.5)
+
+
+def _state_key(
+    state: State2D,
+    *,
+    position_resolution: float,
+    velocity_resolution: float,
+) -> tuple[int, int, int, int, int]:
+    return (
+        _quantize(state.px, position_resolution),
+        _quantize(state.py, position_resolution),
+        _quantize(state.vx, velocity_resolution),
+        _quantize(state.vy, velocity_resolution),
+        state.t,
+    )
+
+
+class MotionPrimitiveAStar:
+    """A deterministic A* that expands every fixed primitive without learning."""
+
+    _G_TOLERANCE = 1e-12
+
+    def __init__(
+        self,
+        *,
+        dynamics: DifferentiableDoubleIntegrator,
+        primitive_library: FixedMotionPrimitiveLibrary,
+        static_collision_checker: StaticCollisionChecker,
+        space_time_collision_checker: SpaceTimeCollisionChecker,
+        config: MotionPrimitiveAStarConfig,
+    ) -> None:
+        if not isinstance(dynamics, DifferentiableDoubleIntegrator):
+            raise TypeError("dynamics must be a DifferentiableDoubleIntegrator")
+        if not isinstance(primitive_library, FixedMotionPrimitiveLibrary):
+            raise TypeError("primitive_library must be a FixedMotionPrimitiveLibrary")
+        if not isinstance(static_collision_checker, StaticCollisionChecker):
+            raise TypeError("static_collision_checker must be a StaticCollisionChecker")
+        if not isinstance(space_time_collision_checker, SpaceTimeCollisionChecker):
+            raise TypeError(
+                "space_time_collision_checker must be a SpaceTimeCollisionChecker"
+            )
+        if not isinstance(config, MotionPrimitiveAStarConfig):
+            raise TypeError("config must be a MotionPrimitiveAStarConfig")
+        if (
+            dynamics.amax is not None
+            and primitive_library.amax > dynamics.amax + self._G_TOLERANCE
+        ):
+            raise ValueError("primitive_library.amax must not exceed dynamics.amax")
+        self.dynamics = dynamics
+        self.primitive_library = primitive_library
+        self.static_collision_checker = static_collision_checker
+        self.space_time_collision_checker = space_time_collision_checker
+        self.config = config
+        self._actions = primitive_library.to_action_tensor(dtype=torch.float64)
+
+    def _key(self, state: State2D) -> tuple[int, int, int, int, int]:
+        return _state_key(
+            state,
+            position_resolution=self.config.position_resolution,
+            velocity_resolution=self.config.velocity_resolution,
+        )
+
+    def _goal_reached(self, state: State2D, goal: State2D) -> bool:
+        """Check position and velocity only; goal.t is not an arrival deadline."""
+        position_error = math.hypot(state.px - goal.px, state.py - goal.py)
+        velocity_error = math.hypot(state.vx - goal.vx, state.vy - goal.vy)
+        return (
+            position_error <= self.config.goal_position_tolerance
+            and velocity_error <= self.config.goal_velocity_tolerance
+        )
+
+    def _heuristic(self, state: State2D, goal: State2D) -> float:
+        if self.dynamics.vmax is None:
+            position_time = 0.0
+        else:
+            position_time = (
+                math.hypot(state.px - goal.px, state.py - goal.py)
+                / self.dynamics.vmax
+            )
+        if self.dynamics.amax is None:
+            return position_time
+        velocity_time = (
+            math.hypot(state.vx - goal.vx, state.vy - goal.vy)
+            / self.dynamics.amax
+        )
+        return max(position_time, velocity_time)
+
+    @staticmethod
+    def _validated_constraints(
+        constraints: Sequence[SpaceTimeConstraint],
+    ) -> tuple[SpaceTimeConstraint, ...]:
+        if isinstance(constraints, (str, bytes)) or not isinstance(constraints, Sequence):
+            raise TypeError("constraints must be a sequence of SpaceTimeConstraint values")
+        frozen = tuple(constraints)
+        if any(not isinstance(item, SpaceTimeConstraint) for item in frozen):
+            raise TypeError("constraints must contain only SpaceTimeConstraint values")
+        return frozen
+
+    def _start_constraints_valid(
+        self, start: State2D, constraints: tuple[SpaceTimeConstraint, ...]
+    ) -> bool:
+        active = tuple(
+            SpaceTimeConstraint(
+                item.agent_id, item.center_x, item.center_y, item.radius, start.t, start.t
+            )
+            for item in constraints
+            if item.start_step <= start.t <= item.end_step
+        )
+        trajectory = Trajectory([start], [], 0.0)
+        return self.space_time_collision_checker.trajectory_constraints_valid(
+            trajectory, active
+        )
+
+    def _reconstruct(
+        self, goal_node: _SearchNode, nodes: dict[int, _SearchNode]
+    ) -> Trajectory:
+        chain: list[_SearchNode] = []
+        current = goal_node
+        while current.parent_id is not None:
+            chain.append(current)
+            current = nodes[current.parent_id]
+        chain.reverse()
+        states = [current.state]
+        controls: list[Control2D] = []
+        for node in chain:
+            states.extend(node.segment_states[1:])
+            controls.extend(node.segment_controls)
+        return Trajectory(states, controls, goal_node.g)
+
+    def _dynamics_consistent(self, trajectory: Trajectory) -> bool:
+        state0 = torch.tensor(
+            [[trajectory.start.px, trajectory.start.py,
+              trajectory.start.vx, trajectory.start.vy]],
+            dtype=torch.float64,
+        )
+        actions = torch.tensor(
+            [[control.ax, control.ay] for control in trajectory.controls],
+            dtype=torch.float64,
+        ).reshape(1, -1, 2)
+        replay = self.dynamics.rollout(state0, actions)[0]
+        expected = torch.tensor(
+            [[state.px, state.py, state.vx, state.vy] for state in trajectory.states],
+            dtype=torch.float64,
+        )
+        return bool(torch.allclose(replay, expected, rtol=1e-9, atol=1e-9))
+
+    def _final_valid(
+        self,
+        trajectory: Trajectory,
+        goal: State2D,
+        constraints: tuple[SpaceTimeConstraint, ...],
+        radius: float,
+        safety_margin: float,
+    ) -> bool:
+        return (
+            trajectory.start == trajectory.states[0]
+            and self._goal_reached(trajectory.end, goal)
+            and self.static_collision_checker.trajectory_static_valid(
+                trajectory, radius=radius, safety_margin=safety_margin
+            )
+            and self.space_time_collision_checker.trajectory_constraints_valid(
+                trajectory, constraints
+            )
+            and self._dynamics_consistent(trajectory)
+        )
+
+    @staticmethod
+    def _result(
+        *,
+        success: bool,
+        trajectory: Trajectory | None,
+        expansions: int,
+        generated: int,
+        accepted: int,
+        reopened: int,
+        closed_size: int,
+        started_at: float,
+        termination_reason: str,
+    ) -> MotionPrimitiveAStarResult:
+        return MotionPrimitiveAStarResult(
+            success=success,
+            trajectory=trajectory,
+            expansions=expansions,
+            generated=generated,
+            accepted=accepted,
+            reopened=reopened,
+            closed_size=closed_size,
+            planning_time_seconds=time.perf_counter() - started_at,
+            solution_cost=trajectory.cost if trajectory is not None else None,
+            termination_reason=termination_reason,
+        )
+
+    def plan(
+        self,
+        start: State2D,
+        goal: State2D,
+        *,
+        constraints: Sequence[SpaceTimeConstraint] = (),
+        radius: float,
+        safety_margin: float = 0.0,
+    ) -> MotionPrimitiveAStarResult:
+        started_at = time.perf_counter()
+        if not isinstance(start, State2D):
+            raise TypeError("start must be a State2D")
+        if not isinstance(goal, State2D):
+            raise TypeError("goal must be a State2D")
+        frozen_constraints = self._validated_constraints(constraints)
+        radius = _nonnegative_real(radius, "radius")
+        safety_margin = _nonnegative_real(safety_margin, "safety_margin")
+        empty_stats = dict(
+            expansions=0, generated=0, accepted=0, reopened=0, closed_size=0
+        )
+        if not self.static_collision_checker.state_static_valid(
+            start, radius=radius, safety_margin=safety_margin
+        ) or not self._start_constraints_valid(start, frozen_constraints):
+            return self._result(
+                success=False, trajectory=None, started_at=started_at,
+                termination_reason="invalid_start", **empty_stats
+            )
+        if not self.static_collision_checker.state_static_valid(
+            goal, radius=radius, safety_margin=safety_margin
+        ):
+            return self._result(
+                success=False, trajectory=None, started_at=started_at,
+                termination_reason="invalid_goal", **empty_stats
+            )
+
+        root_h = self._heuristic(start, goal)
+        root = _SearchNode(0, start, 0.0, root_h, None, None, (start,), ())
+        nodes = {0: root}
+        best_g = {self._key(start): 0.0}
+        closed_keys: set[tuple[int, int, int, int, int]] = set()
+        open_heap = [
+            (self.config.heuristic_weight * root_h, root_h, 0.0, root.node_id)
+        ]
+        expansions = generated = accepted = reopened = 0
+        pruned_time = 0
+        next_node_id = 1
+        edge_cost = self.primitive_library.primitive_steps * self.dynamics.dt
+
+        while open_heap:
+            _, _, _, node_id = heapq.heappop(open_heap)
+            node = nodes[node_id]
+            key = self._key(node.state)
+            if node.g > best_g.get(key, math.inf) + self._G_TOLERANCE:
+                continue
+            closed_keys.add(key)
+            expansions += 1
+
+            if self._goal_reached(node.state, goal):
+                candidate = self._reconstruct(node, nodes)
+                if self._final_valid(
+                    candidate, goal, frozen_constraints, radius, safety_margin
+                ):
+                    reason = "start_already_at_goal" if node.parent_id is None else "goal_reached"
+                    return self._result(
+                        success=True, trajectory=candidate, expansions=expansions,
+                        generated=generated, accepted=accepted, reopened=reopened,
+                        closed_size=len(closed_keys), started_at=started_at,
+                        termination_reason=reason,
+                    )
+
+            if expansions >= self.config.max_expansions:
+                return self._result(
+                    success=False, trajectory=None, expansions=expansions,
+                    generated=generated, accepted=accepted, reopened=reopened,
+                    closed_size=len(closed_keys), started_at=started_at,
+                    termination_reason="expansion_limit",
+                )
+
+            initial = torch.tensor(
+                [[node.state.px, node.state.py, node.state.vx, node.state.vy]],
+                dtype=torch.float64,
+            ).expand(len(self.primitive_library), 4)
+            rollouts = self.dynamics.rollout(initial, self._actions)
+
+            for primitive_index, primitive in enumerate(self.primitive_library.primitives):
+                generated += 1
+                child_t = node.state.t + primitive.horizon
+                if child_t - start.t > self.config.max_time_steps:
+                    pruned_time += 1
+                    continue
+                local_states = tuple(
+                    State2D(
+                        px=float(values[0].item()), py=float(values[1].item()),
+                        vx=float(values[2].item()), vy=float(values[3].item()),
+                        t=node.state.t + step,
+                    )
+                    for step, values in enumerate(rollouts[primitive_index])
+                )
+                local = Trajectory(
+                    list(local_states), list(primitive.controls), edge_cost
+                )
+                if not self.static_collision_checker.trajectory_static_valid(
+                    local, radius=radius, safety_margin=safety_margin
+                ):
+                    continue
+                if not all(
+                    self.space_time_collision_checker.segment_constraints_valid(
+                        first, second, frozen_constraints
+                    )
+                    for first, second in zip(local_states, local_states[1:])
+                ):
+                    continue
+                child = local_states[-1]
+                child_key = self._key(child)
+                child_g = node.g + edge_cost
+                old_g = best_g.get(child_key)
+                if old_g is not None and child_g >= old_g - self._G_TOLERANCE:
+                    continue
+                if old_g is not None:
+                    reopened += 1
+                best_g[child_key] = child_g
+                child_h = self._heuristic(child, goal)
+                child_node = _SearchNode(
+                    next_node_id, child, child_g, child_h, node.node_id,
+                    primitive.primitive_id, local_states, primitive.controls,
+                )
+                nodes[next_node_id] = child_node
+                heapq.heappush(
+                    open_heap,
+                    (
+                        child_g + self.config.heuristic_weight * child_h,
+                        child_h, child_g, next_node_id,
+                    ),
+                )
+                next_node_id += 1
+                accepted += 1
+
+        reason = "time_horizon_exhausted" if pruned_time and accepted == 0 else "open_exhausted"
+        return self._result(
+            success=False, trajectory=None, expansions=expansions,
+            generated=generated, accepted=accepted, reopened=reopened,
+            closed_size=len(closed_keys), started_at=started_at,
+            termination_reason=reason,
+        )

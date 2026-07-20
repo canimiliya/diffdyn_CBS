@@ -1,5 +1,17 @@
 # PROJECT_STATUS
 
+## T107 无学习 Motion-Primitive A*（已完成）
+
+- 新增确定性 `MotionPrimitiveAStar`、严格配置和结果结构；状态键量化位置与速度并保留精确离散时间。
+- 每次正常扩展通过一次 `DifferentiableDoubleIntegrator.rollout` 批量传播完整固定原语集，不进行随机、top-k、动作删除或学习排序。
+- 边代价为控制步数乘 `dt`；启发式为位置/速度时间下界；heap 使用 `(f,h,g,node_id)` 稳定排序，closed 使用 best-g、stale 检查和 reopen 语义。
+- 静态合法性使用 T104 连续几何；新增无终点等待的增量时空段检查，中间边使用增量语义，最终重建轨迹使用 T105 完整终点等待语义。
+- 轨迹沿 parent 段回溯拼接并独立执行静态、时空和动力学回放验证。
+- 真实 demo：开放地图成功（9 expansions，cost 3.0）；缺口墙绕行成功（201，7.0）；封闭墙在 1000 expansions 上限明确失败；时空约束延迟路径成功（24，4.0）。
+- 动态约束回归 `22 passed`；T107 专用测试 `19 passed`；组件回归 `237 passed, 2 skipped`；自动验收通过；全量测试 `271 passed, 2 skipped`。
+- 证据和逐场景输入、轨迹、指标位于 `artifacts/t107/`。未实现 APG、PPO、CBS、多机器人冲突或 T108。
+- 当前 Gate 为 G1（T100–T107 已完成）；下一项唯一任务为 T108，本轮未启动。
+
 ## T106 固定运动原语库（已完成）
 
 - 新增不可变 `MotionPrimitive`，仅保存连续编号和非空 `Control2D` 元组，不保存状态、终点、代价或搜索信息。
@@ -91,7 +103,7 @@
 
 ## 当前 Gate
 
-`G1：无学习的单机器人动力学搜索（T100–T106 已完成，进行中）`
+`G1：无学习的单机器人动力学搜索（T100–T107 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 

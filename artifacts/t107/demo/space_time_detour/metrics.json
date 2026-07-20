@@ -1,0 +1,13 @@
+{
+  "accepted": 74,
+  "expansions": 24,
+  "generated": 115,
+  "number_of_controls": 8,
+  "number_of_states": 9,
+  "planning_time_seconds": 0.023752100009005517,
+  "reopened": 0,
+  "scenario": "space_time_detour",
+  "solution_cost": 4.0,
+  "success": true,
+  "termination_reason": "goal_reached"
+}

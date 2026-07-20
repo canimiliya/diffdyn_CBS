@@ -151,3 +151,31 @@ def test_invalid_trajectory_is_rejected() -> None:
     checker = SpaceTimeCollisionChecker()
     with pytest.raises(TypeError, match="trajectory"):
         checker.trajectory_constraints_valid([], [])  # type: ignore[arg-type]
+
+
+def test_segment_constraint_check_has_no_endpoint_waiting_semantics() -> None:
+    checker = SpaceTimeCollisionChecker()
+    start = State2D(0, 0, 0, 0, 0)
+    end = State2D(2, 0, 0, 0, 2)
+    future = constraint(2, 0, 0.5, 5, 8)
+
+    assert checker.segment_constraints_valid(start, end, [future])
+    assert not checker.trajectory_constraints_valid(
+        Trajectory([start, end], [Control2D(0, 0)], 0), [future]
+    )
+
+
+def test_segment_constraint_check_clips_time_and_validates_inputs() -> None:
+    checker = SpaceTimeCollisionChecker()
+    start = State2D(0, 0, 0, 0, 2)
+    end = State2D(4, 0, 0, 0, 6)
+    assert checker.segment_constraints_valid(start, end, [constraint(4, 0, 0.5, 2, 4)])
+    assert not checker.segment_constraints_valid(start, end, [constraint(2, 0, 0, 4, 4)])
+    with pytest.raises(TypeError, match="start"):
+        checker.segment_constraints_valid(object(), end, [])  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="end"):
+        checker.segment_constraints_valid(start, object(), [])  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="end.t"):
+        checker.segment_constraints_valid(end, start, [])
+    with pytest.raises(TypeError, match="constraints"):
+        checker.segment_constraints_valid(start, end, [object()])  # type: ignore[list-item]

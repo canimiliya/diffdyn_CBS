@@ -1,0 +1,54 @@
+[
+  {
+    "accepted": 35,
+    "expansions": 9,
+    "generated": 40,
+    "number_of_controls": 6,
+    "number_of_states": 7,
+    "planning_time_seconds": 0.009096800000406802,
+    "reopened": 0,
+    "scenario": "open_map",
+    "solution_cost": 3.0,
+    "success": true,
+    "termination_reason": "goal_reached"
+  },
+  {
+    "accepted": 493,
+    "expansions": 201,
+    "generated": 1000,
+    "number_of_controls": 14,
+    "number_of_states": 15,
+    "planning_time_seconds": 0.1832297000219114,
+    "reopened": 0,
+    "scenario": "wall_with_gap",
+    "solution_cost": 7.0,
+    "success": true,
+    "termination_reason": "goal_reached"
+  },
+  {
+    "accepted": 1487,
+    "expansions": 1000,
+    "generated": 4995,
+    "number_of_controls": 0,
+    "number_of_states": 0,
+    "planning_time_seconds": 0.9776840000413358,
+    "reopened": 0,
+    "scenario": "blocked_map",
+    "solution_cost": null,
+    "success": false,
+    "termination_reason": "expansion_limit"
+  },
+  {
+    "accepted": 74,
+    "expansions": 24,
+    "generated": 115,
+    "number_of_controls": 8,
+    "number_of_states": 9,
+    "planning_time_seconds": 0.023752100009005517,
+    "reopened": 0,
+    "scenario": "space_time_detour",
+    "solution_cost": 4.0,
+    "success": true,
+    "termination_reason": "goal_reached"
+  }
+]

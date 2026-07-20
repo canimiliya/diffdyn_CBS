@@ -1,0 +1,52 @@
+{
+  "constraints": [
+    {
+      "agent_id": 0,
+      "center_x": 2,
+      "center_y": 3,
+      "end_step": 3,
+      "radius": 0.2,
+      "start_step": 3
+    }
+  ],
+  "dynamics": {
+    "amax": 1.0,
+    "dt": 0.5,
+    "vmax": 1.5
+  },
+  "goal": {
+    "px": 3,
+    "py": 3,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  },
+  "map": {
+    "height": 12,
+    "occupied_cells": [],
+    "resolution": 0.5,
+    "width": 20
+  },
+  "primitives": {
+    "acceleration_levels": 1,
+    "primitive_steps": 2
+  },
+  "robot_radius": 0.1,
+  "scenario": "space_time_detour",
+  "search": {
+    "goal_position_tolerance": 0.13,
+    "goal_velocity_tolerance": 0.13,
+    "heuristic_weight": 1.0,
+    "max_expansions": 5000,
+    "max_time_steps": 24,
+    "position_resolution": 0.125,
+    "velocity_resolution": 0.25
+  },
+  "start": {
+    "px": 1,
+    "py": 3,
+    "t": 0,
+    "vx": 0,
+    "vy": 0
+  }
+}
