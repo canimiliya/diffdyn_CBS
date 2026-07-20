@@ -1,0 +1,5 @@
+python=3.13.9
+pytorch=2.13.0+cpu
+platform=Windows-10-10.0.19045-SP0
+cuda_available=false
+execution_device=cpu
