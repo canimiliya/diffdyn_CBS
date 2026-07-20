@@ -141,6 +141,31 @@ class GuidancePolicy(nn.Module):
         """Return preferred normalized acceleration in [-1, 1]^2."""
 ```
 
+### T200 固定策略张量契约
+
+T200 用下面的原语评分契约取代上方早期草案中的二维连续加速度输出；后续
+APG、PPO 与固定启发式必须共享这一契约：
+
+```text
+ego_state           [B,4]     = [px, py, vx, vy]
+goal_delta          [B,4]     = [goal_px-px, goal_py-py, goal_vx-vx, goal_vy-vy]
+local_sdf           [B,9]     = 中心、上、下、左、右、左上、右上、左下、右下
+constraint_features [B,M,5]   = [dx, dy, radius, start-t, end-t]
+constraint_mask     [B,M]     = True 表示真实约束，False 表示零 padding
+scores              [B,N]
+ranking             [B,N]
+```
+
+圆盘净空为 `point_sdf - robot_radius - safety_margin`。约束超出 `M` 时，
+先排除已经结束的约束，再依次按较早开始时间、较近圆心、较小 agent ID
+和原输入顺序确定性选取。截断只限制策略可见信息，不修改完整约束列表，
+后者仍由 T105 和搜索器检查。
+
+动作列与固定库严格映射为 `primitive_id == score column`。分数越高越先
+检查；完整排序采用稳定降序，同分时较小 primitive ID 优先。排序必须包含
+每个原语恰好一次，学习策略不得通过 top-k、mask 或低分删除任何合法动作。
+T200 只定义接口，不包含策略网络、训练或搜索集成。
+
 策略不直接知道原语 ID，减少对具体原语库的过拟合。搜索器将连续输出转换成原语分数。
 
 ## 7. 原语排序接口

@@ -1,5 +1,21 @@
 # PROJECT_STATUS
 
+## T200 策略观察与动作张量契约（已完成）
+
+- 新增不可变批量 `PolicyObservation`、`PolicyObservationSpec`、
+  `PrimitiveScoreAction` 和 `PrimitiveActionSpec`，固定字段、shape、
+  dtype/device、flatten 顺序和完整稳定排序语义。
+- 新增确定性观察构建器：九点圆盘 SDF 净空、相对目标与相对时空约束；
+  约束溢出仅截断策略输入，不修改调用方完整约束。
+- 固定原语动作是 `[B,N]` 全量评分而非连续加速度；列索引等于
+  `primitive_id`，同分按较小 ID，极低分原语仍保留。
+- 演示、自动验收和证据位于 `artifacts/t200/`；未引入新依赖，未修改
+  第三方源码，未实现 APG、PPO、top-k 或搜索接入。
+- 专用测试分别为 `29 passed` 和 `19 passed, 1 skipped`；T106、T107、
+  T108 回归分别为 `39 passed, 1 skipped`、`19 passed`、`7 passed`；
+  独立验收通过，全量测试为 `326 passed, 3 skipped`。
+- 当前 Gate 为 G2：T200 已完成；下一项唯一任务为 T201，本轮未启动。
+
 ## T108 四类单机器人场景验收（已完成，Gate G1 通过）
 
 - 新增不可变 `SingleAgentScenario` 数据套件，统一使用 `dt=0.5`、`vmax=1.5`、`amax=1.0`、5 个 levels=1/steps=2 固定原语和标准 A* 权重。

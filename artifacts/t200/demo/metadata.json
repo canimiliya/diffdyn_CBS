@@ -1,0 +1,9 @@
+{
+  "task": "T200",
+  "batch_size": 2,
+  "num_primitives": 5,
+  "primitive_id_equals_score_column": true,
+  "heuristic": "dot product of first acceleration and relative goal position",
+  "search_integration": false,
+  "shared_contract": "fixed heuristic, future APG, and future PPO all output [B,N] scores"
+}

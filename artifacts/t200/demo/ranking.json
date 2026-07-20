@@ -1,0 +1,27 @@
+{
+  "ranking": {
+    "shape": [
+      2,
+      5
+    ],
+    "dtype": "torch.int64",
+    "device": "cpu",
+    "values": [
+      [
+        4,
+        3,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        2,
+        4
+      ]
+    ],
+    "description": "complete primitive_id permutation in descending score order"
+  }
+}
