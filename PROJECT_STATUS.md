@@ -1,5 +1,23 @@
 # PROJECT_STATUS
 
+## T201 闭环可微 APG rollout（已完成）
+
+- 新增两层 128 单元 Tanh MLP，输入 T200 flatten observation，输出全部
+  固定原语 raw scores；默认 `F=29`、`N=5` 时参数量为 `20,997`。
+- 新增严格的 rollout batch/config/result 契约和纯张量观察构建接口。
+  每个决策步重新计算状态、goal delta、九点 SDF 和相对约束时间。
+- 使用 temperature Softmax 对完整 `[N,P,2]` 原语张量做可微凸组合，再由
+  双积分器闭环传播；没有 argmax、top-k、采样或动作删除。
+- 验证 policy 参数、初始状态及 SDF 条件梯度非零且有限，并完成
+  decision horizon 4/8/16/32 的前向和反向冒烟。
+- 演示和证据位于 `artifacts/t201/`。T201 未实现正式损失、optimizer、
+  训练、PPO 或搜索集成，也未修改第三方源码。
+- 专用 policy/rollout 测试为 `22 passed, 1 skipped` 和
+  `18 passed, 1 skipped`；T200 回归 `48 passed, 1 skipped`，
+  dynamics/primitives 回归 `109 passed, 2 skipped`，T107/T108 回归
+  `26 passed`；独立验收通过，全量测试为 `366 passed, 5 skipped`。
+- 当前 Gate 为 G2：T200–T201 已完成；下一项唯一任务为 T202，本轮未启动。
+
 ## T200 策略观察与动作张量契约（已完成）
 
 - 新增不可变批量 `PolicyObservation`、`PolicyObservationSpec`、

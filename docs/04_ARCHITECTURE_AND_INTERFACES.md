@@ -166,7 +166,36 @@ ranking             [B,N]
 每个原语恰好一次，学习策略不得通过 top-k、mask 或低分删除任何合法动作。
 T200 只定义接口，不包含策略网络、训练或搜索集成。
 
-策略不直接知道原语 ID，减少对具体原语库的过拟合。搜索器将连续输出转换成原语分数。
+### T201 APG 闭环可微 rollout
+
+策略输入是 T200 的 `[B,F]` flatten observation，MLP 输出 raw primitive
+scores `[B,N]`，不在策略内部执行 Softmax 或离散排序。rollout 使用
+
+```text
+weights = softmax(scores / temperature)       [B,N]
+primitive_controls                            [N,P,2]
+mixed_controls = einsum("bn,npd->bpd", ...)   [B,P,2]
+```
+
+其中所有 `N` 个原语均参与归一化与凸组合。配置的 decision horizon 为
+`H`、每个原语的微步数为 `P`，因此总微步数为 `T=H*P`。输出包括：
+
+```text
+states             [B,T+1,4]
+decision_states    [B,H+1,4]
+controls           [B,T,2]
+primitive_scores   [B,H,N]
+primitive_weights  [B,H,N]
+flat_observations  [B,H,F]
+time_steps         [B,T+1]
+```
+
+每个决策步都从新状态和新时间重建 goal delta、九点 SDF 及相对约束时间。
+BPTT 路径为最终测试标量，经双积分器、软控制、Softmax、raw scores 和
+观察回到策略参数及初始状态。软混合控制不一定是一个真实离散原语，也不
+作为搜索输出；T202 才定义正式损失，T300/T301 才把分数用于离散搜索排序。
+
+策略观察不包含原语 ID；输出列按固定库 primitive ID 对齐为 raw scores。
 
 ## 7. 原语排序接口
 

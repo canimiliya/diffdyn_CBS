@@ -1,0 +1,10 @@
+{
+  "forward_seconds": 0.048309699981473386,
+  "backward_seconds": 0.03732629999285564,
+  "peak_cuda_memory_bytes": null,
+  "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "statement": "This smoke scalar is not the formal T202 loss.",
+  "limitation": "This result does not show that the policy learned planning or avoidance.",
+  "soft_controls_are_discrete_primitives": false,
+  "search_integration": false
+}

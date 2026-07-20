@@ -1,0 +1,7 @@
+{
+  "smoke_scalar": 78.38040924072266,
+  "policy_total_grad_norm": 431.1427917480469,
+  "initial_state_grad_norm": 59.18974304199219,
+  "num_parameters_with_grad": 6,
+  "num_nonfinite_gradients": 0
+}

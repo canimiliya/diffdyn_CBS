@@ -1,0 +1,7 @@
+batch=4, horizon=8, primitives=5, steps=2
+states=(4, 17, 4), controls=(4, 16, 2)
+forward_seconds=0.048309700
+backward_seconds=0.037326300
+policy_grad_norm=431.142791748
+initial_state_grad_norm=59.189743042
+T201 APG rollout demo completed

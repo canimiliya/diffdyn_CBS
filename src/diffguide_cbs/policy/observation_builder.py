@@ -112,3 +112,98 @@ class PolicyObservationBuilder:
                 )
                 mask[batch_index, slot] = True
         return PolicyObservation(ego, goal_delta, local_sdf, features, mask)
+
+    def build_from_tensors(
+        self,
+        states: torch.Tensor,
+        goals: torch.Tensor,
+        time_steps: torch.Tensor,
+        constraint_geometry: torch.Tensor,
+        constraint_time_bounds: torch.Tensor,
+        constraint_mask: torch.Tensor,
+        *,
+        robot_radius: float,
+        safety_margin: float = 0.0,
+    ) -> PolicyObservation:
+        """Build the T200 observation without breaking tensor gradients."""
+        tensors = (
+            states, goals, time_steps, constraint_geometry,
+            constraint_time_bounds, constraint_mask,
+        )
+        if any(not isinstance(value, torch.Tensor) for value in tensors):
+            raise TypeError("all tensor observation inputs must be torch.Tensor values")
+        if not torch.is_floating_point(states) or not torch.is_floating_point(goals):
+            raise TypeError("states and goals must use floating dtypes")
+        if states.ndim != 2 or states.shape[0] < 1 or states.shape[1] != 4:
+            raise ValueError("states shape must be [batch, 4] with batch > 0")
+        if goals.shape != states.shape:
+            raise ValueError("goals shape must match states")
+        if time_steps.ndim != 1 or time_steps.shape[0] != states.shape[0]:
+            raise ValueError("time_steps shape must be [batch]")
+        integer_dtypes = (torch.uint8, torch.int8, torch.int16, torch.int32, torch.int64)
+        if time_steps.dtype not in integer_dtypes:
+            raise TypeError("time_steps must use an integer dtype")
+        batch = states.shape[0]
+        expected_m = self.spec.max_constraints
+        if constraint_geometry.shape != (batch, expected_m, 3):
+            raise ValueError("constraint_geometry shape must be [batch, max_constraints, 3]")
+        if not torch.is_floating_point(constraint_geometry):
+            raise TypeError("constraint_geometry must use a floating dtype")
+        if constraint_time_bounds.shape != (batch, expected_m, 2):
+            raise ValueError(
+                "constraint_time_bounds shape must be [batch, max_constraints, 2]"
+            )
+        if constraint_time_bounds.dtype not in integer_dtypes:
+            raise TypeError("constraint_time_bounds must use an integer dtype")
+        if constraint_mask.shape != (batch, expected_m) or constraint_mask.dtype != torch.bool:
+            raise TypeError("constraint_mask must be a [batch, max_constraints] bool tensor")
+        float_inputs = (states, goals, constraint_geometry)
+        if len({value.dtype for value in float_inputs}) != 1:
+            raise TypeError("floating tensor observation inputs must share one dtype")
+        if len({value.device for value in tensors}) != 1:
+            raise ValueError("all tensor observation inputs must share one device")
+        if states.device != self.map_sdf.sdf_grid.device:
+            raise ValueError("device mismatch: map_sdf and positions must use the same device")
+        if any(not torch.isfinite(value).all() for value in float_inputs):
+            raise ValueError("floating tensor observation inputs must be finite")
+        if torch.any(time_steps < 0):
+            raise ValueError("time_steps must be non-negative")
+        if torch.any(constraint_geometry[..., 2] < 0):
+            raise ValueError("constraint radii must be non-negative")
+        if torch.any(constraint_time_bounds < 0):
+            raise ValueError("constraint time bounds must be non-negative")
+        if torch.any(
+            constraint_time_bounds[..., 1] < constraint_time_bounds[..., 0]
+        ):
+            raise ValueError("constraint end steps must not precede start steps")
+        if torch.count_nonzero(constraint_geometry[~constraint_mask]):
+            raise ValueError("padding constraint geometry must be zero")
+        if torch.count_nonzero(constraint_time_bounds[~constraint_mask]):
+            raise ValueError("padding constraint time bounds must be zero")
+        radius = self._nonnegative(robot_radius, "robot_radius")
+        margin = self._nonnegative(safety_margin, "safety_margin")
+
+        offsets = states.new_tensor(self.OFFSETS) * self.spec.sdf_sample_distance
+        sample_positions = states[:, None, :2] + offsets[None]
+        local_sdf = self.map_sdf.circle_clearance(
+            sample_positions, radius + margin
+        )
+        relative_geometry = torch.cat(
+            (
+                constraint_geometry[..., :2] - states[:, None, :2],
+                constraint_geometry[..., 2:3],
+            ),
+            dim=-1,
+        )
+        relative_times = (
+            constraint_time_bounds - time_steps[:, None, None]
+        ).to(states.dtype)
+        features = torch.cat((relative_geometry, relative_times), dim=-1)
+        features = torch.where(constraint_mask[..., None], features, torch.zeros_like(features))
+        return PolicyObservation(
+            states,
+            goals - states,
+            local_sdf,
+            features,
+            constraint_mask,
+        )

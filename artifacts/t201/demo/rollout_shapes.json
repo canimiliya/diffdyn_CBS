@@ -1,0 +1,36 @@
+{
+  "states": [
+    4,
+    17,
+    4
+  ],
+  "decision_states": [
+    4,
+    9,
+    4
+  ],
+  "controls": [
+    4,
+    16,
+    2
+  ],
+  "primitive_scores": [
+    4,
+    8,
+    5
+  ],
+  "primitive_weights": [
+    4,
+    8,
+    5
+  ],
+  "flat_observations": [
+    4,
+    8,
+    29
+  ],
+  "time_steps": [
+    4,
+    17
+  ]
+}

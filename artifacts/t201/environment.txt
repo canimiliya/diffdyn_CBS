@@ -1,0 +1,7 @@
+OS: Microsoft Windows 10 家庭中文版
+CPU: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+Python: 3.13.9
+PyTorch: 2.13.0+cpu
+Device used: CPU
+CUDA available: false
+Seed: 201

@@ -53,6 +53,18 @@ padding mask `[B,M]`。策略动作 `PrimitiveScoreAction.scores` 的形状为
 评分而非连续加速度；低分原语不会被删除，约束特征截断也不会改变交给
 碰撞检测和完整搜索的原约束列表。T200 未实现 APG、PPO 或搜索接入。
 
+## T201 闭环可微 APG rollout
+
+`APGPrimitivePolicy` 使用 `Linear-Tanh-Linear-Tanh-Linear` MLP，将 T200
+flatten observation 映射为全部 `N` 个固定运动原语的 raw scores。训练
+rollout 以 temperature Softmax 得到 `[B,N]` 权重，并将完整
+`[N,P,2]` 原语控制张量凸组合为 `[B,P,2]` 软控制。
+
+`APGRollout` 重复执行 `H` 次“重建当前观察—评分—软混合—双积分器传播”，
+输出 `[B,H*P+1,4]` 状态及完整的 scores、weights、controls 和观察历史。
+软控制通常不等于任何真实离散原语，只用于保持 BPTT 梯度；真实搜索仍
+使用完整离散原语库。T201 没有正式损失、optimizer、训练或搜索集成。
+
 ## 5. 环境建议
 
 默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。
