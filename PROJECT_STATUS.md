@@ -1,5 +1,16 @@
 # PROJECT_STATUS
 
+## T106 固定运动原语库（已完成）
+
+- 新增不可变 `MotionPrimitive`，仅保存连续编号和非空 `Control2D` 元组，不保存状态、终点、代价或搜索信息。
+- 新增 `FixedMotionPrimitiveLibrary`，按二维 L2 球筛选确定性加速度格点；零控制首位，其余按 `(ax, ay)` 升序排列。
+- levels=1 和 levels=2 分别生成 5 和 13 个原语；每个原语内部控制恒定，所有原语 horizon 相同且动作范数不超过 `amax`。
+- `to_action_tensor` 输出 `[num_primitives, primitive_steps, 2]`，支持 float32/float64、CPU 及可用时 CUDA。
+- 直接复用 `DifferentiableDoubleIntegrator.rollout` 验证传播；零控制在零速度下保持不动，在非零速度下表示匀速滑行。
+- 专用测试 `39 passed, 1 skipped`；T100–T102 回归 `118 passed, 1 skipped`；自动验收通过；全量测试 `250 passed, 2 skipped`。
+- 证据位于 `artifacts/t106/`。未实现 KinoA*、节点扩展、碰撞筛选、启发式或学习排序。
+- 当前 Gate 为 G1（T100–T106 已完成）；下一项唯一任务为 T107，本轮未启动。
+
 ## T105 轨迹与时空约束连续碰撞检测（已完成）
 
 - 新增不可变、带 slots 的 `SpaceTimeConstraint`，严格验证智能体编号、圆形禁区几何和闭时间区间。
@@ -80,7 +91,7 @@
 
 ## 当前 Gate
 
-`G1：无学习的单机器人动力学搜索（T100–T105 已完成，进行中）`
+`G1：无学习的单机器人动力学搜索（T100–T106 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
