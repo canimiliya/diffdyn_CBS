@@ -1,0 +1,11 @@
+task=T205
+platform=Windows
+python=3.13.9
+torch=2.13.0+cpu
+device=CPU
+dtype=torch.float32
+dataset_sha256=8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f
+training_seeds=20501,20502,20503
+updates_per_run=80
+training_runs=6
+optimizer=Adam

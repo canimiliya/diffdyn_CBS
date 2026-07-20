@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 
 import torch
 
-from diffguide_cbs.apg import APGRolloutResult
+if TYPE_CHECKING:
+    from diffguide_cbs.apg.rollout import APGRolloutResult
 from diffguide_cbs.collision import SpaceTimeCollisionChecker, StaticCollisionChecker
 from diffguide_cbs.core import Control2D, State2D, Trajectory
 from diffguide_cbs.dynamics import DifferentiableDoubleIntegrator
@@ -79,8 +80,10 @@ class APGTaskEvaluator:
         self.space_time_checker = SpaceTimeCollisionChecker()
 
     def evaluate(
-        self, tasks: Sequence[APGTask], rollout: APGRolloutResult
+        self, tasks: Sequence[APGTask], rollout: "APGRolloutResult"
     ) -> tuple[tuple[APGTaskEvaluation, ...], APGEvaluationSummary]:
+        from diffguide_cbs.apg.rollout import APGRolloutResult
+
         values = tuple(tasks)
         if not values:
             raise ValueError("tasks must not be empty")

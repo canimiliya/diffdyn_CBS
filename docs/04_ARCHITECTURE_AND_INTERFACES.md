@@ -246,6 +246,17 @@ mask 标识。无状态 sampler 先按地图分组，再由局部 RNG 提供 epo
 T104、T105、目标容差和动力学边界作联合判定。T103 SDF 最小采样净空仅是
 辅助指标，不替代连续碰撞真值。
 
+### T205 APG trainer 与评估隔离
+
+`APGTrainer` 缓存每张 train/validation 地图的 SDF、observation builder、
+rollout、loss 和 evaluator；共享一个 20,997 参数策略。每步严格执行
+zero-grad、curriculum rollout、T202 loss、backward、全局裁剪和 Adam step。
+Trainer 源码不访问 task set 的 test split。
+
+Checkpoint 只按 validation success、goal reach、position error、loss 和较早
+update 的固定顺序选择。独立 test 脚本在冻结选择后加载三个 validation-best
+checkpoint；随机基线使用 hard discrete primitive，不调用 policy 或搜索。
+
 ## 7. 原语排序接口
 
 ```python

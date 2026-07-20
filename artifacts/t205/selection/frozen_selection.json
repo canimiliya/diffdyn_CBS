@@ -1,0 +1,26 @@
+{
+  "all_validation_metrics": {
+    "apg_a": {
+      "mean_best_goal_reach_rate": 0.0,
+      "mean_best_terminal_position_error": 1.8588749387258603,
+      "mean_best_validation_success_rate": 0.0,
+      "mean_best_validation_total_loss": 5.227402125795682
+    },
+    "apg_b": {
+      "mean_best_goal_reach_rate": 0.0,
+      "mean_best_terminal_position_error": 2.247076087439574,
+      "mean_best_validation_success_rate": 0.0,
+      "mean_best_validation_total_loss": 8.61407589664062
+    }
+  },
+  "selected_checkpoint_paths": [
+    "artifacts/t205/checkpoints/apg_a_seed_20501/best.pt",
+    "artifacts/t205/checkpoints/apg_a_seed_20502/best.pt",
+    "artifacts/t205/checkpoints/apg_a_seed_20503/best.pt"
+  ],
+  "selected_config_id": "apg_a",
+  "selected_seed_for_future_search": 20502,
+  "selection_reason": "fixed validation aggregate lexicographic rule",
+  "selection_sha256": "ba10703ee5f353f4b567b90738518fa02a451866284a3aaf3425e53ebdf41cf5",
+  "test_evaluated": false
+}

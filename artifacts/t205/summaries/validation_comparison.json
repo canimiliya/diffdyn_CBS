@@ -1,0 +1,14 @@
+{
+  "apg_a": {
+    "mean_best_goal_reach_rate": 0.0,
+    "mean_best_terminal_position_error": 1.8588749387258603,
+    "mean_best_validation_success_rate": 0.0,
+    "mean_best_validation_total_loss": 5.227402125795682
+  },
+  "apg_b": {
+    "mean_best_goal_reach_rate": 0.0,
+    "mean_best_terminal_position_error": 2.247076087439574,
+    "mean_best_validation_success_rate": 0.0,
+    "mean_best_validation_total_loss": 8.61407589664062
+  }
+}

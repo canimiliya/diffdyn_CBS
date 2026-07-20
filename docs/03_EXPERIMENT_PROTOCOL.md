@@ -17,6 +17,17 @@
   train 和 validation 指标；test 指标不得用于调整 loss 权重、学习率、
   训练步数或选择 checkpoint。T205 不得重新采样或改写 test 集。
 
+## T205 训练与一次性 test 协议
+
+Config A/B 使用同一网络、损失、数据、batch size、curriculum 预算和三个训练
+seed。训练只消费 train；validation 在 H=32 下选择 checkpoint 和配置；选择
+冻结后才允许一次性读取 test。随机基线在全部五个离散原语上均匀采样十次，
+不观察目标或障碍。
+
+本次 CPU 预算在首次 test 前从每 run 4000 updates 统一缩减为 80 updates。
+Test 后不允许调整学习率、损失权重、预算、checkpoint 或成功标准。本轮模型
+质量门失败，因此结果只能解释为短预算下训练管线有效但策略质量不足。
+
 ## 1. 要回答的四个问题
 
 1. 可微分动力学 APG 是否比 PPO 更容易学会满足动力学和时空约束？

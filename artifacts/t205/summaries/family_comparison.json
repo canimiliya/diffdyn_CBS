@@ -1,0 +1,34 @@
+{
+  "mixed_high_conflict": {
+    "apg_goal_reach_rate": 0,
+    "apg_mean_success_rate": 0,
+    "apg_space_time_violation_rate": 0,
+    "apg_static_violation_rate": 1,
+    "difference": 0.0,
+    "random_mean_success_rate": 0.0
+  },
+  "open_space": {
+    "apg_goal_reach_rate": 0,
+    "apg_mean_success_rate": 0,
+    "apg_space_time_violation_rate": 0,
+    "apg_static_violation_rate": 0.3333333333333333,
+    "difference": 0.0,
+    "random_mean_success_rate": 0.0
+  },
+  "static_obstacle": {
+    "apg_goal_reach_rate": 0,
+    "apg_mean_success_rate": 0,
+    "apg_space_time_violation_rate": 0,
+    "apg_static_violation_rate": 1,
+    "difference": 0.0,
+    "random_mean_success_rate": 0.0
+  },
+  "time_forbidden": {
+    "apg_goal_reach_rate": 0,
+    "apg_mean_success_rate": 0,
+    "apg_space_time_violation_rate": 0,
+    "apg_static_violation_rate": 0.3333333333333333,
+    "difference": 0.0,
+    "random_mean_success_rate": 0.0
+  }
+}

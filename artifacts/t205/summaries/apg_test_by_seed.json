@@ -1,0 +1,113 @@
+[
+  {
+    "dynamics_violation_rate": 0,
+    "family": {
+      "mixed_high_conflict": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "open_space": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "static_obstacle": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "time_forbidden": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      }
+    },
+    "goal_reach_rate": 0,
+    "mean_terminal_position_error": 2.790044292607007,
+    "mean_terminal_velocity_error": 0.6011651033726629,
+    "overall_success_rate": 0,
+    "parameters_unchanged": true,
+    "seed": 20501,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 1
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family": {
+      "mixed_high_conflict": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "open_space": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 0,
+        "success_rate": 0
+      },
+      "static_obstacle": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "time_forbidden": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 0,
+        "success_rate": 0
+      }
+    },
+    "goal_reach_rate": 0,
+    "mean_terminal_position_error": 0.9678605609599346,
+    "mean_terminal_velocity_error": 0.34385505731136856,
+    "overall_success_rate": 0,
+    "parameters_unchanged": true,
+    "seed": 20502,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 0.5
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family": {
+      "mixed_high_conflict": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "open_space": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 0,
+        "success_rate": 0
+      },
+      "static_obstacle": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 1,
+        "success_rate": 0
+      },
+      "time_forbidden": {
+        "goal_reach_rate": 0,
+        "space_time_violation_rate": 0,
+        "static_violation_rate": 0,
+        "success_rate": 0
+      }
+    },
+    "goal_reach_rate": 0,
+    "mean_terminal_position_error": 1.809710094339526,
+    "mean_terminal_velocity_error": 0.24886650683095926,
+    "overall_success_rate": 0,
+    "parameters_unchanged": true,
+    "seed": 20503,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 0.5
+  }
+]

@@ -1,0 +1,22 @@
+git status --short
+git branch --show-current
+git rev-parse HEAD
+git log -8 --oneline
+.venv/Scripts/python.exe -m pytest -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_training_config.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_training_step.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_checkpoint_selection.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_training_protocol.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_random_baseline.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_t205_integration.py -q
+.venv/Scripts/python.exe scripts/run_t205_training_demo.py
+.venv/Scripts/python.exe scripts/train_t205_apg.py
+.venv/Scripts/python.exe scripts/evaluate_t205_apg_test.py
+.venv/Scripts/python.exe scripts/verify_t205_apg_training.py
+.venv/Scripts/python.exe -m pytest tests/test_apg_policy.py tests/test_apg_rollout.py tests/test_apg_losses.py tests/test_apg_curriculum.py tests/test_apg_gradient_clipping.py tests/test_apg_curriculum_integration.py -q
+.venv/Scripts/python.exe -m pytest tests/test_apg_task_types.py tests/test_apg_task_generation.py tests/test_apg_task_io.py tests/test_apg_task_batching.py tests/test_apg_task_evaluation.py -q
+.venv/Scripts/python.exe -m pytest tests/test_core_types.py tests/test_double_integrator.py tests/test_dynamics_bounds.py tests/test_grid_sdf.py tests/test_static_collision.py tests/test_dynamic_collision.py tests/test_fixed_primitives.py tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py -q
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git diff --stat
+git status --short

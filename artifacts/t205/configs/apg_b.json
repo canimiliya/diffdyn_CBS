@@ -1,0 +1,38 @@
+{
+  "batch_size": 16,
+  "budget_reduction": {
+    "actual_updates": 80,
+    "original_updates": 4000,
+    "reason": "CPU runtime constraint decided before any test evaluation"
+  },
+  "config_id": "apg_b",
+  "curriculum": [
+    {
+      "decision_horizon": 4,
+      "num_updates": 10
+    },
+    {
+      "decision_horizon": 8,
+      "num_updates": 10
+    },
+    {
+      "decision_horizon": 16,
+      "num_updates": 20
+    },
+    {
+      "decision_horizon": 32,
+      "num_updates": 40
+    }
+  ],
+  "learning_rate": 0.0001,
+  "log_interval": 10,
+  "max_gradient_norm": 1.0,
+  "temperature": 1.0,
+  "training_seeds": [
+    20501,
+    20502,
+    20503
+  ],
+  "validation_interval": 20,
+  "weight_decay": 0.0
+}

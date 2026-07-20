@@ -1,0 +1,8 @@
+{
+  "apg_advantage_at_least_5_points": false,
+  "apg_success_at_least_10_percent": false,
+  "at_least_two_families_better": false,
+  "final_stage_training_loss_decreased": true,
+  "passed": false,
+  "validation_loss_reduction_at_least_10_percent": true
+}

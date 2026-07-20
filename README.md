@@ -99,6 +99,16 @@ JSONL、地图和 manifest 均带 SHA-256。
 位置/速度达标、T104 静态连续安全、T105 时空安全和动力学边界的联合条件定义
 成功。本阶段没有 optimizer、backward 或参数更新。
 
+## T205 APG 训练状态
+
+T205 已实现 Adam trainer、短视界 curriculum、全局梯度裁剪、validation-only
+checkpoint/config 选择、一次性 test 评估和均匀随机离散原语基线。由于 CPU
+运行约束，正式预算在 test 前统一冻结为每 run 80 updates。
+
+本轮平均 validation loss 显著下降，但 APG 和随机控制在联合安全成功标准下的
+test 成功率均为 0。因此 T205 状态为 `BLOCKED_MODEL_QUALITY`，不能标记完成，
+也不能启动 PPO。完整失败证据保存在 `artifacts/t205/`。
+
 ## 5. 环境建议
 
 默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。

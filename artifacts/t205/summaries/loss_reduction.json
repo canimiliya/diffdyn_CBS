@@ -1,0 +1,11 @@
+{
+  "goal_loss_reduction": 0.9945267335974478,
+  "mean_best_goal_loss": 4.750512732813756,
+  "mean_best_terminal_position_error": 1.8588749387258603,
+  "mean_best_validation_loss": 5.227402125795682,
+  "mean_initial_goal_loss": 867.948384642601,
+  "mean_initial_terminal_position_error": 27.790694655985643,
+  "mean_initial_validation_loss": 1001.478597243627,
+  "mean_reduction": 0.9923959283590714,
+  "terminal_position_error_reduction": 0.9331116058185508
+}

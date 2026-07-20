@@ -1,5 +1,29 @@
 # PROJECT_STATUS
 
+## T205 APG 正式训练（BLOCKED_MODEL_QUALITY，未完成）
+
+- 实现共享 20,997 参数 MLP 的 Adam trainer、地图组件缓存、确定性 map-grouped
+  batch、T203 curriculum/梯度裁剪、validation-only checkpoint 选择、独立
+  test 入口和十次均匀随机离散原语基线。
+- 原始 4000-update 预算因 CPU 运行约束，在首次 test 前统一冻结为每 run
+  80 updates（H=4/8/16/32 为 10/10/20/40）；A/B 与三个 seed 完全同预算。
+- 六个 run 均完成且参数真实更新，无非有限 loss/梯度/参数；480 次更新全部
+  触发裁剪。`apg_a` 仅依据 validation 聚合选择并在 test 前冻结。
+- 选中配置平均 validation loss 从 `1001.478597` 降至 `5.227402`，下降
+  `99.2396%`；三个 seed 的最终 H=32 后窗口训练 loss 均低于前窗口。
+- 一次性 test 的三个 APG seed 成功率均为 0；随机控制十次 trial 平均成功率
+  同为 0。四个 family 的 APG 成功率均为 0，平均静态违规率为 `66.67%`，
+  goal reach rate 为 0，动力学违规率为 0。
+- 质量门失败项：APG success 未达到 10%；未比随机高 5 个百分点；没有两个
+  family 优于随机。T205 保持未完成，状态为 `BLOCKED_MODEL_QUALITY`。
+- 全部 checkpoint、训练曲线、冻结选择、test、随机基线和失败证据位于
+  `artifacts/t205/`。Task Set v1、搜索器和第三方源码均未修改。
+- 本轮未启动 T206，未实现 PPO、搜索排序或 CBS；下一项唯一任务仍为 T205。
+- 专用测试依次为 `13/3/2/2/2/1 passed`；APG 回归
+  `128 passed, 3 skipped`，task-set 回归 `17 passed, 1 skipped`，
+  core/search 回归 `263 passed, 2 skipped`，全量测试
+  `494 passed, 7 skipped`。质量验收脚本按设计以退出码 1 报告三项未满足指标。
+
 ## T204 APG Task Set v1（已完成）
 
 - 建立 schema v1 canonical 数据：train 256、validation 64、test 128，共

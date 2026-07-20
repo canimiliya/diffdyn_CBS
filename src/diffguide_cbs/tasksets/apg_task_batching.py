@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from typing import Sequence
+from typing import TYPE_CHECKING, Sequence
 
 import torch
 
-from diffguide_cbs.apg import APGRolloutBatch
+if TYPE_CHECKING:
+    from diffguide_cbs.apg.rollout import APGRolloutBatch
 
 from .apg_tasks import APGTask, APGTaskFamily, APGTaskSet, APGTaskSplit, _integer
 
@@ -20,7 +21,7 @@ class APGCollatedTaskBatch:
     family: APGTaskFamily | None
     robot_radius: float
     safety_margin: float
-    rollout_batch: APGRolloutBatch
+    rollout_batch: "APGRolloutBatch"
 
 
 def collate_apg_tasks(
@@ -28,6 +29,8 @@ def collate_apg_tasks(
     dtype: torch.dtype = torch.float32,
     device: torch.device | str | None = None,
 ) -> APGCollatedTaskBatch:
+    from diffguide_cbs.apg.rollout import APGRolloutBatch
+
     values = tuple(tasks)
     if not values:
         raise ValueError("tasks must not be empty")

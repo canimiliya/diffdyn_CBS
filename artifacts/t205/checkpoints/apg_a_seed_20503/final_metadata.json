@@ -1,0 +1,79 @@
+{
+  "checkpoint_kind": "final",
+  "checkpoint_sha256": "3fd179bfa26f3c994dc59293f8b3bf60ead59f48a4017329d1d166ae42d9d8de",
+  "config_id": "apg_a",
+  "dataset_sha256": "8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f",
+  "git_commit_before_training": "56f5dd8c65e2aa760cc8b728a3b4ce3ab1bab7d1",
+  "loss_config": {
+    "boundary_weight": 1.0,
+    "control_weight": 0.01,
+    "dynamic_softness": 0.05,
+    "dynamic_weight": 1.0,
+    "goal_velocity_scale": 1.0,
+    "goal_weight": 1.0,
+    "obstacle_softness": 0.05,
+    "obstacle_weight": 1.0,
+    "smoothness_weight": 0.01
+  },
+  "parameter_count": 20997,
+  "policy_architecture": [
+    29,
+    128,
+    128,
+    5
+  ],
+  "seed": 20503,
+  "training_config": {
+    "batch_size": 16,
+    "config_id": "apg_a",
+    "curriculum": [
+      {
+        "decision_horizon": 4,
+        "num_updates": 10
+      },
+      {
+        "decision_horizon": 8,
+        "num_updates": 10
+      },
+      {
+        "decision_horizon": 16,
+        "num_updates": 20
+      },
+      {
+        "decision_horizon": 32,
+        "num_updates": 40
+      }
+    ],
+    "learning_rate": 0.0003,
+    "log_interval": 10,
+    "max_gradient_norm": 1.0,
+    "temperature": 0.8,
+    "training_seeds": [
+      20501,
+      20502,
+      20503
+    ],
+    "validation_interval": 20,
+    "weight_decay": 0.0
+  },
+  "update_index": 80,
+  "validation_metrics": {
+    "boundary_loss": 0.0,
+    "config_id": "apg_a",
+    "control_loss": 0.0010732902155723423,
+    "dynamic_loss": 9.990631640120068e-15,
+    "dynamics_violation_rate": 0.0,
+    "goal_loss": 3.3503103852272034,
+    "goal_reach_rate": 0.0,
+    "mean_terminal_position_error": 1.8128964187114376,
+    "mean_terminal_velocity_error": 0.24582648296862977,
+    "obstacle_loss": 0.011573476716876183,
+    "seed": 20503,
+    "smoothness_loss": 2.944992183984141e-05,
+    "space_time_violation_rate": 0.0,
+    "static_violation_rate": 0.5,
+    "success_rate": 0.0,
+    "total_loss": 3.361894905567169,
+    "update_index": 80
+  }
+}

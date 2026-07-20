@@ -1,0 +1,79 @@
+{
+  "checkpoint_kind": "initial",
+  "checkpoint_sha256": "f30ab2a021816d62399d5b93f9eab7aab68de9b478876cce3929e8e685d04df7",
+  "config_id": "apg_a",
+  "dataset_sha256": "8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f",
+  "git_commit_before_training": "56f5dd8c65e2aa760cc8b728a3b4ce3ab1bab7d1",
+  "loss_config": {
+    "boundary_weight": 1.0,
+    "control_weight": 0.01,
+    "dynamic_softness": 0.05,
+    "dynamic_weight": 1.0,
+    "goal_velocity_scale": 1.0,
+    "goal_weight": 1.0,
+    "obstacle_softness": 0.05,
+    "obstacle_weight": 1.0,
+    "smoothness_weight": 0.01
+  },
+  "parameter_count": 20997,
+  "policy_architecture": [
+    29,
+    128,
+    128,
+    5
+  ],
+  "seed": 20503,
+  "training_config": {
+    "batch_size": 16,
+    "config_id": "apg_a",
+    "curriculum": [
+      {
+        "decision_horizon": 4,
+        "num_updates": 10
+      },
+      {
+        "decision_horizon": 8,
+        "num_updates": 10
+      },
+      {
+        "decision_horizon": 16,
+        "num_updates": 20
+      },
+      {
+        "decision_horizon": 32,
+        "num_updates": 40
+      }
+    ],
+    "learning_rate": 0.0003,
+    "log_interval": 10,
+    "max_gradient_norm": 1.0,
+    "temperature": 0.8,
+    "training_seeds": [
+      20501,
+      20502,
+      20503
+    ],
+    "validation_interval": 20,
+    "weight_decay": 0.0
+  },
+  "update_index": 0,
+  "validation_metrics": {
+    "boundary_loss": 1.311771248715259e-15,
+    "config_id": "apg_a",
+    "control_loss": 0.007204517372883856,
+    "dynamic_loss": 4.405960989151451e-17,
+    "dynamics_violation_rate": 0.0,
+    "goal_loss": 1213.2411041259766,
+    "goal_reach_rate": 0.0,
+    "mean_terminal_position_error": 34.37186716214967,
+    "mean_terminal_velocity_error": 1.4999999893912128,
+    "obstacle_loss": 234.63902282714844,
+    "seed": 20503,
+    "smoothness_loss": 7.313241985684726e-05,
+    "space_time_violation_rate": 0.0,
+    "static_violation_rate": 1.0,
+    "success_rate": 0.0,
+    "total_loss": 1447.8802642822266,
+    "update_index": 0
+  }
+}

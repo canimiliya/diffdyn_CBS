@@ -1,0 +1,14 @@
+{
+  "family_mean_success_rates": {
+    "mixed_high_conflict": 0,
+    "open_space": 0,
+    "static_obstacle": 0,
+    "time_forbidden": 0
+  },
+  "mean_dynamics_violation_rate": 0,
+  "mean_goal_reach_rate": 0,
+  "mean_space_time_violation_rate": 0,
+  "mean_static_violation_rate": 0.6666666666666666,
+  "mean_success_rate": 0,
+  "std_success_rate": 0.0
+}
