@@ -87,6 +87,18 @@ horizon；名义调度结束后保持最终视界，不持有隐式更新状态�
 它先检查全部已有梯度，拒绝非有限值和稀疏梯度，且不创建 optimizer、不更新参数。
 T203 仅提供训练稳定性基础设施，没有任务数据集、训练循环、PPO 或搜索集成。
 
+## T204 APG Task Set v1
+
+固定数据位于 `data/apg_tasks/v1/`：train 256、validation 64、test 128，
+每个 split 均衡包含 open space、static obstacle、time forbidden 和 mixed
+high conflict。三个 split 使用独立 seed `20401/20402/20403`，canonical
+JSONL、地图和 manifest 均带 SHA-256。
+
+全部任务只用无学习 Motion-Primitive A* 做可解性筛选和独立审计；Oracle
+轨迹与控制不进入任务数据，也不构成 imitation 标签。T204 evaluator 以目标
+位置/速度达标、T104 静态连续安全、T105 时空安全和动力学边界的联合条件定义
+成功。本阶段没有 optimizer、backward 或参数更新。
+
 ## 5. 环境建议
 
 默认开发环境：WSL2 或原生 Ubuntu 22.04。Python MVP 与 C++ 外部基线必须分开建环境，不要把全部依赖装进一个环境。

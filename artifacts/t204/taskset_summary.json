@@ -1,0 +1,49 @@
+{
+  "byte_identical_rebuild": true,
+  "counts": {
+    "test": 128,
+    "total": 448,
+    "train": 256,
+    "validation": 64
+  },
+  "dataset_name": "APG Task Set v1",
+  "family_counts_by_split": {
+    "test": {
+      "mixed_high_conflict": 32,
+      "open_space": 32,
+      "static_obstacle": 32,
+      "time_forbidden": 32
+    },
+    "train": {
+      "mixed_high_conflict": 64,
+      "open_space": 64,
+      "static_obstacle": 64,
+      "time_forbidden": 64
+    },
+    "validation": {
+      "mixed_high_conflict": 16,
+      "open_space": 16,
+      "static_obstacle": 16,
+      "time_forbidden": 16
+    }
+  },
+  "generation_attempts": 448,
+  "hashes": {
+    "dataset_sha256": "8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f",
+    "maps_sha256": "177be3861f742446eb499432c0133fd61d0278cf61a47e22d872140fd0676ae2",
+    "test_sha256": "89ff0f858b1ec14c0a5c236ecfa2097e681c9965c621a74d9a8b1e78db32f9c6",
+    "train_sha256": "23f2491cb64fb211cf69adf3bfa364e8c49c0dd53f08d22e74cd7ca671938d69",
+    "validation_sha256": "e9ef2254270ca2c492409e130feb177113c04beeff3416afb51a5eff69e458f0"
+  },
+  "map_count": 7,
+  "max_decision_steps": 7,
+  "max_oracle_controls": 14,
+  "max_oracle_expansions": 203,
+  "mean_decision_steps": 5.25,
+  "mean_oracle_controls": 10.5,
+  "mean_oracle_expansions": 105.5,
+  "mean_space_time_constraints": 0.5,
+  "mean_static_constraints": 0.5,
+  "rejection_counts": {},
+  "schema_version": 1
+}

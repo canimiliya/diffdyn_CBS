@@ -1,5 +1,30 @@
 # PROJECT_STATUS
 
+## T204 APG Task Set v1（已完成）
+
+- 建立 schema v1 canonical 数据：train 256、validation 64、test 128，共
+  448 个任务；每个 split 四类任务等量，高冲突任务占 50%。
+- split seed 固定为 `20401/20402/20403`；448 个 task ID 和内容签名全局
+  唯一，split 之间无泄漏，五个 canonical 文件可逐字节重复生成。
+- 7 张地图包含共享开放地图以及 static/mixed 的三个 split 变体；后两类
+  occupancy hash 在 split 间各不相同。
+- 所有任务经 T107 无学习 A* 实际审计，成功率 100%；time/mixed 的无约束
+  参考轨迹均真实违反新增约束，约束版本均成功。最大 14 controls、7 decision
+  steps、203 expansions，未超过最终 curriculum。
+- 新增 canonical JSONL/manifest IO、哈希验证、按地图 batching、无状态
+  sampler，以及使用 T104/T105 和动力学边界的独立 rollout evaluator。
+- 未训练 policy 的四任务接口 demo 成功率为 0，明确仅是冒烟结果；policy
+  参数未变化，未创建 optimizer、未 backward、未执行 step。
+- 数据位于 `data/apg_tasks/v1/`，代码位于 `src/diffguide_cbs/tasksets/`，
+  审计、演示和日志位于 `artifacts/t204/`。
+- 未引入依赖，未修改搜索器或第三方源码，未实现 PPO。本轮未启动 T205；
+  下一项唯一任务为 T205。
+- 专用测试分别为 `9 passed`、`2 passed`、`2 passed`、
+  `3 passed, 1 skipped`、`1 passed`；T200–T203 回归
+  `176 passed, 4 skipped`，核心组件回归 `237 passed, 2 skipped`，
+  T107/T108 回归 `26 passed`，独立验收通过，全量测试
+  `471 passed, 7 skipped`。
+
 ## T203 短视界 curriculum 与梯度裁剪（已完成）
 
 - 新增不可变课程阶段、配置和进度记录；调度为 `4/8/16/32`，每阶段 2 个

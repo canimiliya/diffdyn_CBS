@@ -1,0 +1,12 @@
+task=T204
+platform=Windows
+python=3.13.9
+torch=2.13.0+cpu
+device=CPU
+dataset=APG Task Set v1
+schema_version=1
+train_seed=20401
+validation_seed=20402
+test_seed=20403
+optimizer=none
+backward=false

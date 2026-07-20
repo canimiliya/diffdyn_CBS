@@ -1,0 +1,68 @@
+{
+  "disclaimer": "\u8fd9\u662f\u672a\u8bad\u7ec3\u7b56\u7565\u7684\u63a5\u53e3\u5192\u70df\u7ed3\u679c\uff0c\u4e0d\u662f T205 \u7684\u6700\u7ec8\u57fa\u7ebf\u6216\u8bba\u6587\u7ed3\u8bba\u3002",
+  "summary": {
+    "dynamics_violation_rate": 0.0,
+    "goal_reach_rate": 0.0,
+    "mean_terminal_position_error": 0.9765667068203232,
+    "mean_terminal_velocity_error": 0.7235934950582475,
+    "num_successes": 0,
+    "num_tasks": 4,
+    "space_time_violation_rate": 0.0,
+    "static_violation_rate": 0.0,
+    "success_rate": 0.0
+  },
+  "tasks": [
+    {
+      "dynamics_bounds_valid": true,
+      "goal_reached": false,
+      "maximum_acceleration": 0.19492019067593658,
+      "maximum_speed": 0.7235934950582475,
+      "minimum_sampled_static_clearance": 0.75,
+      "space_time_valid": true,
+      "static_valid": true,
+      "success": false,
+      "task_id": "validation-open_space-0000",
+      "terminal_position_error": 0.9765667068203232,
+      "terminal_velocity_error": 0.7235934950582475
+    },
+    {
+      "dynamics_bounds_valid": true,
+      "goal_reached": false,
+      "maximum_acceleration": 0.19492019067593658,
+      "maximum_speed": 0.7235934950582475,
+      "minimum_sampled_static_clearance": 0.75,
+      "space_time_valid": true,
+      "static_valid": true,
+      "success": false,
+      "task_id": "validation-open_space-0001",
+      "terminal_position_error": 0.9765667068203232,
+      "terminal_velocity_error": 0.7235934950582475
+    },
+    {
+      "dynamics_bounds_valid": true,
+      "goal_reached": false,
+      "maximum_acceleration": 0.19492019067593658,
+      "maximum_speed": 0.7235934950582475,
+      "minimum_sampled_static_clearance": 0.75,
+      "space_time_valid": true,
+      "static_valid": true,
+      "success": false,
+      "task_id": "validation-open_space-0002",
+      "terminal_position_error": 0.9765667068203232,
+      "terminal_velocity_error": 0.7235934950582475
+    },
+    {
+      "dynamics_bounds_valid": true,
+      "goal_reached": false,
+      "maximum_acceleration": 0.19492019067593658,
+      "maximum_speed": 0.7235934950582475,
+      "minimum_sampled_static_clearance": 0.75,
+      "space_time_valid": true,
+      "static_valid": true,
+      "success": false,
+      "task_id": "validation-open_space-0003",
+      "terminal_position_error": 0.9765667068203232,
+      "terminal_velocity_error": 0.7235934950582475
+    }
+  ]
+}

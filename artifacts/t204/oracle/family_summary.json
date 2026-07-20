@@ -1,0 +1,26 @@
+{
+  "mixed_high_conflict": {
+    "count": 112,
+    "max_controls": 14,
+    "mean_controls": 14,
+    "oracle_success_rate": 1.0
+  },
+  "open_space": {
+    "count": 112,
+    "max_controls": 6,
+    "mean_controls": 6,
+    "oracle_success_rate": 1.0
+  },
+  "static_obstacle": {
+    "count": 112,
+    "max_controls": 14,
+    "mean_controls": 14,
+    "oracle_success_rate": 1.0
+  },
+  "time_forbidden": {
+    "count": 112,
+    "max_controls": 8,
+    "mean_controls": 8,
+    "oracle_success_rate": 1.0
+  }
+}

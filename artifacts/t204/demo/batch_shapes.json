@@ -1,0 +1,83 @@
+{
+  "test": {
+    "constraint_geometry": [
+      4,
+      2,
+      3
+    ],
+    "constraint_mask": [
+      4,
+      2
+    ],
+    "constraint_time_bounds": [
+      4,
+      2,
+      2
+    ],
+    "goals": [
+      4,
+      4
+    ],
+    "initial_states": [
+      4,
+      4
+    ],
+    "start_steps": [
+      4
+    ]
+  },
+  "train": {
+    "constraint_geometry": [
+      4,
+      2,
+      3
+    ],
+    "constraint_mask": [
+      4,
+      2
+    ],
+    "constraint_time_bounds": [
+      4,
+      2,
+      2
+    ],
+    "goals": [
+      4,
+      4
+    ],
+    "initial_states": [
+      4,
+      4
+    ],
+    "start_steps": [
+      4
+    ]
+  },
+  "validation": {
+    "constraint_geometry": [
+      4,
+      2,
+      3
+    ],
+    "constraint_mask": [
+      4,
+      2
+    ],
+    "constraint_time_bounds": [
+      4,
+      2,
+      2
+    ],
+    "goals": [
+      4,
+      4
+    ],
+    "initial_states": [
+      4,
+      4
+    ],
+    "start_steps": [
+      4
+    ]
+  }
+}

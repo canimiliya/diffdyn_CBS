@@ -1,0 +1,5 @@
+train=256 validation=64 test=128
+maps=7
+untrained_success_rate=0.000000
+parameters_changed=0
+T204 task set demo completed

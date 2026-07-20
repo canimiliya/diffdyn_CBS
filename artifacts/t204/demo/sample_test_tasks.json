@@ -1,0 +1,26 @@
+[
+  {
+    "constraints": 0,
+    "family": "open_space",
+    "map_id": "open",
+    "task_id": "test-open_space-0000"
+  },
+  {
+    "constraints": 0,
+    "family": "open_space",
+    "map_id": "open",
+    "task_id": "test-open_space-0001"
+  },
+  {
+    "constraints": 0,
+    "family": "open_space",
+    "map_id": "open",
+    "task_id": "test-open_space-0002"
+  },
+  {
+    "constraints": 0,
+    "family": "open_space",
+    "map_id": "open",
+    "task_id": "test-open_space-0003"
+  }
+]

@@ -1,5 +1,22 @@
 # MVP 实验协议
 
+## APG Task Set v1
+
+- 固定 split：train 256、validation 64、test 128；固定 seed 分别为
+  `20401`、`20402`、`20403`。
+- 每个 split 等量包含 `open_space`、`static_obstacle`、`time_forbidden`
+  和 `mixed_high_conflict`；后两类占 50%。
+- task content signature 使用地图内容、起点、目标、机器人半径、安全裕量和
+  时空约束的 canonical JSON SHA-256，不包含 task ID、split、路径、时间戳
+  或 Oracle 指标。三个 split 的签名集合严格不相交。
+- 所有正式任务经无学习 Motion-Primitive A* 筛选，参考解不超过 32 个
+  decision step；Oracle 轨迹和控制不进入 canonical 数据或策略观察。
+- evaluator 成功要求目标位置和速度达标、T104 静态连续安全、T105 时空安全
+  和动力学边界同时成立。
+- validation 仅用于模型选择，test 仅用于最终报告。训练过程中只能查看
+  train 和 validation 指标；test 指标不得用于调整 loss 权重、学习率、
+  训练步数或选择 checkpoint。T205 不得重新采样或改写 test 集。
+
 ## 1. 要回答的四个问题
 
 1. 可微分动力学 APG 是否比 PPO 更容易学会满足动力学和时空约束？

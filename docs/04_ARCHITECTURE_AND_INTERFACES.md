@@ -235,6 +235,17 @@ rollout 的 `decision_horizon` 关键字参数只影响当前前向传播，不�
 非有限或稀疏梯度在任何修改前失败。该接口不清空梯度、不创建 optimizer、
 不执行参数更新。
 
+### T204 任务集、批量整理与独立评估
+
+`APGTaskSet` 固定保存不可变地图及 train/validation/test 任务 tuple；
+canonical IO 使用 UTF-8 JSON/JSONL 和 SHA-256 manifest。batch collator
+只合并相同地图、机器人半径及安全裕量的任务，约束 padding 为零并由 bool
+mask 标识。无状态 sampler 先按地图分组，再由局部 RNG 提供 epoch 级确定顺序。
+
+`APGTaskEvaluator` 不调用 A* 或 fallback，而是对固定 horizon rollout 使用
+T104、T105、目标容差和动力学边界作联合判定。T103 SDF 最小采样净空仅是
+辅助指标，不替代连续碰撞真值。
+
 ## 7. 原语排序接口
 
 ```python

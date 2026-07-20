@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "test": 128,
+    "train": 256,
+    "validation": 64
+  },
+  "family_counts": {
+    "test": {
+      "mixed_high_conflict": 32,
+      "open_space": 32,
+      "static_obstacle": 32,
+      "time_forbidden": 32
+    },
+    "train": {
+      "mixed_high_conflict": 64,
+      "open_space": 64,
+      "static_obstacle": 64,
+      "time_forbidden": 64
+    },
+    "validation": {
+      "mixed_high_conflict": 16,
+      "open_space": 16,
+      "static_obstacle": 16,
+      "time_forbidden": 16
+    }
+  },
+  "map_count": 7
+}
