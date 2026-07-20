@@ -44,6 +44,36 @@ class Control2D:
         _require_finite_number(self.ay, "Control2D.ay")
 
 
+@dataclass(frozen=True, slots=True)
+class SpaceTimeConstraint:
+    """Closed time interval in which a circular planar region is forbidden."""
+
+    agent_id: int
+    center_x: float
+    center_y: float
+    radius: float
+    start_step: int
+    end_step: int
+
+    def __post_init__(self) -> None:
+        if isinstance(self.agent_id, bool) or not isinstance(self.agent_id, int):
+            raise TypeError("SpaceTimeConstraint.agent_id must be a non-negative integer")
+        if self.agent_id < 0:
+            raise ValueError("SpaceTimeConstraint.agent_id must be a non-negative integer")
+        for name in ("center_x", "center_y", "radius"):
+            _require_finite_number(getattr(self, name), f"SpaceTimeConstraint.{name}")
+        if self.radius < 0:
+            raise ValueError("SpaceTimeConstraint.radius must be non-negative")
+        for name in ("start_step", "end_step"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"SpaceTimeConstraint.{name} must be a non-negative integer")
+            if value < 0:
+                raise ValueError(f"SpaceTimeConstraint.{name} must be a non-negative integer")
+        if self.end_step < self.start_step:
+            raise ValueError("SpaceTimeConstraint.end_step must be at least start_step")
+
+
 @dataclass(slots=True)
 class Trajectory:
     """A discrete state sequence with one control per transition."""

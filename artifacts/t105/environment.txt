@@ -1,0 +1,6 @@
+OS: Microsoft Windows 10 家庭中文版 10.0.19045
+CPU: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+Python: 3.13.9
+pytest: 9.1.1
+Git: 2.54.0.windows.1
+Project baseline commit: c721528b6e2e45660c1553539ad8e2a923c6b2ce

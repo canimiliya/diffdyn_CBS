@@ -2,7 +2,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from diffguide_cbs.core.types import Control2D, State2D, Trajectory
+from diffguide_cbs.core.types import Control2D, SpaceTimeConstraint, State2D, Trajectory
 
 
 def test_state2d_constructs_with_expected_fields() -> None:
@@ -133,3 +133,43 @@ def test_trajectory_defensively_copies_input_lists() -> None:
 
     assert trajectory.states == [first, second]
     assert trajectory.controls == [control]
+
+
+def test_space_time_constraint_constructs_frozen_slotted_value() -> None:
+    constraint = SpaceTimeConstraint(2, 1.5, -2.0, 0.0, 3, 3)
+    assert constraint == SpaceTimeConstraint(2, 1.5, -2.0, 0, 3, 3)
+    assert not hasattr(constraint, "__dict__")
+    with pytest.raises(FrozenInstanceError):
+        constraint.radius = 1.0  # type: ignore[misc]
+
+
+@pytest.mark.parametrize("agent_id", [-1, 1.5, True])
+def test_space_time_constraint_rejects_invalid_agent_id(agent_id: object) -> None:
+    with pytest.raises((TypeError, ValueError), match="agent_id"):
+        SpaceTimeConstraint(agent_id, 0, 0, 1, 0, 1)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("center_x", float("nan")), ("center_y", float("inf")),
+        ("center_x", True), ("radius", -1), ("radius", float("nan")),
+        ("radius", float("inf")), ("radius", True),
+    ],
+)
+def test_space_time_constraint_rejects_invalid_geometry(field: str, value: object) -> None:
+    values = dict(agent_id=0, center_x=0, center_y=0, radius=1, start_step=0, end_step=1)
+    values[field] = value
+    with pytest.raises((TypeError, ValueError), match=field):
+        SpaceTimeConstraint(**values)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("start_step", "end_step"),
+    [(-1, 0), (0, -1), (2, 1), (True, 1), (0, True), (0, 1.5)],
+)
+def test_space_time_constraint_rejects_invalid_times(
+    start_step: object, end_step: object
+) -> None:
+    with pytest.raises((TypeError, ValueError), match="start_step|end_step"):
+        SpaceTimeConstraint(0, 0, 0, 1, start_step, end_step)  # type: ignore[arg-type]
