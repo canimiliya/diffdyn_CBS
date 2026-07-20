@@ -344,3 +344,29 @@
 ## 下一项唯一任务
 
 T105：实现机器人轨迹与时空约束的连续碰撞检测。本轮未启动 T105。
+## T205-R1 APG 模型质量修复（已完成）
+
+- 保留 `artifacts/t205/` 初始阻塞证据；原 test 已消费且未参与本轮诊断、候选选择或调参。
+- 修复训练前冻结 APG Final Holdout v1：seed `20599`，128 个任务，四类各 32，
+  dataset SHA-256 `6ebbf73780ccb6734a020cb1d69102176f26a0c011c8dfdbcd77416d17bbdf9a`；
+  与 Task Set v1 三个 split 无内容签名重叠，Oracle 成功率 100%。
+- validation-only 诊断未发现 evaluator、终端目标、时间、温度、shape、单位或 tolerance
+  实现错误。初始模型 ever-goal 与 terminal-goal 均为 0；64 个 validation 任务中
+  32 个在早期首次静态碰撞。原 480/480 次更新均裁剪，代表性 goal 梯度范数
+  `168.2371`，明显高于其他项，是全局裁剪持续触发的主因。
+- 预注册 R1/R2/R3、种子 `20601/20602/20603`，每 run 固定 1000 updates，
+  curriculum 为 `H=4/8/16/32`、`50/50/150/750` updates；9 个 run 全部完成。
+- validation 平均成功率：R1 `33.33%`、R2 `50.00%`、R3 `58.33%`。固定安全
+  tie-break 选中 R3；其静态违规率 `41.67%`、时空违规率 `0%`，open/static/time
+  三类 success 大于 0，Validation Gate 通过。
+- 冻结选择后对 Final Holdout 唯一评估一次。R3 三 seed success 为
+  `50%/50%/75%`，均值 `58.33%`、标准差 `11.79%`；随机控制 10 trials
+  均值/标准差 `0%/0%`，APG 领先 `58.33` 个百分点。open、static、time 三类
+  优于随机，最终质量 Gate 通过。
+- float32 在 `max_norm=5` 裁剪后可能高几个 ULP；训练器只将内部数值断言改为
+  `1e-6` 相对余量，不改变实际裁剪阈值、训练损失或成功判据。
+- 证据位于 `artifacts/t205_repair/`；专用测试 `5 passed`，全量测试
+  `499 passed, 7 skipped`，独立验收脚本通过。Task Set v1、原 T205 证据、
+  搜索器及第三方源码均未修改。
+- 当前 Gate 为 G2；T205 已完成。下一项唯一任务为 T206，但本轮未启动；
+  未实现 PPO、搜索接入、CBS 或后续任务。

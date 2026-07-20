@@ -1,0 +1,18 @@
+{
+  "checkpoint_temperature": 0.8,
+  "evaluator_uses_terminal_state": true,
+  "final_holdout_used": false,
+  "goal_loss_uses_terminal_state": true,
+  "goal_t_ignored": true,
+  "horizon": 32,
+  "implementation_error_found": false,
+  "original_test_used": false,
+  "position_tolerance": 0.25,
+  "source_splits": [
+    "train",
+    "validation"
+  ],
+  "start_time_offset_preserved": true,
+  "validation_policy_parameters_loaded": true,
+  "velocity_tolerance": 0.25
+}

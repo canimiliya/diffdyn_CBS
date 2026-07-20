@@ -1,0 +1,44 @@
+[
+  {
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 1,
+      "static_obstacle": 0,
+      "time_forbidden": 1
+    },
+    "goal_reach_rate": 1,
+    "parameters_unchanged": true,
+    "seed": 20601,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 0.5,
+    "success_rate": 0.5
+  },
+  {
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 1,
+      "static_obstacle": 0,
+      "time_forbidden": 1
+    },
+    "goal_reach_rate": 0.75,
+    "parameters_unchanged": true,
+    "seed": 20602,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 0.5,
+    "success_rate": 0.5
+  },
+  {
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 1,
+      "static_obstacle": 1,
+      "time_forbidden": 1
+    },
+    "goal_reach_rate": 0.75,
+    "parameters_unchanged": true,
+    "seed": 20603,
+    "space_time_violation_rate": 0,
+    "static_violation_rate": 0.25,
+    "success_rate": 0.75
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "collision_timing": {
+    "early": 32,
+    "late": 0,
+    "middle": 0,
+    "none": 32
+  },
+  "ever_goal_reached_rate": 0.75,
+  "maximum_acceleration_norm": 0.8369241952896118,
+  "mean_acceleration_norm": 0.3021831475198269,
+  "mean_primitive_entropy": 1.220314159989357,
+  "mean_primitive_weights": [
+    0.2874963618814945,
+    0.25506721436977386,
+    0.10160987265408039,
+    0.10147161968052387,
+    0.25435490533709526
+  ],
+  "mean_zero_control_weight": 0.2874963767826557,
+  "minimum_primitive_entropy": 0.57366943359375,
+  "source_split": "validation",
+  "terminal_goal_reached_rate": 0.75
+}

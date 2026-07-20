@@ -1,0 +1,100 @@
+{
+  "batch_size": 16,
+  "candidates": {
+    "R1": {
+      "learning_rate": 0.0003,
+      "loss": {
+        "boundary_weight": 1.0,
+        "control_weight": 0.01,
+        "dynamic_softness": 0.05,
+        "dynamic_weight": 1.0,
+        "goal_velocity_scale": 1.0,
+        "goal_weight": 1.0,
+        "obstacle_softness": 0.05,
+        "obstacle_weight": 1.0,
+        "smoothness_weight": 0.01
+      },
+      "max_gradient_norm": 1.0,
+      "temperature": 0.8
+    },
+    "R2": {
+      "learning_rate": 0.0003,
+      "loss": {
+        "boundary_weight": 1.0,
+        "control_weight": 0.01,
+        "dynamic_softness": 0.05,
+        "dynamic_weight": 5.0,
+        "goal_velocity_scale": 1.0,
+        "goal_weight": 1.0,
+        "obstacle_softness": 0.05,
+        "obstacle_weight": 10.0,
+        "smoothness_weight": 0.01
+      },
+      "max_gradient_norm": 1.0,
+      "temperature": 0.8
+    },
+    "R3": {
+      "learning_rate": 0.0001,
+      "loss": {
+        "boundary_weight": 1.0,
+        "control_weight": 0.01,
+        "dynamic_softness": 0.05,
+        "dynamic_weight": 5.0,
+        "goal_velocity_scale": 1.0,
+        "goal_weight": 1.0,
+        "obstacle_softness": 0.05,
+        "obstacle_weight": 10.0,
+        "smoothness_weight": 0.01
+      },
+      "max_gradient_norm": 5.0,
+      "temperature": 1.0
+    }
+  },
+  "curriculum": [
+    {
+      "horizon": 4,
+      "updates": 50
+    },
+    {
+      "horizon": 8,
+      "updates": 50
+    },
+    {
+      "horizon": 16,
+      "updates": 150
+    },
+    {
+      "horizon": 32,
+      "updates": 750
+    }
+  ],
+  "decision_source_splits": [
+    "train",
+    "validation"
+  ],
+  "final_holdout_used_before_validation_gate": false,
+  "original_test_used_for_selection": false,
+  "preregistration_sha256": "b10f9bf4cfdf9eba98b84d50ea3ae6546a8527a3c660c9f1c90a45ea3db95eba",
+  "seeds": [
+    20601,
+    20602,
+    20603
+  ],
+  "selection_order": [
+    "success_rate_desc",
+    "goal_reach_rate_desc",
+    "static_violation_rate_asc",
+    "space_time_violation_rate_asc",
+    "terminal_position_error_asc",
+    "total_loss_asc",
+    "update_index_asc"
+  ],
+  "task": "T205-R1",
+  "updates_per_run": 1000,
+  "validation_gate": {
+    "families_with_positive_success_min": 2,
+    "mean_static_violation_rate_max": 0.5,
+    "mean_success_rate_min": 0.1
+  },
+  "validation_interval": 100
+}

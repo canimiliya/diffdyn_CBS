@@ -1,0 +1,9 @@
+专用测试：
+.....                                                                    [100%]
+5 passed in 3.11s
+
+独立验收：
+T205-R1 repair validation passed
+
+全量测试：
+499 passed, 7 skipped in 57.91s

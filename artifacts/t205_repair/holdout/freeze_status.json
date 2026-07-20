@@ -1,0 +1,11 @@
+{
+  "count": 128,
+  "dataset_name": "APG Final Holdout v1",
+  "dataset_sha256": "6ebbf73780ccb6734a020cb1d69102176f26a0c011c8dfdbcd77416d17bbdf9a",
+  "frozen_before_repair_training": true,
+  "maximum_decision_steps": 7,
+  "no_leakage_with_original_splits": true,
+  "oracle_success_rate": 1.0,
+  "policy_evaluated": false,
+  "seed": 20599
+}

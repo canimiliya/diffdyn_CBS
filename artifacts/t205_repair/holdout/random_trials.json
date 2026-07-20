@@ -1,0 +1,142 @@
+[
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.03125,
+    "static_violation_rate": 1,
+    "trial_seed": 20590
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0703125,
+    "static_violation_rate": 1,
+    "trial_seed": 20591
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0546875,
+    "static_violation_rate": 1,
+    "trial_seed": 20592
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0546875,
+    "static_violation_rate": 1,
+    "trial_seed": 20593
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.046875,
+    "static_violation_rate": 1,
+    "trial_seed": 20594
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0703125,
+    "static_violation_rate": 1,
+    "trial_seed": 20595
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.046875,
+    "static_violation_rate": 1,
+    "trial_seed": 20596
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0078125,
+    "static_violation_rate": 1,
+    "trial_seed": 20597
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.0234375,
+    "static_violation_rate": 1,
+    "trial_seed": 20598
+  },
+  {
+    "dynamics_violation_rate": 0,
+    "family_success_rates": {
+      "mixed_high_conflict": 0,
+      "open_space": 0,
+      "static_obstacle": 0,
+      "time_forbidden": 0
+    },
+    "goal_reach_rate": 0,
+    "overall_success_rate": 0,
+    "space_time_violation_rate": 0.046875,
+    "static_violation_rate": 1,
+    "trial_seed": 20599
+  }
+]

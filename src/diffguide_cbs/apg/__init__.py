@@ -23,6 +23,17 @@ from .random_baseline import (
     evaluate_random_baseline,
     random_rollout,
 )
+from .diagnostics import (
+    APGTrajectoryDiagnostic,
+    component_gradient_norms,
+    trajectory_diagnostics,
+    weighted_loss_values,
+)
+from .repair_protocol import (
+    canonical_sha256,
+    freeze_preregistration,
+    repair_validation_key,
+)
 
 __all__ = [
     "APGCurriculum",
@@ -55,6 +66,13 @@ __all__ = [
     "RandomPrimitiveBaselineConfig",
     "evaluate_random_baseline",
     "random_rollout",
+    "APGTrajectoryDiagnostic",
+    "component_gradient_norms",
+    "trajectory_diagnostics",
+    "weighted_loss_values",
+    "canonical_sha256",
+    "freeze_preregistration",
+    "repair_validation_key",
 ]
 from .curriculum import (
     APGCurriculum,

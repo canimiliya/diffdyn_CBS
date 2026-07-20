@@ -1,0 +1,28 @@
+git status --short
+git rev-parse HEAD
+.venv/Scripts/python.exe scripts/build_t205_final_holdout.py
+.venv/Scripts/python.exe scripts/diagnose_t205_blockage.py
+.venv/Scripts/python.exe scripts/train_t205_repair.py preregister
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R1 --seed 20601
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R1 --seed 20602
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R1 --seed 20603
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R2 --seed 20601
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R2 --seed 20602
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R2 --seed 20603
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R3 --seed 20601
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R3 --seed 20602
+.venv/Scripts/python.exe scripts/train_t205_repair.py run --candidate R3 --seed 20603
+.venv/Scripts/python.exe scripts/train_t205_repair.py select
+.venv/Scripts/python.exe scripts/evaluate_t205_final_holdout.py
+.venv/Scripts/python.exe scripts/record_t205_repair_run_diagnostics.py
+.venv/Scripts/python.exe -m pytest -q tests/test_apg_quality_diagnostics.py tests/test_apg_repair_protocol.py tests/test_apg_final_holdout.py
+.venv/Scripts/python.exe scripts/verify_t205_repair.py
+.venv/Scripts/python.exe -m pytest -q
+git diff --check
+git status --short
+git -C third_party/EECBS status --short
+git -C third_party/db-CBS status --short
+git -C third_party/db-lacam status --short
+git -C third_party/apg_trajectory_tracking status --short
+git -C third_party/Kinodynamic-Conflict-Based-Search status --short
+git -C third_party/mapf-visualizer status --short

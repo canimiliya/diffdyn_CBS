@@ -1,0 +1,40 @@
+{
+  "clipped_updates": 480,
+  "component_gradient_norms": {
+    "boundary": {
+      "raw_norm": 0.0,
+      "weighted_norm": 0.0
+    },
+    "control": {
+      "raw_norm": 0.1469963639974594,
+      "weighted_norm": 0.001469963639974594
+    },
+    "dynamic": {
+      "raw_norm": 0.0,
+      "weighted_norm": 0.0
+    },
+    "goal": {
+      "raw_norm": 168.23709106445312,
+      "weighted_norm": 168.23709106445312
+    },
+    "obstacle": {
+      "raw_norm": 0.20685122907161713,
+      "weighted_norm": 0.20685122907161713
+    },
+    "smoothness": {
+      "raw_norm": 0.009863248094916344,
+      "weighted_norm": 9.863248094916344e-05
+    }
+  },
+  "explanation": "\u539f\u8bad\u7ec3\u7684\u603b\u68af\u5ea6\u8303\u6570\u5728\u6bcf\u6b21\u66f4\u65b0\u5747\u8d85\u8fc7 max_gradient_norm=1.0\uff1b\u76ee\u6807\u9879\u7684\u5927\u5c3a\u5ea6\u68af\u5ea6\u662f\u4e3b\u8981\u6765\u6e90\uff0c\u88c1\u526a\u6309\u5168\u5c40\u8303\u6570\u7edf\u4e00\u7f29\u653e\u3002",
+  "maximum_raw_gradient_norm": 35536.87890625,
+  "mean_weighted_losses": {
+    "boundary": 0.0,
+    "control": 0.00010989372851327062,
+    "dynamic": 1.1302979663341262e-09,
+    "goal": 1.647302906960249,
+    "obstacle": 0.011214026631315778,
+    "smoothness": 5.397952045314014e-06
+  },
+  "original_updates": 480
+}

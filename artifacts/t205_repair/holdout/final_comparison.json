@@ -1,0 +1,31 @@
+{
+  "apg_mean": 0.5833333333333334,
+  "apg_std": 0.11785113019775792,
+  "difference": 0.5833333333333334,
+  "family": {
+    "mixed_high_conflict": {
+      "apg_mean": 0,
+      "random_mean": 0.0
+    },
+    "open_space": {
+      "apg_mean": 1,
+      "random_mean": 0.0
+    },
+    "static_obstacle": {
+      "apg_mean": 0.3333333333333333,
+      "random_mean": 0.0
+    },
+    "time_forbidden": {
+      "apg_mean": 1,
+      "random_mean": 0.0
+    }
+  },
+  "quality_gate": {
+    "apg_advantage_at_least_5_points": true,
+    "apg_success_at_least_10_percent": true,
+    "at_least_two_families_better": true,
+    "passed": true
+  },
+  "random_mean": 0.0,
+  "random_std": 0.0
+}

@@ -1,0 +1,13 @@
+{
+  "candidate": "R3",
+  "paths": [
+    "artifacts/t205_repair/checkpoints/R3_seed_20601/best.pt",
+    "artifacts/t205_repair/checkpoints/R3_seed_20602/best.pt",
+    "artifacts/t205_repair/checkpoints/R3_seed_20603/best.pt"
+  ],
+  "seeds": [
+    20601,
+    20602,
+    20603
+  ]
+}

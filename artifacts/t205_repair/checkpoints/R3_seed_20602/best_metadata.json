@@ -1,0 +1,81 @@
+{
+  "candidate": "R3",
+  "candidate_sha256": "b10f9bf4cfdf9eba98b84d50ea3ae6546a8527a3c660c9f1c90a45ea3db95eba",
+  "checkpoint_kind": "best",
+  "checkpoint_sha256": "7a39dc8cedd4d64aac670b042d14f56b16d8e99d6e9c588cfbddbfcc81eafb62",
+  "dataset_sha256": "8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f",
+  "git_head_before_training": "e41a63bd4f5d051ee7a106d46498b6854c80bb84",
+  "loss_config": {
+    "boundary_weight": 1.0,
+    "control_weight": 0.01,
+    "dynamic_softness": 0.05,
+    "dynamic_weight": 5.0,
+    "goal_velocity_scale": 1.0,
+    "goal_weight": 1.0,
+    "obstacle_softness": 0.05,
+    "obstacle_weight": 10.0,
+    "smoothness_weight": 0.01
+  },
+  "policy_architecture": [
+    29,
+    128,
+    128,
+    5
+  ],
+  "seed": 20602,
+  "task": "T205-R1",
+  "training_config": {
+    "batch_size": 16,
+    "config_id": "R3",
+    "curriculum": {
+      "stages": [
+        {
+          "decision_horizon": 4,
+          "num_updates": 50
+        },
+        {
+          "decision_horizon": 8,
+          "num_updates": 50
+        },
+        {
+          "decision_horizon": 16,
+          "num_updates": 150
+        },
+        {
+          "decision_horizon": 32,
+          "num_updates": 750
+        }
+      ]
+    },
+    "learning_rate": 0.0001,
+    "log_interval": 100,
+    "max_gradient_norm": 5.0,
+    "temperature": 1.0,
+    "training_seeds": [
+      20601,
+      20602,
+      20603
+    ],
+    "validation_interval": 100,
+    "weight_decay": 0.0
+  },
+  "validation_metrics": {
+    "boundary_loss": 0.0,
+    "config_id": "R3",
+    "control_loss": 0.00400743109639734,
+    "dynamic_loss": 1.8238253789160108e-13,
+    "dynamics_violation_rate": 0.0,
+    "goal_loss": 0.05348127766046673,
+    "goal_reach_rate": 0.75,
+    "mean_terminal_position_error": 0.14470962831928785,
+    "mean_terminal_velocity_error": 0.1384305088174037,
+    "obstacle_loss": 0.005500632808653094,
+    "seed": 20602,
+    "smoothness_loss": 0.00016177357429114636,
+    "space_time_violation_rate": 0.0,
+    "static_violation_rate": 0.5,
+    "success_rate": 0.5,
+    "total_loss": 0.10852929961401969,
+    "update_index": 900
+  }
+}

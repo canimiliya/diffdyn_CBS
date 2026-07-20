@@ -141,8 +141,11 @@ class APGTrainingRunResult:
     wall_seconds: float
 
 
-def validation_key(value: APGValidationMetrics) -> tuple[float, float, float, float, int]:
+def validation_key(
+    value: APGValidationMetrics,
+) -> tuple[float, float, float, float, float, float, int]:
     return (-value.success_rate, -value.goal_reach_rate,
+            value.static_violation_rate, value.space_time_violation_rate,
             value.mean_terminal_position_error, value.total_loss, value.update_index)
 
 
@@ -250,7 +253,9 @@ class APGTrainer:
         losses.total.backward()
         backward_seconds = time.perf_counter() - before_backward
         clip = clip_apg_gradients(self.policy.parameters(), self.gradient_config)
-        if clip.norm_after > self.training_config.max_gradient_norm + 1e-6:
+        # Float32 reduction can round a correctly clipped large gradient a few
+        # ULPs above the configured norm (observed with max_norm=5.0).
+        if clip.norm_after > self.training_config.max_gradient_norm * (1 + 1e-6):
             raise FloatingPointError("clipped gradient exceeds configured maximum")
         self.optimizer.step()
         if any(not torch.isfinite(parameter).all() for parameter in self.policy.parameters()):

@@ -1,0 +1,81 @@
+{
+  "candidate": "R1",
+  "candidate_sha256": "b10f9bf4cfdf9eba98b84d50ea3ae6546a8527a3c660c9f1c90a45ea3db95eba",
+  "checkpoint_kind": "initial",
+  "checkpoint_sha256": "9f9d69243adafff2ebd5b033a62c9b8bb9ef13d890a81edc34178f10cf11781c",
+  "dataset_sha256": "8529cd69a45d24df66e97895b801fdb42c574c7359e911426593be574090d74f",
+  "git_head_before_training": "e41a63bd4f5d051ee7a106d46498b6854c80bb84",
+  "loss_config": {
+    "boundary_weight": 1.0,
+    "control_weight": 0.01,
+    "dynamic_softness": 0.05,
+    "dynamic_weight": 1.0,
+    "goal_velocity_scale": 1.0,
+    "goal_weight": 1.0,
+    "obstacle_softness": 0.05,
+    "obstacle_weight": 1.0,
+    "smoothness_weight": 0.01
+  },
+  "policy_architecture": [
+    29,
+    128,
+    128,
+    5
+  ],
+  "seed": 20603,
+  "task": "T205-R1",
+  "training_config": {
+    "batch_size": 16,
+    "config_id": "R1",
+    "curriculum": {
+      "stages": [
+        {
+          "decision_horizon": 4,
+          "num_updates": 50
+        },
+        {
+          "decision_horizon": 8,
+          "num_updates": 50
+        },
+        {
+          "decision_horizon": 16,
+          "num_updates": 150
+        },
+        {
+          "decision_horizon": 32,
+          "num_updates": 750
+        }
+      ]
+    },
+    "learning_rate": 0.0003,
+    "log_interval": 100,
+    "max_gradient_norm": 1.0,
+    "temperature": 0.8,
+    "training_seeds": [
+      20601,
+      20602,
+      20603
+    ],
+    "validation_interval": 100,
+    "weight_decay": 0.0
+  },
+  "validation_metrics": {
+    "boundary_loss": 7.105427529654569e-16,
+    "config_id": "R1",
+    "control_loss": 0.017611836781725287,
+    "dynamic_loss": 2.3069092666819007e-15,
+    "dynamics_violation_rate": 0.0,
+    "goal_loss": 433.68736267089844,
+    "goal_reach_rate": 0.0,
+    "mean_terminal_position_error": 20.674446535527824,
+    "mean_terminal_velocity_error": 1.4999999845664715,
+    "obstacle_loss": 24.989161491394043,
+    "seed": 20603,
+    "smoothness_loss": 7.812944659235654e-05,
+    "space_time_violation_rate": 0.0,
+    "static_violation_rate": 1.0,
+    "success_rate": 0.0,
+    "total_loss": 458.6767044067383,
+    "update_index": 0
+  }
+}

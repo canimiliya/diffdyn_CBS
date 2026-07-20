@@ -1,0 +1,19 @@
+{
+  "label": "T205 initial blocked run",
+  "original_commit": "e41a63bd4f5d051ee7a106d46498b6854c80bb84",
+  "original_updates_per_run": 80,
+  "original_curriculum": [[4, 10], [8, 10], [16, 20], [32, 40]],
+  "selected_config": "apg_a",
+  "mean_initial_validation_loss": 1001.478597243627,
+  "mean_best_validation_loss": 5.227402125795682,
+  "validation_success_rate": 0.0,
+  "original_test_consumed": true,
+  "apg_test_success_rate": 0.0,
+  "random_test_success_rate": 0.0,
+  "quality_gate_failures": [
+    "apg_success_at_least_10_percent",
+    "apg_advantage_at_least_5_points",
+    "at_least_two_families_better"
+  ],
+  "repair_decisions_must_not_use_original_test": true
+}
