@@ -1,5 +1,15 @@
 # PROJECT_STATUS
 
+## T103 占用栅格 SDF 与圆盘净空查询（已完成）
+
+- 新增 `OccupancyGridSDF`：以 `[height,width]` 布尔占用栅格、世界原点和分辨率预计算单元中心有符号距离。
+- 自由/占用单元分别使用分块 `torch.cdist` 最近中心距离和半单元修正；全自由地图使用有限填充值并由地图边界限制距离。
+- `point_sdf` 使用世界坐标到中心索引的转换、双线性插值及地图矩形有符号边界距离；地图外为负。
+- `circle_clearance = point_sdf - radius`；查询支持任意前导维、float32/float64、buffer device 迁移和 positions autograd。
+- 专用测试 `34 passed`；T101/T102 回归 `70 passed, 1 skipped`；自动验收通过；全量测试 `150 passed, 1 skipped`。
+- 该模块是快速栅格 SDF 近似，不是最终连续碰撞验证器；未实现轨迹碰撞、时空约束或 T104。
+- 当前 Gate 为 G1；下一项唯一任务为 T104。
+
 ## T102 动力学速度与加速度边界（已完成）
 
 - `DifferentiableDoubleIntegrator` 新增可独立启用的 `vmax`、`amax`，省略时保持 T101 无边界行为。
@@ -50,7 +60,7 @@
 
 ## 当前 Gate
 
-`G1：无学习的单机器人动力学搜索（T100–T102 已完成，进行中）`
+`G1：无学习的单机器人动力学搜索（T100–T103 已完成，进行中）`
 
 ## T005 本轮 Crocoddyl 依赖调查（仍阻塞）
 
@@ -153,4 +163,4 @@
 
 ## 下一项唯一任务
 
-T103：实现圆盘机器人与栅格障碍的 SDF/距离查询。本轮未启动 T103。
+T104：实现静态连续碰撞检测。本轮未启动 T104。
