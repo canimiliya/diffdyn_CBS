@@ -1,5 +1,7 @@
 # 最小 Idea 验证版完整研究计划
 
+> **历史方案提示（2026-07-22）：**本文件记录旧 APG/PPO 原语排序 MVP。当前研究方法与任务顺序已由 `07_FROZEN_RESEARCH_CONTRACT_V1.md`、`08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md` 和 `09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md` 取代；本文件仅保留历史工程依据。
+
 ## 1. 研究目标
 
 本阶段不追求一次完成“EECBS + 多机器人 + 3D + 强化学习 + 实机”。唯一目标是验证下面的核心 Idea：

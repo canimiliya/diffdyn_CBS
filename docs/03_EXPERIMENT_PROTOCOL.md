@@ -1,5 +1,7 @@
 # MVP 实验协议
 
+> **历史方案提示（2026-07-22）：**本文件保存旧 APG/PPO MVP 实验协议。当前投稿证据与实验门以 `07_FROZEN_RESEARCH_CONTRACT_V1.md`、`08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md` 和 `09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md` 为准；旧任务集和结果仍作为历史证据保留。
+
 ## APG Task Set v1
 
 - 固定 split：train 256、validation 64、test 128；固定 seed 分别为

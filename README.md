@@ -1,22 +1,24 @@
-# DiffGuide-CBS：可微分动力学强化学习引导的多机器人动力学规划（MVP）
+# DiffGuide-CBS：节点级残差学习引导的动力学冲突搜索
+
+> **当前研究主线（2026-07-22）：**节点级残差价值学习 + FOCAL + 价值候选带内累计冲突选择。旧 APG/PPO 原语排序方案保留为历史工程证据，不再决定当前方法或任务顺序。
 
 ## 0. 打开本文件夹后先做什么
 
 新的 Agent 必须按以下顺序阅读：
 
 1. `AGENTS.md`：执行纪律，必须遵守。
-2. `docs/01_MVP_RESEARCH_PLAN.md`：完整研究与实现方案。
-3. `TASKS.md`：当前唯一任务清单。
-4. `docs/02_OPEN_SOURCE_REUSE_MAP.md`：需要下载、复现和借鉴的开源项目。
-5. `docs/03_EXPERIMENT_PROTOCOL.md`：实验如何跑、如何判断 Idea 是否有效。
-6. `docs/04_ARCHITECTURE_AND_INTERFACES.md`：代码模块和接口定义。
-7. `docs/05_RISK_AND_DECISION_GATES.md`：遇到失败时如何停止、回退或改变方案。
+2. `docs/07_FROZEN_RESEARCH_CONTRACT_V1.md`：当前方法、边界和证据合同。
+3. `docs/08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md`：R0–R9 工程阶段。
+4. `docs/09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md`：分层投稿实验矩阵。
+5. `TASKS.md`：当前唯一任务清单。
+6. `PROJECT_STATUS.md`：当前权威 Gate、历史证据和最近命令。
+7. `docs/01`–`docs/05`：旧 MVP 方案与历史接口，仅保留证据；冲突时不得覆盖 07–09。
 
-在没有完成“基线复现”之前，不允许直接写复杂的新算法；在没有通过单机器人约束重规划测试之前，不允许接入多机器人 CBS；在没有证明 APG 比普通 PPO 或固定启发式更有用之前，不允许扩展 3D、ROS、Gazebo 或实机。
+当前唯一任务为 R0-1。完成 anchor 可采纳性、目标容差和小图穷举审计前，不允许实现学习 FOCAL、非负残差或有界次优性声明。
 
 ## 1. 本项目的一句话定义
 
-在一个带障碍物的二维环境中，使用运动原语搜索生成满足双积分器动力学的轨迹；训练一个接收目标、障碍物和 CBS 时空冲突约束的可微分动力学策略，预测“更值得优先尝试的控制方向”，并用它给低层运动原语排序。策略只改变搜索顺序，不永久删除原语；预测失败时完整搜索继续执行。
+在动力学多机器人冲突搜索中学习跨父节点可比较的节点级剩余代价残差；学习只影响 FOCAL 内部选择，价值接近时再按累计路径冲突选择，不参与成员资格、安全判定或永久剪枝。
 
 ## 2. MVP 最终展示
 

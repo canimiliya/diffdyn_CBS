@@ -1,5 +1,7 @@
 # 风险、回退与 Go/No-Go 决策
 
+> **历史 Gate 提示（2026-07-22）：**本文件保存旧 G0–G5 决策记录。当前 R0–R9 阶段、失败回退和投稿分层以 `08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md` 与 `09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md` 为准。
+
 ## Gate G0：第三方复现
 
 ### 通过

@@ -1,5 +1,7 @@
 # 架构与接口规范
 
+> **历史接口提示（2026-07-22）：**本文件记录已实现的旧 APG/PPO 张量接口和历史架构。当前节点残差、FOCAL、标签和冲突选择合同以 `07_FROZEN_RESEARCH_CONTRACT_V1.md` 与 `08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md` 为准；已有代码事实和测试证据继续有效。
+
 ## 1. 推荐目录
 
 ```text

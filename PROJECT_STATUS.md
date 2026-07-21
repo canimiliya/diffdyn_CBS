@@ -1,5 +1,19 @@
 # PROJECT_STATUS
 
+> **权威状态（2026-07-22）：**研究主线已切换到冻结合同 v1。下方旧 Gate 和“下一项任务”段落均为按时间保留的历史证据；发生冲突时，以本节、`TASKS.md` 和 `docs/07`–`docs/09` 为准。
+
+## 当前 Gate（权威）
+
+`R0：搜索合同与可采纳性`
+
+## 下一项唯一任务（权威）
+
+`R0-1：修复并验证目标容差下 anchor 启发式的可采纳性。`
+
+- T207 与旧 T300–T504 路线状态为 `SUPERSEDED_BY_FROZEN_CONTRACT_V1`；它们未执行且不代表完成。
+- APG/PPO 的既有代码、日志和结果保留为历史基线，不再决定当前任务顺序。
+- R0-1 完成前不得实现学习 FOCAL、非负残差或有界次优性声明。
+
 ## T205 APG 正式训练（BLOCKED_MODEL_QUALITY，未完成）
 
 - 实现共享 20,997 参数 MLP 的 Adam trainer、地图组件缓存、确定性 map-grouped
@@ -238,7 +252,7 @@
 - T005 保持未完成，G0 保持未通过；下一项唯一任务仍为继续 T005。本轮未启动 T100。
 - 证据：`artifacts/t005/msgpack_attempt/`、`artifacts/t005/runtime_assets/` 与 `artifacts/reproduction/kinodynamic/reproduction_status.json`。
 
-## 当前 Gate
+## 历史当前 Gate（已失效）
 
 `G1：无学习的单机器人动力学搜索（T100–T108 已完成，已通过）`
 
@@ -341,7 +355,7 @@
 - 保守处理：外层目录仅有 ZIP，因此仓库建立在解包后的 `diffdyn_cbs_mvp_starter/`；Windows 默认 `python` 为无效占位程序，改用 `D:/ANACONDA/python.exe` 创建 `.venv`。WSL2 缺少 pip，T000 未修改系统级 WSL 环境。
 - 后续风险：当前 PyTorch 为 CPU 版；不阻塞初始化，但训练前需确认是否需要 CUDA 环境。
 
-## 下一项唯一任务
+## 历史下一项任务（已失效）
 
 T105：实现机器人轨迹与时空约束的连续碰撞检测。本轮未启动 T105。
 ## T205-R1 APG 模型质量修复（已完成）
@@ -394,4 +408,4 @@ T105：实现机器人轨迹与时空约束的连续碰撞检测。本轮未启�
   本轮未接入 MotionPrimitiveAStar，未实现 T300/T301。
 - 专用测试 `12 passed`，集成测试包含其中，独立验收输出
   `T206 PPO training and quality validation passed`，全量测试
-  `511 passed, 7 skipped`。T206 已完成；下一项唯一任务为 T207，本轮未启动。
+  `511 passed, 7 skipped`。T206 已完成；该段记录当时下一项为 T207，现已由顶部冻结合同 v1 状态取代。
