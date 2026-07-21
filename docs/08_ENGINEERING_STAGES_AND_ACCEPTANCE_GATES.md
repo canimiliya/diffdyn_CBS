@@ -40,10 +40,10 @@
 | 阶段 | 目标 | 产物 | 通过后进入 |
 |---|---|---|---|
 | R0 | 冻结搜索数学合同 | 可采纳 anchor、有限时域、状态与冲突合同 | R1 |
-| R1 | 建立无学习 FOCAL 控制组 | FIFO/Random/Geometry/Risk/Conflict | R2 |
+| R1 | 建立无学习 FOCAL 控制组 | FIFO/Random/Geometry/ConstraintRisk | R2 |
 | R2 | 建立 continuation 标签链 | 精确、区间、截尾数据集 | R3 |
 | R3 | 训练节点残差价值 | Value-only、Value+Rank | R4 |
-| R4 | 完成 CBS 与候选带冲突选择 | 2/4/8/16 机器人闭环 | R5 |
+| R4 | 完成 CBS 与候选带冲突选择 | Value-only/FOCAL-ConflictOnly/Value-band+Conflict 多机器人闭环 | R5 |
 | R5 | 形成二区证据包 | 双动力学、统计、强基线 | R6/R7 |
 | R6 | 严格搜索性质 | 定理、反例审计、小图穷举 | R8 |
 | R7 | 梯度教师条件升级 | 数据效率或 OOD 硬收益 | R8 |
@@ -336,14 +336,15 @@ FOCAL 正确性未通过时，不得开始节点价值训练或宣称任何次�
 
 ### 启动条件
 
-只有 R3 的 Value+Rank 已稳定优于非学习基线，且 R5 至少接近通过时才能启动。
+只有 R3 的 Value+Rank 已稳定优于非学习基线，且 R5 已通过时才能启动。
 
 ### 冻结比较
 
-- Value+Rank；
-- Value+Cost/OnlineModelCost 蒸馏；
-- Value+Rank+Gradient；
-- 相同专家数据量、网络、训练预算和种子。
+- L2：Value+Rank；
+- M1：Value+CostDistill；
+- G1：Value+Rank+Gradient；
+- M0：OnlineModelCost 单独比较在线搜索效果和包含 rollout 的部署成本，不称为蒸馏；
+- L2、M1、G1 使用相同基础编码器、价值头、continuation 标签量、训练步数和种子；教师专用训练头不得进入部署，并须单独报告参数和生成成本。
 
 ### 梯度合同
 

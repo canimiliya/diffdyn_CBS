@@ -37,7 +37,9 @@
 
 > DiffGuide-CBS: Learning Node-Level Residual Guidance for Kinodynamic Conflict-Based Search
 
-在真实 CBS、动态轨迹条件输入或梯度教师通过对应 Gate 前，不得在题目中加入 `Conflict-Conditioned` 或 `Gradient-Informed`。
+只有其他机器人动态轨迹正式进入学习模型输入，且对应消融证明模型确实利用冲突信息后，才允许在题目中加入 `Conflict-Conditioned`。当前 v1 的其他机器人轨迹只用于显式计算 `C_path`，不进入价值网络，因此不满足该命名条件。
+
+只有 GradientTeacher 通过 R7，并相对 Value+Rank 和 Value+CostDistill 获得预注册硬收益后，才允许在题目中加入 `Gradient-Informed`。
 
 ## 3. 冻结研究问题
 
@@ -254,14 +256,20 @@ L_{\mathrm{nonneg}}
 - 区间样本仅当 `U_i < L_j` 或 `U_j < L_i` 时生成排序；
 - 区间重叠和无有效上界的 censored 样本不强制排序。
 
-第一阶段总损失：
+将不含排序项的价值损失记为：
 
 \[
-L=
+L_{\mathrm{value}}=
 \lambda_eL_{\mathrm{exact}}
 +\lambda_iL_{\mathrm{interval}}
-+\lambda_rL_{\mathrm{rank}}
 +\lambda_nL_{\mathrm{nonneg}}.
+\]
+
+第一阶段 Value+Rank 的总损失为：
+
+\[
+L_{\mathrm{L2}}
+=L_{\mathrm{value}}+\lambda_rL_{\mathrm{rank}}.
 \]
 
 所有权重必须写入配置并通过 validation 冻结。超时且没有 incumbent 的样本默认不进入数值回归；任何单侧截尾损失都必须作为预注册消融单独验证。
@@ -381,11 +389,34 @@ g_a\leq g_b,\qquad C_a\leq C_b,
 
 ### 8.2 不属于完整方法
 
-- OnlineModelCost：独立强基线；
+- M0 OnlineModelCost：搜索时在线枚举冻结的短视界候选控制序列并计算 `J_H`，属于独立强基线；其部署成本包含在线模型 rollout；
+- M1 Value+CostDistill：仅用于 R7 教师对照，不属于 R5 二区主方法；
 - APG、PPO：历史学习基线或诊断，不作为 v1 核心贡献；
 - GradientTeacher：一区升级 Gate；
 - 冲突预测头：仅在显式冲突方法不足且标签定义通过审计后考虑；
 - GNN、Transformer、扩散模型、联合高低层训练：冻结禁止项。
+
+### 8.3 M1 Value+CostDistill 合同
+
+对离线训练节点 `n`，使用与 M0 相同且已冻结的短视界、候选控制序列、动力学、约束和代价定义，生成节点级辅助教师：
+
+\[
+y_{\mathrm{cost}}(n)
+=\min_{U\in\mathcal U_H^{\mathrm{feas}}(n)}J_H(n,U).
+\]
+
+没有可行短视界候选时，该样本记为 censored 或从数值回归中排除，不得填入任意大常数冒充真值。教师目标只使用 train split 统计量归一化，并由共享编码器上的训练期辅助标量头预测：
+
+\[
+L_{\mathrm{cost}}
+=\operatorname{Huber}\!\left(\widehat y_{\mathrm{cost}},\widetilde y_{\mathrm{cost}}\right),
+\qquad
+L_{\mathrm{M1}}
+=L_{\mathrm{L2}}+\lambda_cL_{\mathrm{cost}},
+\quad \lambda_c\geq 0.
+\]
+
+M1 部署时移除辅助头，只保留与 L2 相同的节点价值输出和 FOCAL 选择规则，不执行在线模型 rollout。M0 与 M1 必须分别报告在线搜索开销、离线教师生成成本、训练开销和部署推理开销；不得把 M0 称为蒸馏方法。
 
 ## 9. 理论主张边界
 
@@ -436,7 +467,7 @@ g_a\leq g_b,\qquad C_a\leq C_b,
 - 价值候选带内使用显式 `C_path`；
 - v1 不输入 incoming primitive 和其他机器人轨迹；
 - `B`、`eta_F`、标签等级和 duplicate 支配规则；
-- ModelCost 独立，GradientTeacher 走 Gate；
+- M0 OnlineModelCost 独立；M1 Value+CostDistill 与 GradientTeacher 仅走 R7 Gate，不阻塞 R5；
 - 不使用永久 top-k 裁剪。
 
 ### 11.2 允许在 validation 冻结的参数
