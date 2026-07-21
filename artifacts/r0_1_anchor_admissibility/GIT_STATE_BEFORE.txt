@@ -1,0 +1,15 @@
+仓库根目录：D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter
+分支：main
+开始 HEAD：21659961f3c33238a2f8bf332e6ce63fe676312f
+
+开始前已跟踪修改：无
+开始前未跟踪文件：
+  AI导师提示词.md
+  docs/06_LITERATURE_TOPIC_SELECTION_AND_DRAFT.md
+  学习总纲与进度表.md
+  学习记录模板.md
+  项目全局速览.md
+
+开始前已跟踪 diff：空
+开始前 diff stat：空
+目标文件与预存修改重叠：否

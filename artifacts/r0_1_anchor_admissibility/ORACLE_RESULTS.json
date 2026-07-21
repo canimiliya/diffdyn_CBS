@@ -1,0 +1,408 @@
+{
+  "commit": "21659961f3c33238a2f8bf332e6ce63fe676312f",
+  "config_hash": "dab0dcf553cb9ac4fa8be5f1fe1174fce6dac81eba0a0e4e79b52f090b76b388",
+  "primitive_count": 5,
+  "checked_states": 5186,
+  "finite_cost_states": 69,
+  "infeasible_states": 5117,
+  "violations": 0,
+  "max_overestimate": 0.0,
+  "tolerance": 1e-09,
+  "worst_case_state": {
+    "state_key": [
+      28,
+      16,
+      0,
+      0,
+      6
+    ],
+    "state": {
+      "px": 3.5,
+      "py": 2.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "t": 6
+    },
+    "h": 0.0,
+    "j_star": 0.0,
+    "overestimate": 0.0
+  },
+  "scenarios": [
+    {
+      "name": "open_space",
+      "checked_states": 94,
+      "finite_cost_states": 4,
+      "infeasible_states": 90,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "static_obstacle",
+      "checked_states": 1706,
+      "finite_cost_states": 15,
+      "infeasible_states": 1691,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          44,
+          8,
+          0,
+          0,
+          10
+        ],
+        "state": {
+          "px": 5.5,
+          "py": 1.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 10
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "waiting_demand",
+      "checked_states": 2141,
+      "finite_cost_states": 18,
+      "infeasible_states": 2123,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "nonzero_velocity_goal",
+      "checked_states": 94,
+      "finite_cost_states": 6,
+      "infeasible_states": 88,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "position_satisfied_velocity_unsatisfied",
+      "checked_states": 120,
+      "finite_cost_states": 0,
+      "infeasible_states": 120,
+      "max_overestimate": 0.0,
+      "worst_case_state": null,
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "velocity_satisfied_position_unsatisfied",
+      "checked_states": 94,
+      "finite_cost_states": 4,
+      "infeasible_states": 90,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "both_satisfied",
+      "checked_states": 109,
+      "finite_cost_states": 2,
+      "infeasible_states": 107,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "state": {
+          "px": 2.05,
+          "py": 2,
+          "vx": 0.05,
+          "vy": 0,
+          "t": 0
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "tolerance_inside",
+      "checked_states": 114,
+      "finite_cost_states": 1,
+      "infeasible_states": 113,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          17,
+          17,
+          0,
+          0,
+          0
+        ],
+        "state": {
+          "px": 2.09,
+          "py": 2.09,
+          "vx": 0.09,
+          "vy": 0.09,
+          "t": 0
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "tolerance_boundary",
+      "checked_states": 109,
+      "finite_cost_states": 1,
+      "infeasible_states": 108,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          17,
+          16,
+          1,
+          0,
+          0
+        ],
+        "state": {
+          "px": 2.13,
+          "py": 2,
+          "vx": 0.13,
+          "vy": 0,
+          "t": 0
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "tolerance_outside",
+      "checked_states": 117,
+      "finite_cost_states": 0,
+      "infeasible_states": 117,
+      "max_overestimate": 0.0,
+      "worst_case_state": null,
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "horizon_boundary",
+      "checked_states": 6,
+      "finite_cost_states": 2,
+      "infeasible_states": 4,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "finite_infeasible",
+      "checked_states": 72,
+      "finite_cost_states": 0,
+      "infeasible_states": 72,
+      "max_overestimate": 0.0,
+      "worst_case_state": null,
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "positive_direction",
+      "checked_states": 109,
+      "finite_cost_states": 6,
+      "infeasible_states": 103,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          4
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 4
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "negative_direction",
+      "checked_states": 122,
+      "finite_cost_states": 6,
+      "infeasible_states": 116,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          20,
+          16,
+          0,
+          0,
+          4
+        ],
+        "state": {
+          "px": 2.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 4
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "vmax_near",
+      "checked_states": 138,
+      "finite_cost_states": 4,
+      "infeasible_states": 134,
+      "max_overestimate": 0.0,
+      "worst_case_state": {
+        "state_key": [
+          30,
+          16,
+          6,
+          0,
+          2
+        ],
+        "state": {
+          "px": 3.7,
+          "py": 2.0,
+          "vx": 1.5,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "overestimate": 0.0
+      },
+      "violations": 0,
+      "failures": []
+    },
+    {
+      "name": "amax_near",
+      "checked_states": 41,
+      "finite_cost_states": 0,
+      "infeasible_states": 41,
+      "max_overestimate": 0.0,
+      "worst_case_state": null,
+      "violations": 0,
+      "failures": []
+    }
+  ]
+}

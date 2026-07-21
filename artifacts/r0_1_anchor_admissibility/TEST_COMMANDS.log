@@ -1,0 +1,30 @@
+R0-1 基线与验证命令记录
+
+开始前基线：
+  .venv\Scripts\python.exe --version
+  结果：Python 3.13.9
+  .venv\Scripts\python.exe -m pytest -q tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py
+  结果：26 passed in 25.44s
+  .venv\Scripts\python.exe -m pytest -q
+  结果：511 passed, 7 skipped in 79.64s
+
+反例复现：
+  目标位置误差 0.13、速度误差 0.13 均满足旧目标判定，但旧启发式分别返回 0.0866666666666666 和 0.13。
+
+修复后定向测试：
+  .venv\Scripts\python.exe -m pytest -q tests/test_r0_1_anchor_heuristic.py
+  结果：8 passed in 20.61s
+  .venv\Scripts\python.exe -m pytest -q tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py
+  结果：26 passed in 27.66s
+
+穷举 oracle：
+  .venv\Scripts\python.exe -m scripts.run_r0_1_anchor_oracle --output artifacts/r0_1_anchor_admissibility
+  结果：退出码 0；checked_states=5186；finite_cost_states=69；infeasible_states=5117；violations=0；max_overestimate=0.0；tolerance=1e-09
+
+最终回归：
+  .venv\Scripts\python.exe -m pytest -q tests/test_motion_primitive_astar.py tests/test_t108_scenario_suite.py
+  结果：26 passed in 20.92s
+  .venv\Scripts\python.exe -m pytest -q
+  结果：519 passed, 7 skipped in 77.40s
+  .venv\Scripts\python.exe -m compileall -q src scripts tests
+  结果：退出码 0

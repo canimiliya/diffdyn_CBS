@@ -14,6 +14,19 @@
 - APG/PPO 的既有代码、日志和结果保留为历史基线，不再决定当前任务顺序。
 - R0-1 完成前不得实现学习 FOCAL、非负残差或有界次优性声明。
 
+## R0-1 目标容差下 Anchor 可采纳性（PASS）
+
+- 当前 Anchor 使用共享目标区域残差：
+  `d_p=max(0, ||p-p_g||-eps_p)`、`d_v=max(0, ||v-v_g||-eps_v)`。
+- 由于当前离散动力学在步末裁剪速度、但位置更新使用步前速度和恒加速度公式，位置时间下界使用
+  `d_p / (vmax + 0.5*a_bar*dt)`；速度时间下界使用 `d_v/a_bar`，其中
+  `a_bar=min(primitive_library.amax, dynamics.amax)`，无独立动力学上界时使用固定原语上界。
+- 当前任务映射为 `primitive_steps=2`、`dt=0.5`、固定 5 原语、边代价 `1.0 s`、精确离散时间键、位置/速度分辨率 `0.125/0.25`；代码 `max_time_steps` 作为任务 `H_plan`，`max_expansions` 保持资源预算。
+- 独立有限图 oracle 覆盖 16 个场景、5186 个状态，其中 69 个有限真实剩余代价状态、5117 个有限时域内不可行状态；过估计反例数为 0，最大过估计为 `0.0`，容差 `1e-9`。
+- R0-1 专用测试 `8 passed`；Motion-Primitive A* / T108 回归 `26 passed`；完整测试 `519 passed, 7 skipped`；Python 编译检查通过。
+- 证据目录：`artifacts/r0_1_anchor_admissibility/`。本结论不扩展到 13 原语、变时长边、非时间代价、其他动力学或完整 FOCAL/CBS 次优性。
+- 本任务独立提交信息：`R0-1 fix and verify admissible anchor heuristic`；最终提交哈希以 Git HEAD 为准。
+
 ## T205 APG 正式训练（BLOCKED_MODEL_QUALITY，未完成）
 
 - 实现共享 20,997 参数 MLP 的 Adam trainer、地图组件缓存、确定性 map-grouped

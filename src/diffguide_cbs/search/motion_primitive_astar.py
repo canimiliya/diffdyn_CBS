@@ -201,27 +201,35 @@ class MotionPrimitiveAStar:
 
     def _goal_reached(self, state: State2D, goal: State2D) -> bool:
         """Check position and velocity only; goal.t is not an arrival deadline."""
-        position_error = math.hypot(state.px - goal.px, state.py - goal.py)
-        velocity_error = math.hypot(state.vx - goal.vx, state.vy - goal.vy)
+        position_residual, velocity_residual = self._goal_residuals(state, goal)
+        return position_residual == 0.0 and velocity_residual == 0.0
+
+    def _goal_residuals(self, state: State2D, goal: State2D) -> tuple[float, float]:
         return (
-            position_error <= self.config.goal_position_tolerance
-            and velocity_error <= self.config.goal_velocity_tolerance
+            max(
+                0.0,
+                math.hypot(state.px - goal.px, state.py - goal.py)
+                - self.config.goal_position_tolerance,
+            ),
+            max(
+                0.0,
+                math.hypot(state.vx - goal.vx, state.vy - goal.vy)
+                - self.config.goal_velocity_tolerance,
+            ),
         )
 
     def _heuristic(self, state: State2D, goal: State2D) -> float:
-        if self.dynamics.vmax is None:
-            position_time = 0.0
-        else:
-            position_time = (
-                math.hypot(state.px - goal.px, state.py - goal.py)
-                / self.dynamics.vmax
-            )
-        if self.dynamics.amax is None:
-            return position_time
-        velocity_time = (
-            math.hypot(state.vx - goal.vx, state.vy - goal.vy)
-            / self.dynamics.amax
+        position_residual, velocity_residual = self._goal_residuals(state, goal)
+        acceleration_bound = self.primitive_library.amax
+        if self.dynamics.amax is not None:
+            acceleration_bound = min(acceleration_bound, self.dynamics.amax)
+        position_time = (
+            0.0
+            if self.dynamics.vmax is None
+            else position_residual
+            / (self.dynamics.vmax + 0.5 * acceleration_bound * self.dynamics.dt)
         )
+        velocity_time = velocity_residual / acceleration_bound
         return max(position_time, velocity_time)
 
     @staticmethod
