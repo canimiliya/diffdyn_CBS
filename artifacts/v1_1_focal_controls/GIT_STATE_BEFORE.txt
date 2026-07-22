@@ -1,0 +1,8 @@
+V1-1 baseline Git state
+
+Repository: D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter
+Branch: main
+HEAD: 76b3affb0ff9dfbcff2484627d6b8619dcef1341
+Tracked worktree: clean
+Existing untracked files preserved: 6
+Existing untracked paths included AI导师提示词.md, diffdyn_cbs_mvp_starter - 快捷方式.lnk, docs/06_LITERATURE_TOPIC_SELECTION_AND_DRAFT.md, 学习总纲与进度表.md, 学习记录模板.md, 项目全局速览.md

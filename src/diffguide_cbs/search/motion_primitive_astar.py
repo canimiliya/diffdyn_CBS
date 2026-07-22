@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import heapq
 import math
+import random
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -20,6 +21,14 @@ from diffguide_cbs.search.contracts import (
     derive_epsilon_g,
     horizon_to_time_index,
     make_state_key,
+)
+from diffguide_cbs.search.contracts import SearchContractError
+from diffguide_cbs.search.focal import FocalCandidate, build_focal, candidate_record
+from diffguide_cbs.search.focal_strategies import (
+    FocalStrategy,
+    SearchMode,
+    constraint_risk_score,
+    select_focal_candidate,
 )
 from diffguide_cbs.core import Control2D, SpaceTimeConstraint, State2D, Trajectory
 from diffguide_cbs.dynamics import DifferentiableDoubleIntegrator
@@ -61,6 +70,10 @@ class MotionPrimitiveAStarConfig:
     heuristic_weight: float = 1.0
     h_plan: float | None = None
     wall_clock_timeout: float | None = None
+    search_mode: SearchMode | str = SearchMode.ANCHOR
+    focal_weight: float = 1.0
+    focal_strategy: FocalStrategy | str = FocalStrategy.FIFO
+    focal_random_seed: int | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -97,6 +110,33 @@ class MotionPrimitiveAStarConfig:
                 "wall_clock_timeout",
                 _nonnegative_real(self.wall_clock_timeout, "wall_clock_timeout"),
             )
+        try:
+            search_mode = SearchMode(self.search_mode)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"unsupported search_mode: {self.search_mode!r}") from error
+        try:
+            focal_strategy = FocalStrategy(self.focal_strategy)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"unsupported focal_strategy: {self.focal_strategy!r}") from error
+        object.__setattr__(self, "search_mode", search_mode)
+        object.__setattr__(self, "focal_strategy", focal_strategy)
+        focal_weight = _positive_real(self.focal_weight, "focal_weight")
+        if focal_weight < 1.0:
+            raise ValueError("focal_weight must be at least 1")
+        object.__setattr__(self, "focal_weight", focal_weight)
+        if self.focal_random_seed is not None:
+            if isinstance(self.focal_random_seed, bool) or not isinstance(self.focal_random_seed, int):
+                raise TypeError("focal_random_seed must be an integer or None")
+        if search_mode is SearchMode.ANCHOR:
+            if focal_weight != 1.0 or focal_strategy is not FocalStrategy.FIFO or self.focal_random_seed is not None:
+                raise ValueError("Anchor mode cannot carry non-default FOCAL configuration")
+        else:
+            if self.heuristic_weight != 1.0:
+                raise ValueError("FOCAL mode requires heuristic_weight == 1.0")
+            if focal_strategy is FocalStrategy.RANDOM and self.focal_random_seed is None:
+                raise ValueError("Random FOCAL strategy requires focal_random_seed")
+            if focal_strategy is not FocalStrategy.RANDOM and self.focal_random_seed is not None:
+                raise ValueError("focal_random_seed is only valid for Random FOCAL")
 
     @property
     def wall_clock_timeout_seconds(self) -> float | None:
@@ -121,6 +161,24 @@ class MotionPrimitiveAStarResult:
     pruned_closed: int = 0
     stale_nodes_detected: int = 0
     stale_nodes_expanded: int = 0
+    search_mode: str = SearchMode.ANCHOR.value
+    focal_weight: float | None = None
+    focal_strategy: str | None = None
+    focal_random_seed: int | None = None
+    task_definition_hash: str = ""
+    run_configuration_hash: str = ""
+    collision_checks: int = 0
+    hard_constraint_checks: int = 0
+    focal_rebuilds: int = 0
+    focal_membership_violations: int = 0
+    network_calls: int = 0
+    focal_open_sizes: tuple[int, ...] = ()
+    focal_sizes: tuple[int, ...] = ()
+    focal_min_values: tuple[float, ...] = ()
+    focal_thresholds: tuple[float, ...] = ()
+    focal_selected_scores: tuple[float, ...] = ()
+    pop_sequence: tuple[int, ...] = ()
+    focal_trace: tuple[dict[str, object], ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.success, bool):
@@ -242,6 +300,15 @@ class MotionPrimitiveAStar:
     def epsilon_g(self) -> float:
         return self._epsilon_g
 
+    def run_configuration_hash(self) -> str:
+        return compute_task_definition_hash({
+            "search_mode": self.config.search_mode.value,
+            "heuristic_weight": self.config.heuristic_weight,
+            "focal_weight": self.config.focal_weight,
+            "focal_strategy": self.config.focal_strategy.value,
+            "focal_random_seed": self.config.focal_random_seed,
+        })
+
     def task_definition_hash(
         self,
         start: State2D,
@@ -340,6 +407,56 @@ class MotionPrimitiveAStar:
         velocity_time = velocity_residual / velocity_change_bound
         return max(position_time, velocity_time)
 
+    def _geometry_score(self, state: State2D, goal: State2D) -> float:
+        position_residual, velocity_residual = self._goal_residuals(state, goal)
+        acceleration_bound = self.primitive_library.amax
+        if self.dynamics.amax is not None:
+            acceleration_bound = min(acceleration_bound, self.dynamics.amax)
+        current_speed = math.hypot(state.vx, state.vy)
+        if self.dynamics.vmax is None:
+            velocity_change_bound = acceleration_bound
+            position_time = 0.0
+        else:
+            velocity_change_bound = (
+                acceleration_bound
+                if current_speed <= self.dynamics.vmax
+                else max(
+                    acceleration_bound,
+                    (current_speed + self.dynamics.vmax) / self.dynamics.dt,
+                )
+            )
+            position_time = position_residual / (
+                max(self.dynamics.vmax, current_speed)
+                + 0.5 * acceleration_bound * self.dynamics.dt
+            )
+        velocity_time = velocity_residual / velocity_change_bound
+        return position_time + velocity_time
+
+    def _focal_candidate(
+        self,
+        node: _SearchNode,
+        *,
+        state_key: tuple[int, ...],
+        goal: State2D,
+        constraints: tuple[SpaceTimeConstraint, ...],
+    ) -> FocalCandidate:
+        return FocalCandidate(
+            node_id=node.node_id,
+            state_key=state_key,
+            state=node.state,
+            g=node.g,
+            h=node.h,
+            anchor_score=node.g + node.h,
+            insertion_sequence=node.node_id,
+            conflict_path=node.conflict_path,
+            geometry_score=self._geometry_score(node.state, goal),
+            constraint_risk_score=constraint_risk_score(
+                node.state,
+                constraints,
+                edge_horizon=self.primitive_library.primitive_steps,
+            ),
+        )
+
     @staticmethod
     def _validated_constraints(
         constraints: Sequence[SpaceTimeConstraint],
@@ -419,8 +536,8 @@ class MotionPrimitiveAStar:
             and self._dynamics_consistent(trajectory)
         )
 
-    @staticmethod
     def _result(
+        self,
         *,
         success: bool,
         trajectory: Trajectory | None,
@@ -437,6 +554,19 @@ class MotionPrimitiveAStar:
         pruned_closed: int = 0,
         stale_nodes_detected: int = 0,
         stale_nodes_expanded: int = 0,
+        collision_checks: int = 0,
+        hard_constraint_checks: int = 0,
+        focal_rebuilds: int = 0,
+        focal_membership_violations: int = 0,
+        task_definition_hash: str = "",
+        run_configuration_hash: str = "",
+        focal_open_sizes: tuple[int, ...] = (),
+        focal_sizes: tuple[int, ...] = (),
+        focal_min_values: tuple[float, ...] = (),
+        focal_thresholds: tuple[float, ...] = (),
+        focal_selected_scores: tuple[float, ...] = (),
+        pop_sequence: tuple[int, ...] = (),
+        focal_trace: tuple[dict[str, object], ...] = (),
     ) -> MotionPrimitiveAStarResult:
         return MotionPrimitiveAStarResult(
             success=success,
@@ -455,6 +585,24 @@ class MotionPrimitiveAStar:
             pruned_closed=pruned_closed,
             stale_nodes_detected=stale_nodes_detected,
             stale_nodes_expanded=stale_nodes_expanded,
+            search_mode=self.config.search_mode.value,
+            focal_weight=(self.config.focal_weight if self.config.search_mode is SearchMode.FOCAL else None),
+            focal_strategy=(self.config.focal_strategy.value if self.config.search_mode is SearchMode.FOCAL else None),
+            focal_random_seed=(self.config.focal_random_seed if self.config.search_mode is SearchMode.FOCAL else None),
+            task_definition_hash=task_definition_hash,
+            run_configuration_hash=run_configuration_hash,
+            collision_checks=collision_checks,
+            hard_constraint_checks=hard_constraint_checks,
+            focal_rebuilds=focal_rebuilds,
+            focal_membership_violations=focal_membership_violations,
+            network_calls=0,
+            focal_open_sizes=focal_open_sizes,
+            focal_sizes=focal_sizes,
+            focal_min_values=focal_min_values,
+            focal_thresholds=focal_thresholds,
+            focal_selected_scores=focal_selected_scores,
+            pop_sequence=pop_sequence,
+            focal_trace=focal_trace,
         )
 
     def plan(
@@ -481,42 +629,160 @@ class MotionPrimitiveAStar:
             radius=radius,
             safety_margin=safety_margin,
         )
-        empty_stats = dict(
-            expansions=0, generated=0, accepted=0, reopened=0, closed_size=0
-        )
-        if not self.static_collision_checker.state_static_valid(
-            start, radius=radius, safety_margin=safety_margin
-        ) or not self._start_constraints_valid(start, frozen_constraints):
+        run_configuration_hash = self.run_configuration_hash()
+        expansions = generated = accepted = reopened = 0
+        pruned_time = pruned_static = pruned_constraints = pruned_closed = 0
+        stale_nodes_detected = stale_nodes_expanded = 0
+        collision_checks = hard_constraint_checks = 0
+        focal_rebuilds = focal_membership_violations = 0
+        focal_open_sizes: list[int] = []
+        focal_sizes: list[int] = []
+        focal_min_values: list[float] = []
+        focal_thresholds: list[float] = []
+        focal_selected_scores: list[float] = []
+        pop_sequence: list[int] = []
+        focal_trace: list[dict[str, object]] = []
+        labels = BestLabelStore(self._epsilon_g, strict_cost_invariant=True)
+
+        def finish(
+            *,
+            success: bool,
+            trajectory: Trajectory | None,
+            termination_reason: str,
+        ) -> MotionPrimitiveAStarResult:
             return self._result(
-                success=False, trajectory=None, started_at=started_at,
-                termination_reason="invalid_start", **empty_stats
+                success=success,
+                trajectory=trajectory,
+                expansions=expansions,
+                generated=generated,
+                accepted=accepted,
+                reopened=reopened,
+                closed_size=len(labels.closed),
+                started_at=started_at,
+                termination_reason=termination_reason,
+                pruned_time=pruned_time,
+                pruned_static=pruned_static,
+                pruned_constraints=pruned_constraints,
+                pruned_closed=pruned_closed,
+                stale_nodes_detected=stale_nodes_detected,
+                stale_nodes_expanded=stale_nodes_expanded,
+                collision_checks=collision_checks,
+                hard_constraint_checks=hard_constraint_checks,
+                focal_rebuilds=focal_rebuilds,
+                focal_membership_violations=focal_membership_violations,
+                task_definition_hash=definition_hash,
+                run_configuration_hash=run_configuration_hash,
+                focal_open_sizes=tuple(focal_open_sizes),
+                focal_sizes=tuple(focal_sizes),
+                focal_min_values=tuple(focal_min_values),
+                focal_thresholds=tuple(focal_thresholds),
+                focal_selected_scores=tuple(focal_selected_scores),
+                pop_sequence=tuple(pop_sequence),
+                focal_trace=tuple(focal_trace),
             )
+
+        collision_checks += 1
+        start_static_valid = self.static_collision_checker.state_static_valid(
+            start, radius=radius, safety_margin=safety_margin
+        )
+        if not start_static_valid:
+            return finish(success=False, trajectory=None, termination_reason="invalid_start")
+        hard_constraint_checks += 1
+        if not self._start_constraints_valid(start, frozen_constraints):
+            return finish(success=False, trajectory=None, termination_reason="invalid_start")
+        collision_checks += 1
         if not self.static_collision_checker.state_static_valid(
             goal, radius=radius, safety_margin=safety_margin
         ):
-            return self._result(
-                success=False, trajectory=None, started_at=started_at,
-                termination_reason="invalid_goal", **empty_stats
-            )
+            return finish(success=False, trajectory=None, termination_reason="invalid_goal")
 
         root_h = self._heuristic(start, goal)
         root = _SearchNode(0, start, 0.0, root_h, None, None, (start,), ())
         nodes = {0: root}
         root_key = self._key(start)
-        labels = BestLabelStore(self._epsilon_g, strict_cost_invariant=True)
         labels.update(root_key, g=0.0, conflict_path=0, generation=0)
         raw_states = {root_key: start}
         open_heap = [
             (self.config.heuristic_weight * root_h, root_h, 0.0, root.node_id)
         ]
-        expansions = generated = accepted = reopened = 0
-        pruned_time = pruned_static = pruned_constraints = pruned_closed = 0
-        stale_nodes_detected = stale_nodes_expanded = 0
+        open_node_ids = {root.node_id}
+        focal_rng = (
+            random.Random(self.config.focal_random_seed)
+            if self.config.search_mode is SearchMode.FOCAL
+            and self.config.focal_strategy is FocalStrategy.RANDOM
+            else None
+        )
         next_node_id = 1
         edge_cost = self._edge_cost
 
-        while open_heap:
-            _, _, _, node_id = heapq.heappop(open_heap)
+        while (open_heap if self.config.search_mode is SearchMode.ANCHOR else open_node_ids):
+            if self.config.search_mode is SearchMode.ANCHOR:
+                _, _, _, node_id = heapq.heappop(open_heap)
+                open_node_ids.discard(node_id)
+                pop_sequence.append(node_id)
+            else:
+                candidates: list[FocalCandidate] = []
+                stale_ids: list[int] = []
+                for candidate_id in sorted(open_node_ids):
+                    candidate_node = nodes[candidate_id]
+                    candidate_key = self._key(candidate_node.state)
+                    if (
+                        not labels.is_current(
+                            candidate_key,
+                            BestLabel(
+                                candidate_node.g,
+                                candidate_node.conflict_path,
+                                candidate_node.generation,
+                            ),
+                        )
+                        or candidate_key in labels.closed
+                    ):
+                        stale_nodes_detected += 1
+                        stale_ids.append(candidate_id)
+                        continue
+                    candidates.append(
+                        self._focal_candidate(
+                            candidate_node,
+                            state_key=candidate_key,
+                            goal=goal,
+                            constraints=frozen_constraints,
+                        )
+                    )
+                for stale_id in stale_ids:
+                    open_node_ids.discard(stale_id)
+                if not candidates:
+                    return finish(success=False, trajectory=None, termination_reason="open_exhausted")
+                snapshot = build_focal(candidates, weight=self.config.focal_weight)
+                focal_rebuilds += 1
+                focal_open_sizes.append(len(snapshot.valid_open))
+                focal_sizes.append(len(snapshot.focal))
+                focal_min_values.append(snapshot.f_a_min)
+                focal_thresholds.append(snapshot.threshold)
+                selected, selected_score = select_focal_candidate(
+                    snapshot, strategy=self.config.focal_strategy, rng=focal_rng
+                )
+                focal_selected_scores.append(selected_score)
+                if selected.anchor_score > snapshot.threshold + snapshot.epsilon_f:
+                    focal_membership_violations += 1
+                    raise SearchContractError(
+                        "selected node is outside FOCAL membership: "
+                        f"f_A={selected.anchor_score!r}, "
+                        f"threshold={snapshot.threshold!r}, "
+                        f"epsilon_F={snapshot.epsilon_f!r}"
+                    )
+                focal_trace.append(
+                    {
+                        "f_A_min": snapshot.f_a_min,
+                        "threshold": snapshot.threshold,
+                        "epsilon_F": snapshot.epsilon_f,
+                        "valid_open_size": len(snapshot.valid_open),
+                        "focal_size": len(snapshot.focal),
+                        "selected": candidate_record(selected, strategy_score=selected_score),
+                    }
+                )
+                node_id = selected.node_id
+                open_node_ids.discard(node_id)
+                pop_sequence.append(node_id)
             node = nodes[node_id]
             key = self._key(node.state)
             if not labels.is_current(
@@ -529,50 +795,22 @@ class MotionPrimitiveAStar:
 
             if self._goal_reached(node.state, goal):
                 candidate = self._reconstruct(node, nodes)
+                collision_checks += 1
+                hard_constraint_checks += 1
                 if self._final_valid(
                     candidate, goal, frozen_constraints, radius, safety_margin
                 ):
                     reason = "start_already_at_goal" if node.parent_id is None else "goal_reached"
-                    return self._result(
-                        success=True, trajectory=candidate, expansions=expansions,
-                        generated=generated, accepted=accepted, reopened=reopened,
-                        closed_size=len(labels.closed), started_at=started_at,
-                        termination_reason=reason,
-                        pruned_time=pruned_time, pruned_static=pruned_static,
-                        pruned_constraints=pruned_constraints,
-                        pruned_closed=pruned_closed,
-                        stale_nodes_detected=stale_nodes_detected,
-                        stale_nodes_expanded=stale_nodes_expanded,
-                    )
+                    return finish(success=True, trajectory=candidate, termination_reason=reason)
 
             if (
                 self.config.wall_clock_timeout is not None
                 and time.perf_counter() - started_at >= self.config.wall_clock_timeout
             ):
-                return self._result(
-                    success=False, trajectory=None, expansions=expansions,
-                    generated=generated, accepted=accepted, reopened=reopened,
-                    closed_size=len(labels.closed), started_at=started_at,
-                    termination_reason="CENSORED_WALL_CLOCK",
-                    pruned_time=pruned_time, pruned_static=pruned_static,
-                    pruned_constraints=pruned_constraints,
-                    pruned_closed=pruned_closed,
-                    stale_nodes_detected=stale_nodes_detected,
-                    stale_nodes_expanded=stale_nodes_expanded,
-                )
+                return finish(success=False, trajectory=None, termination_reason="CENSORED_WALL_CLOCK")
 
             if expansions >= self.config.max_expansions:
-                return self._result(
-                    success=False, trajectory=None, expansions=expansions,
-                    generated=generated, accepted=accepted, reopened=reopened,
-                    closed_size=len(labels.closed), started_at=started_at,
-                    termination_reason="CENSORED_MAX_EXPANSIONS",
-                    pruned_time=pruned_time, pruned_static=pruned_static,
-                    pruned_constraints=pruned_constraints,
-                    pruned_closed=pruned_closed,
-                    stale_nodes_detected=stale_nodes_detected,
-                    stale_nodes_expanded=stale_nodes_expanded,
-                )
+                return finish(success=False, trajectory=None, termination_reason="CENSORED_MAX_EXPANSIONS")
 
             initial = torch.tensor(
                 [[node.state.px, node.state.py, node.state.vx, node.state.vy]],
@@ -604,11 +842,13 @@ class MotionPrimitiveAStar:
                 local = Trajectory(
                     list(local_states), list(primitive.controls), edge_cost
                 )
+                collision_checks += 1
                 if not self.static_collision_checker.trajectory_static_valid(
                     local, radius=radius, safety_margin=safety_margin
                 ):
                     pruned_static += 1
                     continue
+                hard_constraint_checks += 1
                 if not all(
                     self.space_time_collision_checker.segment_constraints_valid(
                         first, second, frozen_constraints
@@ -644,6 +884,7 @@ class MotionPrimitiveAStar:
                     0, next_node_id,
                 )
                 nodes[next_node_id] = child_node
+                open_node_ids.add(next_node_id)
                 heapq.heappush(
                     open_heap,
                     (
@@ -655,26 +896,7 @@ class MotionPrimitiveAStar:
                 accepted += 1
 
             if timeout_hit:
-                return self._result(
-                    success=False, trajectory=None, expansions=expansions,
-                    generated=generated, accepted=accepted, reopened=reopened,
-                    closed_size=len(labels.closed), started_at=started_at,
-                    termination_reason="CENSORED_WALL_CLOCK",
-                    pruned_time=pruned_time, pruned_static=pruned_static,
-                    pruned_constraints=pruned_constraints,
-                    pruned_closed=pruned_closed,
-                    stale_nodes_detected=stale_nodes_detected,
-                    stale_nodes_expanded=stale_nodes_expanded,
-                )
+                return finish(success=False, trajectory=None, termination_reason="CENSORED_WALL_CLOCK")
 
         reason = "time_horizon_exhausted" if pruned_time and accepted == 0 else "open_exhausted"
-        return self._result(
-            success=False, trajectory=None, expansions=expansions,
-            generated=generated, accepted=accepted, reopened=reopened,
-            closed_size=len(labels.closed), started_at=started_at,
-            termination_reason=reason,
-            pruned_time=pruned_time, pruned_static=pruned_static,
-            pruned_constraints=pruned_constraints, pruned_closed=pruned_closed,
-            stale_nodes_detected=stale_nodes_detected,
-            stale_nodes_expanded=stale_nodes_expanded,
-        )
+        return finish(success=False, trajectory=None, termination_reason=reason)

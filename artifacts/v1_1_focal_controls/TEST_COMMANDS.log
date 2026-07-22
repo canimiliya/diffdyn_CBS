@@ -1,0 +1,28 @@
+V1-1 test commands and results
+
+2026-07-22 12:20 +08:00
+Command: .venv\\Scripts\\python.exe -m compileall -q src tests scripts/run_v1_1_focal_smoke.py
+Exit code: 0
+Result: PASS
+
+2026-07-22 12:21 +08:00
+Command: .venv\\Scripts\\python.exe -m pytest -q tests/test_focal_membership.py tests/test_focal_strategies.py tests/test_motion_primitive_astar.py tests/test_r0_2_search_contract.py
+Exit code: 0
+Result: 36 passed
+
+2026-07-22 12:23 +08:00
+Command: .venv\\Scripts\\python.exe -m pytest -q tests/test_focal_membership.py tests/test_focal_strategies.py tests/test_focal_reference_comparison.py tests/test_v1_1_focal_integration.py
+Exit code: 0
+Result: 19 passed
+
+2026-07-22 12:24-12:26 +08:00
+Command: .venv\\Scripts\\python.exe scripts/run_v1_1_focal_smoke.py
+Exit code: 0
+Result: 140 main runs; Anchor 20, FIFO 20, Geometry 20, ConstraintRisk 20, Random 60; 3 Random seeds; membership/network/unexplained failure counts all zero; same-seed reproducibility true.
+
+2026-07-22 12:29-12:32 +08:00
+Command: .venv\\Scripts\\python.exe -m pytest -q
+Exit code: 0
+Result: 551 passed, 7 skipped in 192.44s
+
+Environment note: system `python` and `pytest` did not provide torch; all successful project commands used `.venv\\Scripts\\python.exe`, which provided torch 2.13.0+cpu.

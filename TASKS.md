@@ -85,5 +85,12 @@ R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resourc
 
 - R0 总体：`PASS`；R0-1、R0-1R、R0-2 均保持 `PASS`。
 - 论文规模任务：`BLOCKED_BY_IDEA_MVP`，须等待 V1/V2 MVP Gate；不得从 R0 直接进入论文规模工程。
-- 当前唯一下一项可执行任务：`V1-1：实现并验证最小无学习 FOCAL 控制集`。
+- V1-1：`PASS_WITH_LIMITATION`；正确性、复现、参考实现、四个控制组和回归证据已完成。
+- 当前唯一下一候选任务：`V1-2：构建最小 continuation 标签数据集`；本轮不执行 V1-2。
 - 旧 R1-R9、T207 和 T300-T504 只作为历史任务或阶段映射保留，当前没有其他待执行任务。
+
+## V1-1 status: PASS_WITH_LIMITATION
+
+V1-1 已实现 Anchor-compatible FOCAL、FOCAL-FIFO、FOCAL-Random、FOCAL-Geometry 和 FOCAL-ConstraintRisk。FOCAL membership violations 为 `0`，network calls 为 `0`；20 个冻结冒烟任务共 140 次主运行，Random 使用 3 个种子；全量回归为 `551 passed, 7 skipped`。
+
+限制：本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，不实现 continuation、CBS 或多机器人互补性，也不执行 V1-2。

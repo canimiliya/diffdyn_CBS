@@ -4,9 +4,15 @@
 
 当前完整论文项目完成度约为 `27%`。研究方法合同已经冻结，R0 已完成；但核心学习 Idea 尚未完成 MVP 验证。当前策略是优先进行低成本 Idea 可行性验证，只有 V1 和 V2 MVP Gate 通过（或获得明确的 Value-only 降级批准）后，才解锁论文规模工程。
 
-当前唯一下一项任务：`V1-1：实现并验证最小无学习 FOCAL 控制集`。
+V1-1 已完成，状态为 `PASS_WITH_LIMITATION`；当前唯一下一候选任务：`V1-2：构建最小 continuation 标签数据集`，本轮不执行 V1-2。
 
 论文规模阶段状态：`BLOCKED_BY_IDEA_MVP`。不得执行 8/16 机器人、双动力学、5 个训练种子、外部完整基线或论文规模训练来替代 MVP 验证。旧 R1-R9、T207 和 T300-T504 内容均为历史记录或后置阶段映射。
+
+## V1-1 status: PASS_WITH_LIMITATION
+
+V1-1 已实现并验证最小无学习 FOCAL 控制组：Anchor-compatible、FIFO、Random、Geometry、ConstraintRisk。FOCAL membership violations 为 `0`，network calls 为 `0`；冻结 20 个单机器人任务完成 140 次主运行，Random 使用 seeds `11/17/23`，同 seed pop 序列复现通过。全量回归为 `551 passed, 7 skipped`，`compileall` 通过。
+
+证据目录：`artifacts/v1_1_focal_controls/`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不生成 continuation 数据，不训练模型，不实现 Value-only、CBS 或 V1-2。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
 
 ## R0-2 status: PASS (authoritative)
 

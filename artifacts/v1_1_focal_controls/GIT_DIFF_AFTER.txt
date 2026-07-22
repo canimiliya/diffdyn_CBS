@@ -1,0 +1,17 @@
+V1-1 pre-commit diff scope snapshot
+
+Tracked modified files at audit snapshot:
+- src/diffguide_cbs/search/__init__.py
+- src/diffguide_cbs/search/motion_primitive_astar.py
+
+New task files:
+- src/diffguide_cbs/search/focal.py
+- src/diffguide_cbs/search/focal_strategies.py
+- tests/test_focal_membership.py
+- tests/test_focal_strategies.py
+- tests/test_focal_reference_comparison.py
+- tests/test_v1_1_focal_integration.py
+- scripts/run_v1_1_focal_smoke.py
+- artifacts/v1_1_focal_controls/
+
+User pre-existing untracked files were not staged or modified.

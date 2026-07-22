@@ -1,0 +1,8 @@
+{
+  "reference_test": "tests/test_focal_reference_comparison.py",
+  "membership_set_comparison": "PASS",
+  "f_a_min_comparison": "PASS",
+  "threshold_comparison": "PASS",
+  "anchor_compatible_key_comparison": "PASS",
+  "production_membership_manager_reused_by_reference": false
+}

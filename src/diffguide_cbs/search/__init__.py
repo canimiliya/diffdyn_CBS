@@ -5,6 +5,13 @@ from .motion_primitive_astar import (
     MotionPrimitiveAStarConfig,
     MotionPrimitiveAStarResult,
 )
+from .focal import FocalCandidate, FocalSnapshot, build_focal, derive_focal_epsilon
+from .focal_strategies import (
+    FocalStrategy,
+    SearchMode,
+    constraint_risk_score,
+    select_focal_candidate,
+)
 from .conflict_path import (
     PairwiseCollisionModel,
     count_edge_conflict_steps,
@@ -29,6 +36,14 @@ __all__ = [
     "MotionPrimitiveAStar",
     "MotionPrimitiveAStarConfig",
     "MotionPrimitiveAStarResult",
+    "FocalCandidate",
+    "FocalSnapshot",
+    "build_focal",
+    "derive_focal_epsilon",
+    "FocalStrategy",
+    "SearchMode",
+    "select_focal_candidate",
+    "constraint_risk_score",
     "BestLabel",
     "BestLabelStore",
     "QuantizationConfig",

@@ -1,0 +1,15 @@
+{
+  "weights": [1.0, 1.2, 1.5],
+  "covered_cases": [
+    "w=1",
+    "threshold equality",
+    "just below threshold",
+    "just above threshold",
+    "new lower f_A rebuild",
+    "stale/non-finite exclusion",
+    "empty valid OPEN",
+    "reopen replacement"
+  ],
+  "membership_violations": 0,
+  "test_status": "PASS"
+}
