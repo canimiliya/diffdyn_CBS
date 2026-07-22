@@ -616,10 +616,7 @@ def main() -> int:
                 for line in upgrade_file.read_text(encoding="utf-8").splitlines():
                     replacement = json.loads(line)
                     replacements[str(replacement["sample_id"])] = replacement
-            target_count = sum(
-                str(row["label_class"]) == ContinuationLabel.D.value
-                for rows in rows_by_split.values() for row in rows
-            )
+            target_count = len(replacements)
             upgraded_rows = 0
             for rows in rows_by_split.values():
                 for index, row in enumerate(rows):
@@ -629,14 +626,18 @@ def main() -> int:
                         upgraded_rows += 1
             if upgraded_rows != target_count:
                 raise RuntimeError(f"upgrade shard coverage mismatch: {upgraded_rows} != {target_count}")
+            shard_summaries = [
+                json.loads(path.with_suffix(".summary.json").read_text(encoding="utf-8"))
+                for path in upgrade_files
+            ]
             cache_summary = {
                 "mode": "budget_escalation",
                 "base_budget": 3_000,
                 "upgrade_budget": selected_budget,
                 "upgrade_shard_count": len(upgrade_files),
                 "upgraded_rows": upgraded_rows,
-                "cache_entries": None,
-                "cache_hits": None,
+                "cache_entries": sum(int(item["cache_entries"]) for item in shard_summaries),
+                "cache_hits": sum(int(item["cache_hits"]) for item in shard_summaries),
             }
             for rows in rows_by_split.values():
                 rows.sort(key=lambda item: str(item["sample_id"]))

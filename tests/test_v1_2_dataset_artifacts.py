@@ -15,6 +15,8 @@ def test_frozen_v1_2_dataset_contract_and_hashes():
 
     assert manifest["selected_budget"] == 30_000
     assert manifest["budget_policy"] == "budget_escalation"
+    assert manifest["cache"]["cache_entries"] == 846
+    assert manifest["cache"]["cache_hits"] == 0
     assert manifest["task_counts"] == {"train": 180, "validation": 60, "test": 120}
     assert stats["sample_counts"] == {"train": 1611, "validation": 537, "test": 1074}
     assert stats["total_samples"] == 3222

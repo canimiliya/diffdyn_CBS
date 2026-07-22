@@ -1,4 +1,6 @@
 V1-2 implementation commit: eb020ce
+V1-2 evidence commit: 362bba3
+Cache evidence idempotency fix and artifact-test assertion follow in the current working commit.
 
 Tracked implementation files:
 - scripts/run_v1_2_continuation_dataset.py

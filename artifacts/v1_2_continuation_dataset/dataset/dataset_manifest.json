@@ -2,8 +2,8 @@
   "budget_policy": "budget_escalation",
   "cache": {
     "base_budget": 3000,
-    "cache_entries": null,
-    "cache_hits": null,
+    "cache_entries": 846,
+    "cache_hits": 0,
     "mode": "budget_escalation",
     "upgrade_budget": 30000,
     "upgrade_shard_count": 8,

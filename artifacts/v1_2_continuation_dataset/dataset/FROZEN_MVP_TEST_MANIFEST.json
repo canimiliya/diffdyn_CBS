@@ -1,6 +1,6 @@
 {
   "budget_policy": "budget_escalation",
-  "created_commit": "9bfde8b1ae8723b78bac827ad06c48eb93b20f7f",
+  "created_commit": "362bba381557ca4fbc94c6c97989e67a55dd893b",
   "generator_config_hash": "ec1fb59b2e579ae53ec9c1046503f47f944255fb76e8082f553470a8bd2744c2",
   "selected_budget": 30000,
   "test_tasks": [
