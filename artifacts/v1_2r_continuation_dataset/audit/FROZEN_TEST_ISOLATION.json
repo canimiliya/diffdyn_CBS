@@ -1,0 +1,9 @@
+{
+  "locked_before_pilot": true,
+  "not_used_for_budget_selection": true,
+  "not_used_for_label_rule_selection": true,
+  "not_used_for_sampling_selection": true,
+  "pilot_tasks": 20,
+  "pilot_test_intersection": 0,
+  "test_tasks": 120
+}

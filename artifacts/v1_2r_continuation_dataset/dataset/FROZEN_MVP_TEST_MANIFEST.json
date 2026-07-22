@@ -1,0 +1,3548 @@
+{
+  "budget_policy": "uniform",
+  "created_commit": "791711722303ca8cc82cc82f0f020e58f0b49685",
+  "generator_config_hash": "2a7317b0929a59078f497aa41e6337b3eaf27720c14de87d8a875bb9036f4f09",
+  "selected_budget": 30000,
+  "test_tasks": [
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1912462,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "30d8168e263fafbffe773c3316c21d86a4f07144eab4c2351ed900cd56f1d2b5",
+      "task_id": "test-open_space-0000"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1183969,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "1bdafd8b93c963a0c4737772b6be756d1f2b8d79117b64984f76103cbcde5c51",
+      "task_id": "test-open_space-0001"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1865865,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "021dec932448c4f9f50591db4aa5ad0baa43cae7c3d5dc154eb822c5cf9ee976",
+      "task_id": "test-open_space-0002"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1709421,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "fda5725b46170c3296739ef34624549d6ce43eba3e3a1953fb671bd01123b0bf",
+      "task_id": "test-open_space-0003"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1012617,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9e6f88a9f8b00f5c025a71ae85cbc39dfea6481e37ea3b2279ef2acd21fbca3a",
+      "task_id": "test-open_space-0004"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1090709,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "0dcfd4d023ecf50f809d9fe07d001e1f6ba8e40c0cc500da393efb0e303dcd8d",
+      "task_id": "test-open_space-0005"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1170561,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "6bf707db924da6406cb0a017d552fc79cdd213700407c4a08b75366beb7430ef",
+      "task_id": "test-open_space-0006"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1808384,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "05faa378a35e547901676e70e7748ca1e7db1014f62b874ef9641067b69ae7fd",
+      "task_id": "test-open_space-0007"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1164078,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "a4ed7ca8a0e1a1a0c9477446d54b35abc9eec168aa4c653f49afd8e68ef208a8",
+      "task_id": "test-open_space-0008"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1857737,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "7cbb30c2f86eb5ccbaadd5f782cc0203841ce05a023f568bedad87f938dbc0b6",
+      "task_id": "test-open_space-0009"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1796874,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "03c2a4a26ae85012e99be34705ef4d26cf3d235a9b8551a019f712e590734cf7",
+      "task_id": "test-open_space-0010"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1615328,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9f07420945e94abbd679636b17137c487abec7bf02e3517a904f58c424a4ca4c",
+      "task_id": "test-open_space-0011"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1497885,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "8c3fe8f20e074a160fa5aa999a153eba0137557f015a78b4047c03aab98a68e3",
+      "task_id": "test-open_space-0012"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1655998,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "88b391870ce5cc3e9d33e514527e1021ebd83b017c5780d8b76347e7d54e84ee",
+      "task_id": "test-open_space-0013"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1560327,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "3dca6d9821a62802a626f8f79e3de646c2e7e16aac1013fce94b4366f56881dc",
+      "task_id": "test-open_space-0014"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1264407,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "f877857e096144944fd2849a280cc2f49a65bed627ff4be5d254e27e734519bd",
+      "task_id": "test-open_space-0015"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1169372,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "14480d97ce9bae906e60f189e3dfa0406f328527297ae0fb1d35ced2fd2f1f5f",
+      "task_id": "test-open_space-0016"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1248658,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9ca57d2d3733144f5c886b9f557801095700bb825bd1b1a6366ea9eb0bd59aa1",
+      "task_id": "test-open_space-0017"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1766224,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "072067474cfc273108020f0ce9f31cd4c762dc2506a7a1c53d27d0a0fe3a628d",
+      "task_id": "test-open_space-0018"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1858870,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "387fcd294c0971eca8a6382b38fca0713b2bbb137f56bad39e513401ec07e7ce",
+      "task_id": "test-open_space-0019"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1459084,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "c91a5f5360491e714b1e1f8b0bebcb2b3b116594cf69138d0d956287f6e43db2",
+      "task_id": "test-open_space-0020"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1379432,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d8999878a509f434c46504f57ee33ccb04d1cabb365d6cc87fd471f3c65fc60a",
+      "task_id": "test-open_space-0021"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1077517,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "5e5b2b1b3e0d6820ed4f56a448d7928a8c60dbbafe9263f439dae14b14e066c8",
+      "task_id": "test-open_space-0022"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1071258,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "07530b28602ed064bdcf68b07319cd122e92c0c31dea8428543d0d7200cd0bef",
+      "task_id": "test-open_space-0023"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1159922,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b87387c58d1b905fa7ba79d03d2e8987edb864ecec7a3bb9f601e56aea3e7df2",
+      "task_id": "test-open_space-0024"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1025359,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "5bd1bffa8e3ae793b1c247e7d1ae6b1b5ea40898fd543df919392f5713bc7496",
+      "task_id": "test-open_space-0025"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1569207,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "623433886b348a8d7a5dc820eaf86b7e902ae68361315d25a2a3d9f549baafd9",
+      "task_id": "test-open_space-0026"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1347316,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d1ceebe392a46d1bd17937b0de46a553a44c32bc1202856007a98e002d527725",
+      "task_id": "test-open_space-0027"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1772458,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "8048a2c22d4bed42309d295267c3c40fadd6799d265e727e71453172e17c58b7",
+      "task_id": "test-open_space-0028"
+    },
+    {
+      "constraints": [],
+      "family": "open_space",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1509471,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b4010311daf055d6bc7703fd82333c2f6227a65e5eefa6c526f44244e952ae7c",
+      "task_id": "test-open_space-0029"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1259597,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "7238eb6d696333e79ea80ecf8ea6855130863fc38ed610963b4282caf70e34e2",
+      "task_id": "test-static_obstacle-0000"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1474172,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "dd6ed928820f6e196df3f23a6b0e0636bfd2ca4d69b707841acba1a3221bbe6b",
+      "task_id": "test-static_obstacle-0001"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1977462,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "807e4945fa255b07a6a9736e8662bd29ba74ed32b56ea606385ad3f52656566d",
+      "task_id": "test-static_obstacle-0002"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1167686,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "511736770358bdeed371d10cf61ba8b4568ca604cd80d842cf084b0996785b75",
+      "task_id": "test-static_obstacle-0003"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1172499,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "55a96e65fdc047965b35926bbeeceb85efe56214fd6be27104ca9b1e390480f9",
+      "task_id": "test-static_obstacle-0004"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1156559,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "3422d7dd785807df120096ae78e8ed25977598385869919f3c7c65700613f4f0",
+      "task_id": "test-static_obstacle-0005"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1145031,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "1d7f286f7b08a66cbce7ed5f41d7f34516fd6bfbca48baf5afc6d8e9b242b504",
+      "task_id": "test-static_obstacle-0006"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1084845,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "91f393dcc1a76206902219e9d6a29079f2ded965f11cbc3cd4d14103df99b4f2",
+      "task_id": "test-static_obstacle-0007"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1147756,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d1603b8bfafd4d6377ac32352abacdfd37f288fef5c43a7e6d251a8fd6236a27",
+      "task_id": "test-static_obstacle-0008"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1109157,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "43ecb863a3cc871623f6a26a083ed89d739d45f13ad6aadf4e9f5acf0bd3d125",
+      "task_id": "test-static_obstacle-0009"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1554890,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "f093361329603a59a50025cd41787dc13cdcd391a141dad14bab9134aa7d43bf",
+      "task_id": "test-static_obstacle-0010"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1382532,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d36eeb628d2d288d0b4b8d43f489d853a9cd9100662827335a36e4cc1451f795",
+      "task_id": "test-static_obstacle-0011"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1195659,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "e498399037cf99883439483d57b3a6ce661cce741a1eccf7cd0f9b99351a61d8",
+      "task_id": "test-static_obstacle-0012"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1401421,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d9ce8240a00e18ed68c76d66446b61eebf8e6f944bccc50b0e84560a28bc4cfb",
+      "task_id": "test-static_obstacle-0013"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1883697,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "f0a3c8b9bc0f734cc5371d156ed2804d0c537759549f79b0f94430af91046606",
+      "task_id": "test-static_obstacle-0014"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1659869,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "e7e2bebdddb768d7574704d66a882ac568ff1c434e2780313f71545f7dc4c37c",
+      "task_id": "test-static_obstacle-0015"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1340121,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "283a0bb6f7f2e2b7a95f24b4f475dbc3affd278a2470f9c8062423e225fc356a",
+      "task_id": "test-static_obstacle-0016"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1644354,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "97303872df0009e2b6310b5d06779731d07381c9eb03b40c79bb8941dc57f0ef",
+      "task_id": "test-static_obstacle-0017"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1784121,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "0973aa2033346545899ff94e6268b2be8e46c443d368cbd664896fc16f0bf68d",
+      "task_id": "test-static_obstacle-0018"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1694319,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "19ecbfd42884d54887dbabbcb5702b12677908f814e544c48b8d5f311ca8e8af",
+      "task_id": "test-static_obstacle-0019"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1905338,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "61151e066cb132d5860e7d28600f991004b6f70100b73a9efb4524a2e4b8affb",
+      "task_id": "test-static_obstacle-0020"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1094646,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "505eb89d61154555f18596d798fa5ed95f583f54f9f99db247f4d6c61622bd48",
+      "task_id": "test-static_obstacle-0021"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1254674,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "04f8e7e7a8f1f727221f5b493b2ad45b39434f6a97ceeae714469d0f712302e8",
+      "task_id": "test-static_obstacle-0022"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1528873,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "bc0a328fe692e2e8bed7ca070dacb95f473b590365b1b1a54ba2a6331db72e59",
+      "task_id": "test-static_obstacle-0023"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1156299,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "46c7999b64d563e5e43be18c39b501365563fbf034e24385f711c14219d269cb",
+      "task_id": "test-static_obstacle-0024"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1803220,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "8c24a6bb79f561ce786e9d7ed78a66022202c2c93a07de35225e97fa7506bed2",
+      "task_id": "test-static_obstacle-0025"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1575706,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9d1d84c2ad1e33e6bb8bbb3f82933ac38625144af2525ece17ab76685ca4eea9",
+      "task_id": "test-static_obstacle-0026"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1162456,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "401165e40411a2a767212571750529655275c5d8d84dc8c4b088ae96b77f3e58",
+      "task_id": "test-static_obstacle-0027"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1927116,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "a13fae68c3ddd8c72511cf87b68d3ba41875195b460c47f75cb6f5f8df634dc6",
+      "task_id": "test-static_obstacle-0028"
+    },
+    {
+      "constraints": [],
+      "family": "static_obstacle",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1906883,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Narrow Passage",
+      "map_id": "static_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d7f3fbc355e5a7836271ee85fb2d6df946ebb057681b2aecc36c567bc33e2451",
+      "task_id": "test-static_obstacle-0029"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1775735,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "35b0ebf0d9f33d50606c61f9a0392562b382130721bd6675810a7d744a6cbd21",
+      "task_id": "test-time_forbidden-0000"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1351473,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "06ba215ebbbf55a1e21b7b306242831eba9e3817863e5a0ac065158bdb4d0519",
+      "task_id": "test-time_forbidden-0001"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1986592,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "4d866ee2456d30dfdcc954ed45366be38d2030601d4e54f04df006c10dc41887",
+      "task_id": "test-time_forbidden-0002"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1469486,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d66226216000b7d7783066b3705e98f4a6a58dc250f9a083934aa8ccb86f513c",
+      "task_id": "test-time_forbidden-0003"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1027510,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "993d5111928bb6c4764df51581c87eefe0174489c1d4177ba1a15e4c40aad50a",
+      "task_id": "test-time_forbidden-0004"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1965783,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "7efe42831ea7397cad8b7a5e610cb8ef6a3370289e409f92caed9e35644c9112",
+      "task_id": "test-time_forbidden-0005"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1547716,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "20f0671506f25978b623f5bf00e995b558ea47d0d236626142aea84baee4226c",
+      "task_id": "test-time_forbidden-0006"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1767009,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "8f104a50e7b52d09339cec3168de14bbbc466cbd3978956a0ab797367faa6ecf",
+      "task_id": "test-time_forbidden-0007"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1754562,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "63204eea2ede5bf704d2d84768dfebdc203790d64889762d2c9d85e12094c9fa",
+      "task_id": "test-time_forbidden-0008"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1069010,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "5e1a94167873fef3a8944e5eb557ea4725baaff4a02f764ede5244a1cd9bdde5",
+      "task_id": "test-time_forbidden-0009"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1620015,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "33f5700605f475a9a07164a3acf921d07b791824e8e768aeb9cb8b8bffcc97e2",
+      "task_id": "test-time_forbidden-0010"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1562243,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "814cd86ca821e2e0f3547fde0f52a191c6ee3b4460c731654e383ddd5d0066ad",
+      "task_id": "test-time_forbidden-0011"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1006414,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "56dd4cc1441b881d79a7b7c8cfc92744eaba39a23ad09d228d34abb4d7dac92b",
+      "task_id": "test-time_forbidden-0012"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1194950,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "55fb0be88f6ecff3941d3d868699dfdddaaa5935ec4215c5a37bb02e6b80c168",
+      "task_id": "test-time_forbidden-0013"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1288653,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "33b941cb02eb401bec714a4ab7f6a4fda5b2f0ea68f4efd48149badbbb2885d9",
+      "task_id": "test-time_forbidden-0014"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1517497,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "24e97e54f7eb2afe197a9377e0d74d1fc4ef8803878e779bd26373a3674b9106",
+      "task_id": "test-time_forbidden-0015"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1575049,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "bd45615d392a42814d406af690bce361c2489b9ab26735ca3b089757160eeb55",
+      "task_id": "test-time_forbidden-0016"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1624164,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "6cd9bfdd5032e48333c8ed415eed205001fa87330570b499369d599e2dbb48cd",
+      "task_id": "test-time_forbidden-0017"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1752945,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "05b5c802b638a54183459424ba20a614bdb87a9b3bf169f1bc5db70605b88675",
+      "task_id": "test-time_forbidden-0018"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1518734,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "d57b2c3fb7b4173f709d8efb66e1ab37f305a7fe7ca19f1c347f96fea825c3ff",
+      "task_id": "test-time_forbidden-0019"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1868268,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9c12d7dc3a6b808924b92ff4114eb4c49e6f3d0bce1966f694a4c6f10357a346",
+      "task_id": "test-time_forbidden-0020"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1893053,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "f678288059c0f0e57d6d25b1a79b607a9a60e41c1678e1c8afac7fb00ff9c0fa",
+      "task_id": "test-time_forbidden-0021"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1906140,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "1d644f27ab65a8968d850fbb1baf79bc2eae182d410d0a5ef666e7e219a453d0",
+      "task_id": "test-time_forbidden-0022"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1327023,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "eced7f39ff80a06287e9c7804d4bedacdd9475fa39e30fe7d019bf949b4ac0a9",
+      "task_id": "test-time_forbidden-0023"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1477690,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "7ebb4031a667cd1a6a7f8fc95e9e64dee334c1d22e71bf9e4c806af770ce62ea",
+      "task_id": "test-time_forbidden-0024"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1852359,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "274b8dca7fe9f338a6178938ab185a0fb66b8af7521f6f8702daedaf767f3447",
+      "task_id": "test-time_forbidden-0025"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1037797,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "cbf30c5bdcb1e1ddeca448545eccf0c2b0d3409014b66af573f6df4e5f616a71",
+      "task_id": "test-time_forbidden-0026"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1183161,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b8f4c7b64dcc067656ed6055450c8da0be8f1ee3c4ea3825b1d4f259563a9343",
+      "task_id": "test-time_forbidden-0027"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1752741,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "695defa9c470573f75a3c4caa4641338f145af0b27b14bb1ecbf502e4f8e27a3",
+      "task_id": "test-time_forbidden-0028"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 2.0,
+          "center_y": 3.0,
+          "end_step": 6,
+          "radius": 0.3,
+          "start_step": 4
+        }
+      ],
+      "family": "time_forbidden",
+      "goal": {
+        "px": 3.0,
+        "py": 3.0,
+        "t": 1130060,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Open",
+      "map_id": "open",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "4a1947c090d676425e14711b8349eda386d132496179eb8ebb211e55414f3473",
+      "task_id": "test-time_forbidden-0029"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1357201,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "a377d8e9807aaca892fe49cafe8b027f9d5d799a3bcc98c649e88fc23af03619",
+      "task_id": "test-mixed_high_conflict-0000"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1711841,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "646e2e3489a7ff7369f5cb08ce612ce0f29e1ec3ade413f88d7bd1c317f08a09",
+      "task_id": "test-mixed_high_conflict-0001"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1780612,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b38f2465f00e93669249808c27d07aeed688699fa9228827ff93d58cbb83866a",
+      "task_id": "test-mixed_high_conflict-0002"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1301845,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b8dd5e09cf25793c79c9a2e66a306661d6c01e79f0e7189c7a17dcaf986da09b",
+      "task_id": "test-mixed_high_conflict-0003"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1530059,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "886e78039fedb40ce5fca741cd0f544a66258e890255cbceb997125e300f5fcb",
+      "task_id": "test-mixed_high_conflict-0004"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1568672,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b30abe7f6033cc0bbc4e2c5fa4e555b6b9fc659de33f77aa48d819b6d6fcc59a",
+      "task_id": "test-mixed_high_conflict-0005"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1210818,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "91cd43f4a3670574299cfa3119244540107b9d4f8a7f1f5e1c99b04ec4a87c66",
+      "task_id": "test-mixed_high_conflict-0006"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1449635,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "4b933a9f9a587d14102dd5b41b2d5b6a11bf546dc18f89e1ef8dc07616f2bcd7",
+      "task_id": "test-mixed_high_conflict-0007"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1156310,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "359172c68ed3fcfbc91bdbb4f744ad8ddb4090d3b11a3fe14bcddb1f39a8fa37",
+      "task_id": "test-mixed_high_conflict-0008"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1769854,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "1c16c630a324f6a705bcf1ba45a6ff1e3e7e9507d064ef529f6c148ab4c79104",
+      "task_id": "test-mixed_high_conflict-0009"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1694433,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "871b7eea2464a0ff7e0371ef06496d3c13ef7e82ddd97f5c8379bca5c7f79cf0",
+      "task_id": "test-mixed_high_conflict-0010"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1838765,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "c81110618e12b432a9f54fd599a6763c27ece0295b957147a6dff1c2cfc1fbad",
+      "task_id": "test-mixed_high_conflict-0011"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1908105,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "8b80ec542b7aa20d6a970b5e3a6e22fd44fe8e68d8d524f5d0c8114d5f0b565e",
+      "task_id": "test-mixed_high_conflict-0012"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1197807,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "08d028dc9f171cdb4cc66258db0947eae611bb461ba05ef1b060045d0c67162a",
+      "task_id": "test-mixed_high_conflict-0013"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1995107,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b3a2fbbd94ede06263d3966028bd8beb39fe69cb57a41e4e5c93cb40829b6b91",
+      "task_id": "test-mixed_high_conflict-0014"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1061922,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "03f13845b195e89f033a3a03f7fb27ab00101bfdc5689cb36ec1ff2c56252c94",
+      "task_id": "test-mixed_high_conflict-0015"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1670375,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "1b8db482d2e910803497e2792f4f8fb48fa7774756d2b895965baff2be915cec",
+      "task_id": "test-mixed_high_conflict-0016"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1163403,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "adf0b0991dff5195b3d41d82618136ff0c383046364dec0a745db010b06b5239",
+      "task_id": "test-mixed_high_conflict-0017"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1598306,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "0171d295c703aa6eb7985e453f721c5ff7f9dd3f0031d8943f420f1bc5018e37",
+      "task_id": "test-mixed_high_conflict-0018"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1964105,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "89e8d9cb7580cce82ce50e05249013b01f6fb002806a120638ea489d064941f8",
+      "task_id": "test-mixed_high_conflict-0019"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1198324,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "f19089a58ca1d867410aad89bb1184a765c085ab40097f297088a6e1453e6ca4",
+      "task_id": "test-mixed_high_conflict-0020"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1667186,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "862350b00876b1efef471146fb91cb0203c0c757a9309c28c1c3f8803f4f096d",
+      "task_id": "test-mixed_high_conflict-0021"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1652806,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "b2172f24e15da3660684eb69808655c6115c4adeb071929026b35e341faa28b7",
+      "task_id": "test-mixed_high_conflict-0022"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1250388,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "24a58e0cdfec97e1bb6a013ebc47c4632136988a1ad1be61b25f109ea51e29a4",
+      "task_id": "test-mixed_high_conflict-0023"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1180476,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "9ada4db71fbab43d0ab461682d1ed979d6c80d6182ca75738bf65e49c093ccbb",
+      "task_id": "test-mixed_high_conflict-0024"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1658270,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "c8ee0c31a4dddbb8960d137b760322b456b6dde2a9c192aab85854e4198d4f82",
+      "task_id": "test-mixed_high_conflict-0025"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1576780,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "59436255a31ee3758d7d938cee26b5f1e220cac4809b860e4e718f9c8157506f",
+      "task_id": "test-mixed_high_conflict-0026"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1025455,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "cd92695414e724919162e93b1459144581b70fd35a71f1bb07a0988f00634c61",
+      "task_id": "test-mixed_high_conflict-0027"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1379824,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "5437a026123adcd3656af9b6cddf8f7286fcca51e711c71096ce7a97ace901ef",
+      "task_id": "test-mixed_high_conflict-0028"
+    },
+    {
+      "constraints": [
+        {
+          "agent_id": 0,
+          "center_x": 3.0,
+          "center_y": 1.0,
+          "end_step": 10,
+          "radius": 0.3,
+          "start_step": 8
+        }
+      ],
+      "family": "mixed_high_conflict",
+      "goal": {
+        "px": 5.0,
+        "py": 3.0,
+        "t": 1193006,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "map_family": "Random Clutter",
+      "map_id": "mixed_test",
+      "robot_radius": 0.25,
+      "safety_margin": 0.0,
+      "split": "test",
+      "start": {
+        "px": 1.0,
+        "py": 3.0,
+        "t": 2,
+        "vx": 0.0,
+        "vy": 0.0
+      },
+      "task_content_signature": "85a3d2bd24adff7912b673dc48ecac9bcb91f4dcc74d9124f170007afd9288b5",
+      "task_id": "test-mixed_high_conflict-0029"
+    }
+  ]
+}

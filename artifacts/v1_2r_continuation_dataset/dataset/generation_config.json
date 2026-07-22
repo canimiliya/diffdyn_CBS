@@ -1,0 +1,38 @@
+{
+  "dataset_contract_version": "v1-2r",
+  "dt": 0.5,
+  "edge_cost": 1.0,
+  "label_contract_version": "continuation-label-v2",
+  "pilot_budgets": [
+    3000,
+    10000,
+    30000,
+    50000
+  ],
+  "pilot_samples_per_task": 3,
+  "pilot_task_count": 20,
+  "primitive_steps": 2,
+  "samples_per_task": 9,
+  "source_max_expansions": 30000,
+  "source_max_time_steps": 64,
+  "source_methods": [
+    "Anchor",
+    "FOCAL-FIFO",
+    "FOCAL-Random",
+    "FOCAL-Geometry",
+    "FOCAL-ConstraintRisk"
+  ],
+  "source_seeds": {
+    "Anchor": null,
+    "FOCAL-ConstraintRisk": null,
+    "FOCAL-FIFO": null,
+    "FOCAL-Geometry": null,
+    "FOCAL-Random": 11
+  },
+  "split_counts": {
+    "test": 120,
+    "train": 180,
+    "validation": 60
+  },
+  "task_source": "data/apg_tasks/v1"
+}

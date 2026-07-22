@@ -1,0 +1,25 @@
+{
+  "selection": "20 train-only tasks, 5 from each APG family",
+  "task_ids": [
+    "train-open_space-0000",
+    "train-open_space-0001",
+    "train-open_space-0002",
+    "train-open_space-0003",
+    "train-open_space-0004",
+    "train-open_space-0005",
+    "train-open_space-0006",
+    "train-open_space-0007",
+    "train-open_space-0008",
+    "train-open_space-0009",
+    "train-open_space-0010",
+    "train-open_space-0011",
+    "train-open_space-0012",
+    "train-open_space-0013",
+    "train-open_space-0014",
+    "train-open_space-0015",
+    "train-open_space-0016",
+    "train-open_space-0017",
+    "train-open_space-0018",
+    "train-open_space-0019"
+  ]
+}

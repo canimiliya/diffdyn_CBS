@@ -1,0 +1,6 @@
+{
+  "cache_entries": 3222,
+  "cache_hits": 0,
+  "controlled_reuse_test": "see tests/data/test_cache_controlled_reuse.py",
+  "key_excludes_provenance": true
+}

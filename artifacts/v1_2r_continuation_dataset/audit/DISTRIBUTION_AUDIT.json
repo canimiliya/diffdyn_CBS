@@ -1,0 +1,31 @@
+{
+  "constrained_samples": 1620,
+  "labels": {
+    "A": 2484,
+    "B": 342,
+    "D": 180,
+    "E": 216
+  },
+  "map_families": {
+    "Narrow Passage": 810,
+    "Open": 1602,
+    "Random Clutter": 810
+  },
+  "sampling_layers": {
+    "deep_search": 720,
+    "middle_depth": 1782,
+    "near_constraint": 360,
+    "near_focal_boundary": 864,
+    "near_obstacle": 1620,
+    "near_start": 720,
+    "position_and_velocity_both_wrong": 2286
+  },
+  "source_methods": {
+    "Anchor": 648,
+    "FOCAL-ConstraintRisk": 630,
+    "FOCAL-FIFO": 648,
+    "FOCAL-Geometry": 648,
+    "FOCAL-Random": 648
+  },
+  "total_samples": 3222
+}

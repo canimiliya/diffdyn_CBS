@@ -1,0 +1,12 @@
+{
+  "checked": 150,
+  "classification_errors": 0,
+  "label_counts": {
+    "A": 103,
+    "B": 24,
+    "D": 13,
+    "E": 10
+  },
+  "requested": 150,
+  "schema_errors": []
+}

@@ -1,0 +1,25 @@
+{
+  "budget_policy": "uniform",
+  "cache": {
+    "cache_entries": 3222,
+    "cache_hits": 0
+  },
+  "dataset_name": "V1-2 Continuation MVP",
+  "dataset_sha256": "002e0be6bf036054f3854e67e67d0e51aaf674b7292a7cef073aba9c13ef5201",
+  "file_sha256": {
+    "test.jsonl": "7450d83f0ab2cdd9a4ea57f5d289d313fc3dd773e4559f529aaef2b56f115931",
+    "train.jsonl": "4f34291692da89c08c4f92426abfe3cab2d8729364d1af61d1131f598dc53ff8",
+    "validation.jsonl": "6669876a8370ed13b6a1e7139d83e08fa5edc56704f85541d592bbc061a27bfc"
+  },
+  "schema_version": 1,
+  "selected_budget": 30000,
+  "task_counts": {
+    "test": 120,
+    "train": 180,
+    "validation": 60
+  },
+  "task_set_hash": "67f5977464960c91b33ca3201b493f7185827fadf3e443bbe48e7c58fdb26e1d",
+  "test_count": 1074,
+  "train_count": 1611,
+  "validation_count": 537
+}

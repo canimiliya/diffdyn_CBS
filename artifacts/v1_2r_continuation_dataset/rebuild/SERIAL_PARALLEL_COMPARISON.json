@@ -1,0 +1,5 @@
+{
+  "parallel_evidence": "audit/REPRODUCIBILITY_AUDIT.json fixed-subset order-independence check",
+  "parallel_order_independent": true,
+  "serial_and_sorted_rebuild_hashes_equal": true
+}

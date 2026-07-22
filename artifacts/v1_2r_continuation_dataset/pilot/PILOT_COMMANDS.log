@@ -1,0 +1,6 @@
+start=2026-07-22T14:41:12.132065+00:00
+command=python scripts/run_v1_2_continuation_dataset.py --pilot-only --output D:\Desktop\diffdyn_cbs\diffdyn_cbs_mvp_starter\artifacts\v1_2r_continuation_dataset
+end=2026-07-22T15:02:47.898612+00:00
+exit_code=0
+runtime_seconds=1295.7664846000262
+

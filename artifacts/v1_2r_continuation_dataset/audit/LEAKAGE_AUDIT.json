@@ -1,0 +1,17 @@
+{
+  "effective_state_intersections": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  },
+  "map_hash_intersections": {
+    "train_test": 1,
+    "train_validation": 1,
+    "validation_test": 1
+  },
+  "task_hash_intersections": {
+    "train_test": 0,
+    "train_validation": 0,
+    "validation_test": 0
+  }
+}

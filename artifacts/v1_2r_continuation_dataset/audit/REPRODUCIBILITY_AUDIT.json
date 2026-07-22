@@ -1,0 +1,58 @@
+{
+  "commit": "791711722303ca8cc82cc82f0f020e58f0b49685",
+  "fixed_subset": [
+    {
+      "effective_state_hash": "16ecc723dd5f8535e10719b7fb8645cd82bdb035b9b53154825975a311f5b9e2",
+      "sample_id": "train-mixed_high_conflict-0000:16ecc723dd5f8535e10719b7fb8645cd82bdb035b9b53154825975a311f5b9e2",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "4362a5af2301029dbb6bcd7e3be60249843e3c36b91f88d4ab3b85c3485d96f0",
+      "sample_id": "train-mixed_high_conflict-0000:4362a5af2301029dbb6bcd7e3be60249843e3c36b91f88d4ab3b85c3485d96f0",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "4cfc1c7749bd42fea18bcc7e8cfce35d3dca948e0eccaba4d148d4906b256e48",
+      "sample_id": "train-mixed_high_conflict-0000:4cfc1c7749bd42fea18bcc7e8cfce35d3dca948e0eccaba4d148d4906b256e48",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "519f939a825eb079eb37380d4c236012dff87506d353c7011356a9bbe1577f3b",
+      "sample_id": "train-mixed_high_conflict-0000:519f939a825eb079eb37380d4c236012dff87506d353c7011356a9bbe1577f3b",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "762a9ee6af575314ad6019b1d5211688ecaefb28994e3a49cd82c585525e3940",
+      "sample_id": "train-mixed_high_conflict-0000:762a9ee6af575314ad6019b1d5211688ecaefb28994e3a49cd82c585525e3940",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "7ff9c0b48ea5f0a834f8bd991030a71b9e5be2d7959f1c1f37e1b2fdb9f4aa48",
+      "sample_id": "train-mixed_high_conflict-0000:7ff9c0b48ea5f0a834f8bd991030a71b9e5be2d7959f1c1f37e1b2fdb9f4aa48",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "b0ef22f2e838392977390aac39fcb39d2146d3b79670c9f3318603eae3660035",
+      "sample_id": "train-mixed_high_conflict-0000:b0ef22f2e838392977390aac39fcb39d2146d3b79670c9f3318603eae3660035",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "b263b335c9e14e37dcf0d5ca717a3eee2a865340137e8ac68e8b7ec32b54e8e3",
+      "sample_id": "train-mixed_high_conflict-0000:b263b335c9e14e37dcf0d5ca717a3eee2a865340137e8ac68e8b7ec32b54e8e3",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "be7f9b106e9e3ae51e3aabbed5b5f14610318e142225402753d56f9384bbaf88",
+      "sample_id": "train-mixed_high_conflict-0000:be7f9b106e9e3ae51e3aabbed5b5f14610318e142225402753d56f9384bbaf88",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "4bec8d7e8337971922e2613b569ea37276976837c799ef8e827e34ee92e63104",
+      "sample_id": "train-mixed_high_conflict-0001:4bec8d7e8337971922e2613b569ea37276976837c799ef8e827e34ee92e63104",
+      "stable": true
+    }
+  ],
+  "fixed_subset_byte_stable": true,
+  "generator_config_hash": "2a7317b0929a59078f497aa41e6337b3eaf27720c14de87d8a875bb9036f4f09",
+  "parallel_order_independent": true
+}

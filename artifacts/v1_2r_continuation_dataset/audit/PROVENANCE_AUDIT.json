@@ -1,0 +1,18 @@
+{
+  "continuation_budget": [
+    "30000"
+  ],
+  "generator_config_hash": [
+    "2a7317b0929a59078f497aa41e6337b3eaf27720c14de87d8a875bb9036f4f09"
+  ],
+  "label_contract_version": [
+    "continuation-label-v2"
+  ],
+  "oracle_commit": [
+    "791711722303ca8cc82cc82f0f020e58f0b49685"
+  ],
+  "single_budget": true,
+  "single_generator_config": true,
+  "single_label_contract": true,
+  "single_oracle_commit": true
+}

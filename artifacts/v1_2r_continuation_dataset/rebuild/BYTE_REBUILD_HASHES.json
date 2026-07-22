@@ -1,0 +1,20 @@
+{
+  "test": {
+    "byte_identical": true,
+    "original_hash": "b532abf06dd125fddddef0ed56179362457887f19bb83f78bf66c0fcfe762883",
+    "rebuild_hash": "b532abf06dd125fddddef0ed56179362457887f19bb83f78bf66c0fcfe762883",
+    "records": 107
+  },
+  "train": {
+    "byte_identical": true,
+    "original_hash": "91d33d737ca152d6eac4458f50d76470044ab29c1444e7f52ae89195339ab3bc",
+    "rebuild_hash": "91d33d737ca152d6eac4458f50d76470044ab29c1444e7f52ae89195339ab3bc",
+    "records": 161
+  },
+  "validation": {
+    "byte_identical": true,
+    "original_hash": "2ee5af0b861a4f34e44c8719545b4ebb97304cee0080c432c07a28f9c91e529c",
+    "rebuild_hash": "2ee5af0b861a4f34e44c8719545b4ebb97304cee0080c432c07a28f9c91e529c",
+    "records": 54
+  }
+}
