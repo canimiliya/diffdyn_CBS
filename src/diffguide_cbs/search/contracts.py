@@ -119,7 +119,7 @@ class BestLabelStore:
     on synthetic graph contracts.
     """
 
-    def __init__(self, epsilon_g: float, *, strict_cost_invariant: bool = True) -> None:
+    def __init__(self, epsilon_g: float, *, strict_cost_invariant: bool = False) -> None:
         if isinstance(epsilon_g, bool) or not isinstance(epsilon_g, Real):
             raise TypeError("epsilon_g must be a finite non-negative real number")
         if not math.isfinite(epsilon_g) or epsilon_g < 0:
