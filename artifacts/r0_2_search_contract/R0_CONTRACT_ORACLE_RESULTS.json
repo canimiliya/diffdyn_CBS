@@ -1,0 +1,26 @@
+{
+  "commit": "215138cd0aeb477d46db2a20fc680f0ac7c436d9",
+  "config_hash": "1fcac71062558a3c00b153b2faf221dbf1ca9e478a71ed394aa766cecb4a64b1",
+  "conflict_count_example": 2,
+  "conflict_count_mismatches": 0,
+  "contract_violations": 0,
+  "duplicate_conflict_improvements": 1,
+  "enumerated_nodes": 781,
+  "epsilon_g": 8.881784197001252e-15,
+  "hash_checks": {
+    "H_plan_changes": true,
+    "max_expansions_excluded": true,
+    "quantization_changes": true,
+    "timeout_excluded": true,
+    "tolerance_changes": true
+  },
+  "max_same_key_g_difference": 0.0,
+  "primitive_count": 5,
+  "reopen_cases": 1,
+  "same_key_cost_violations": 0,
+  "stale_nodes_detected": 1,
+  "stale_nodes_expanded": 0,
+  "task_hash_failures": 0,
+  "terminal_wait_mismatches": 0,
+  "unique_state_keys": 665
+}

@@ -424,3 +424,6 @@ T105：实现机器人轨迹与时空约束的连续碰撞检测。本轮未启�
 - 专用测试 `12 passed`，集成测试包含其中，独立验收输出
   `T206 PPO training and quality validation passed`，全量测试
   `511 passed, 7 skipped`。T206 已完成；该段记录当时下一项为 T207，现已由顶部冻结合同 v1 状态取代。
+## R0-2 status: PASS
+
+R0-2 froze and tested the finite search-graph contract while preserving the existing R0-1/R0-1R evidence and user untracked files. Full regression: 532 passed, 7 skipped.

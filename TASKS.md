@@ -78,3 +78,6 @@
 - [x] R0-1 修复并验证目标容差下 anchor 启发式的可采纳性。状态：`PASS`；R0-1R 已独立复核真实动力学、单步有效界、扩展 Oracle、全图可采纳性和回归证据。
 
 **唯一通过条件：**完成启发式推导、目标容差修复、小型有限图穷举、自动测试和反例报告；在此之前不得实现学习 FOCAL、非负残差或有界次优性声明。
+## R0-2 status: PASS
+
+R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resource budgets, terminal wait, hard constraints, duplicate/stale/CLOSED/reopen, C_path, and scale contracts. FOCAL, CBS, learning, dynamics, and primitive design remain out of scope.

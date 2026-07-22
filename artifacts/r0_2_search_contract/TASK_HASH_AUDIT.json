@@ -1,0 +1,10 @@
+{
+  "hash_function": "diffguide_cbs.search.task_definition_hash",
+  "H_plan_changes_hash": true,
+  "max_expansions_changes_hash": false,
+  "wall_clock_timeout_changes_hash": false,
+  "goal_tolerance_changes_hash": true,
+  "quantization_changes_hash": true,
+  "includes": ["dynamics", "primitive_content", "map_obstacles", "start", "goal", "goal_tolerances", "H_plan", "constraints", "dt", "primitive_steps", "quantization"],
+  "excludes": ["max_expansions", "wall_clock_timeout", "log_path", "machine", "threads", "random_log_id", "git_dirty"]
+}

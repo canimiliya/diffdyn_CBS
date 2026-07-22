@@ -1,0 +1,33 @@
+{
+  "budget_censoring": {
+    "max_expansions": "CENSORED_MAX_EXPANSIONS",
+    "wall_clock": "CENSORED_WALL_CLOCK"
+  },
+  "same_g_lower_conflict_path": {
+    "accepted": true,
+    "new": {
+      "C_path": 1,
+      "g": 1.0
+    },
+    "old": {
+      "C_path": 2,
+      "g": 2.0
+    }
+  },
+  "same_microstep_multiple_robots": {
+    "expected_count": 2,
+    "observed_count": 2
+  },
+  "stale": {
+    "current_generation": 11,
+    "expanded": 0,
+    "old_generation": 10
+  },
+  "terminal_wait": {
+    "position": [
+      2,
+      0
+    ],
+    "query_time": 5.0
+  }
+}

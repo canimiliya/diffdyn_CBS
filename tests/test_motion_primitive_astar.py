@@ -178,7 +178,7 @@ def test_start_already_at_goal_and_future_constraint_does_not_false_succeed() ->
     future = (SpaceTimeConstraint(0, 2, 2, 0.2, 2, 4),)
     blocked = search.plan(start, goal, constraints=future, radius=0.1)
     assert not blocked.success
-    assert blocked.termination_reason == "expansion_limit"
+    assert blocked.termination_reason == "CENSORED_MAX_EXPANSIONS"
 
 
 def test_incremental_future_constraint_allows_search_to_leave_current_node() -> None:
@@ -192,7 +192,7 @@ def test_incremental_future_constraint_allows_search_to_leave_current_node() -> 
 def test_expansion_and_time_limits_stop_deterministically() -> None:
     start, goal = state(1, 3), state(8, 3)
     limited = planner(max_expansions=1).plan(start, goal, radius=0.1)
-    assert not limited.success and limited.termination_reason == "expansion_limit"
+    assert not limited.success and limited.termination_reason == "CENSORED_MAX_EXPANSIONS"
     assert limited.expansions == 1 and limited.generated == 0
     horizon = planner(max_time_steps=1).plan(start, goal, radius=0.1)
     assert not horizon.success
@@ -254,7 +254,7 @@ def test_fully_blocked_map_fails_with_finite_limit() -> None:
     result = search.plan(state(1, 3), state(5, 3), radius=0.1)
     assert not result.success
     assert result.trajectory is None
-    assert result.termination_reason in {"open_exhausted", "expansion_limit"}
+    assert result.termination_reason in {"open_exhausted", "CENSORED_MAX_EXPANSIONS"}
     assert result.expansions <= 1000
 
 

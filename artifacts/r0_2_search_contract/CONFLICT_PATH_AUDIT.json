@@ -1,0 +1,12 @@
+{
+  "public_function": "diffguide_cbs.search.count_edge_conflict_steps",
+  "delta_formula": "sum over robot microsteps of indicator(any external robot collides)",
+  "same_microstep_multiple_robots_counted_once": true,
+  "adjacent_colliding_microsteps_counted_twice": true,
+  "continuous_segment_collision": true,
+  "terminal_wait_used": true,
+  "fixed_external_tracks": true,
+  "cbs_high_level_implemented": false,
+  "example_expected_count": 2,
+  "example_observed_count": 2
+}

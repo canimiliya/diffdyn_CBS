@@ -132,7 +132,7 @@ def test_narrow_passage_geometry_success_and_blocked_control(
     blocked = repeated_runs["narrow_passage_blocked_control"][0][0]
     assert not blocked.success
     assert blocked.trajectory is None
-    assert blocked.termination_reason in {"open_exhausted", "expansion_limit"}
+    assert blocked.termination_reason in {"open_exhausted", "CENSORED_MAX_EXPANSIONS"}
     assert blocked.expansions <= blocked_scenario.planner_config.max_expansions
 
 

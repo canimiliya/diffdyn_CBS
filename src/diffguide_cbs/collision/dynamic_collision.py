@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from numbers import Real
 
 from diffguide_cbs.core import SpaceTimeConstraint, State2D, Trajectory
+from .trajectory_semantics import state_at_time
 
 
 def _point_to_segment_distance_sq(
@@ -30,6 +31,16 @@ class SpaceTimeCollisionChecker:
         if not math.isfinite(geometry_tolerance) or geometry_tolerance < 0:
             raise ValueError("geometry_tolerance must be a finite non-negative real number")
         self._tolerance = float(geometry_tolerance)
+
+    @staticmethod
+    def state_at_time(
+        trajectory: Trajectory,
+        query_time: float,
+        *,
+        terminal_wait: bool = True,
+    ):
+        """Expose the shared trajectory query through the collision checker."""
+        return state_at_time(trajectory, query_time, terminal_wait)
 
     @staticmethod
     def _position_at(start: object, end: object, time: float) -> tuple[float, float]:
@@ -56,8 +67,9 @@ class SpaceTimeCollisionChecker:
         if constraint.end_step >= trajectory.end.t:
             wait_start = max(trajectory.end.t, constraint.start_step)
             if wait_start <= constraint.end_step:
-                distance_sq = (trajectory.end.px - constraint.center_x) ** 2 + (
-                    trajectory.end.py - constraint.center_y
+                waited = state_at_time(trajectory, wait_start, terminal_wait=True)
+                distance_sq = (waited.px - constraint.center_x) ** 2 + (
+                    waited.py - constraint.center_y
                 ) ** 2
                 if distance_sq <= threshold:
                     return False

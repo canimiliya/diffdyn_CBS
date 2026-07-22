@@ -12,6 +12,15 @@ from numbers import Real
 import torch
 
 from diffguide_cbs.collision import SpaceTimeCollisionChecker, StaticCollisionChecker
+from diffguide_cbs.search.contracts import (
+    BestLabel,
+    BestLabelStore,
+    QuantizationConfig,
+    compute_task_definition_hash,
+    derive_epsilon_g,
+    horizon_to_time_index,
+    make_state_key,
+)
 from diffguide_cbs.core import Control2D, SpaceTimeConstraint, State2D, Trajectory
 from diffguide_cbs.dynamics import DifferentiableDoubleIntegrator
 from diffguide_cbs.primitives import FixedMotionPrimitiveLibrary
@@ -50,6 +59,8 @@ class MotionPrimitiveAStarConfig:
     max_expansions: int
     max_time_steps: int
     heuristic_weight: float = 1.0
+    h_plan: float | None = None
+    wall_clock_timeout: float | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(
@@ -78,6 +89,18 @@ class MotionPrimitiveAStarConfig:
             self, "heuristic_weight",
             _nonnegative_real(self.heuristic_weight, "heuristic_weight"),
         )
+        if self.h_plan is not None:
+            object.__setattr__(self, "h_plan", _positive_real(self.h_plan, "h_plan"))
+        if self.wall_clock_timeout is not None:
+            object.__setattr__(
+                self,
+                "wall_clock_timeout",
+                _nonnegative_real(self.wall_clock_timeout, "wall_clock_timeout"),
+            )
+
+    @property
+    def wall_clock_timeout_seconds(self) -> float | None:
+        return self.wall_clock_timeout
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,6 +119,8 @@ class MotionPrimitiveAStarResult:
     pruned_static: int = 0
     pruned_constraints: int = 0
     pruned_closed: int = 0
+    stale_nodes_detected: int = 0
+    stale_nodes_expanded: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.success, bool):
@@ -103,6 +128,7 @@ class MotionPrimitiveAStarResult:
         for name in (
             "expansions", "generated", "accepted", "reopened", "closed_size",
             "pruned_time", "pruned_static", "pruned_constraints", "pruned_closed",
+            "stale_nodes_detected", "stale_nodes_expanded",
         ):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, int):
@@ -132,25 +158,20 @@ class _SearchNode:
     primitive_id: int | None
     segment_states: tuple[State2D, ...]
     segment_controls: tuple[Control2D, ...]
-
-
-def _quantize(value: float, resolution: float) -> int:
-    scaled = value / resolution
-    return math.floor(scaled + 0.5) if scaled >= 0 else math.ceil(scaled - 0.5)
+    conflict_path: int = 0
+    generation: int = 0
 
 
 def _state_key(
     state: State2D,
     *,
-    position_resolution: float,
-    velocity_resolution: float,
+    position_resolution: float = 0.125,
+    velocity_resolution: float = 0.25,
 ) -> tuple[int, int, int, int, int]:
-    return (
-        _quantize(state.px, position_resolution),
-        _quantize(state.py, position_resolution),
-        _quantize(state.vx, velocity_resolution),
-        _quantize(state.vy, velocity_resolution),
+    return make_state_key(
+        state,
         state.t,
+        QuantizationConfig(position_resolution, velocity_resolution),
     )
 
 
@@ -191,13 +212,87 @@ class MotionPrimitiveAStar:
         self.space_time_collision_checker = space_time_collision_checker
         self.config = config
         self._actions = primitive_library.to_action_tensor(dtype=torch.float64)
+        self._edge_cost = primitive_library.primitive_steps * dynamics.dt
+        self._h_plan = (
+            config.h_plan
+            if config.h_plan is not None
+            else config.max_time_steps * dynamics.dt
+        )
+        self._max_time_index = horizon_to_time_index(self._h_plan, dynamics.dt)
+        self._epsilon_g = derive_epsilon_g(
+            max(1, self._max_time_index // primitive_library.primitive_steps + 1),
+            self._edge_cost,
+        )
 
     def _key(self, state: State2D) -> tuple[int, int, int, int, int]:
-        return _state_key(
+        return make_state_key(
             state,
-            position_resolution=self.config.position_resolution,
-            velocity_resolution=self.config.velocity_resolution,
+            state.t,
+            QuantizationConfig(
+                self.config.position_resolution,
+                self.config.velocity_resolution,
+            ),
         )
+
+    @property
+    def h_plan(self) -> float:
+        return self._h_plan
+
+    @property
+    def epsilon_g(self) -> float:
+        return self._epsilon_g
+
+    def task_definition_hash(
+        self,
+        start: State2D,
+        goal: State2D,
+        *,
+        constraints: Sequence[SpaceTimeConstraint] = (),
+        radius: float = 0.0,
+        safety_margin: float = 0.0,
+    ) -> str:
+        primitive_content = [
+            {
+                "primitive_id": primitive.primitive_id,
+                "controls": [[control.ax, control.ay] for control in primitive.controls],
+            }
+            for primitive in self.primitive_library.primitives
+        ]
+        occupied = [
+            [cell.x_min, cell.x_max, cell.y_min, cell.y_max]
+            for cell in self.static_collision_checker._occupied_cells
+        ]
+        return compute_task_definition_hash({
+            "dynamics": {
+                "dt": self.dynamics.dt,
+                "vmax": self.dynamics.vmax,
+                "amax": self.dynamics.amax,
+            },
+            "primitive_library": primitive_content,
+            "primitive_count": len(self.primitive_library),
+            "primitive_steps": self.primitive_library.primitive_steps,
+            "map_obstacles": occupied,
+            "map_bounds": [
+                self.static_collision_checker.x_min,
+                self.static_collision_checker.x_max,
+                self.static_collision_checker.y_min,
+                self.static_collision_checker.y_max,
+            ],
+            "start": start,
+            "goal": goal,
+            "goal_tolerances": [
+                self.config.goal_position_tolerance,
+                self.config.goal_velocity_tolerance,
+            ],
+            "H_plan": self.h_plan,
+            "constraints": list(constraints),
+            "radius": radius,
+            "safety_margin": safety_margin,
+            "quantization": {
+                "position_resolution": self.config.position_resolution,
+                "velocity_resolution": self.config.velocity_resolution,
+            },
+        })
 
     def _goal_reached(self, state: State2D, goal: State2D) -> bool:
         """Check position and velocity only; goal.t is not an arrival deadline."""
@@ -340,6 +435,8 @@ class MotionPrimitiveAStar:
         pruned_static: int = 0,
         pruned_constraints: int = 0,
         pruned_closed: int = 0,
+        stale_nodes_detected: int = 0,
+        stale_nodes_expanded: int = 0,
     ) -> MotionPrimitiveAStarResult:
         return MotionPrimitiveAStarResult(
             success=success,
@@ -356,6 +453,8 @@ class MotionPrimitiveAStar:
             pruned_static=pruned_static,
             pruned_constraints=pruned_constraints,
             pruned_closed=pruned_closed,
+            stale_nodes_detected=stale_nodes_detected,
+            stale_nodes_expanded=stale_nodes_expanded,
         )
 
     def plan(
@@ -375,6 +474,13 @@ class MotionPrimitiveAStar:
         frozen_constraints = self._validated_constraints(constraints)
         radius = _nonnegative_real(radius, "radius")
         safety_margin = _nonnegative_real(safety_margin, "safety_margin")
+        definition_hash = self.task_definition_hash(
+            start,
+            goal,
+            constraints=frozen_constraints,
+            radius=radius,
+            safety_margin=safety_margin,
+        )
         empty_stats = dict(
             expansions=0, generated=0, accepted=0, reopened=0, closed_size=0
         )
@@ -396,23 +502,29 @@ class MotionPrimitiveAStar:
         root_h = self._heuristic(start, goal)
         root = _SearchNode(0, start, 0.0, root_h, None, None, (start,), ())
         nodes = {0: root}
-        best_g = {self._key(start): 0.0}
-        closed_keys: set[tuple[int, int, int, int, int]] = set()
+        root_key = self._key(start)
+        labels = BestLabelStore(self._epsilon_g, strict_cost_invariant=True)
+        labels.update(root_key, g=0.0, conflict_path=0, generation=0)
+        raw_states = {root_key: start}
         open_heap = [
             (self.config.heuristic_weight * root_h, root_h, 0.0, root.node_id)
         ]
         expansions = generated = accepted = reopened = 0
         pruned_time = pruned_static = pruned_constraints = pruned_closed = 0
+        stale_nodes_detected = stale_nodes_expanded = 0
         next_node_id = 1
-        edge_cost = self.primitive_library.primitive_steps * self.dynamics.dt
+        edge_cost = self._edge_cost
 
         while open_heap:
             _, _, _, node_id = heapq.heappop(open_heap)
             node = nodes[node_id]
             key = self._key(node.state)
-            if node.g > best_g.get(key, math.inf) + self._G_TOLERANCE:
+            if not labels.is_current(
+                key, BestLabel(node.g, node.conflict_path, node.generation)
+            ):
+                stale_nodes_detected += 1
                 continue
-            closed_keys.add(key)
+            labels.mark_closed(key)
             expansions += 1
 
             if self._goal_reached(node.state, goal):
@@ -424,22 +536,42 @@ class MotionPrimitiveAStar:
                     return self._result(
                         success=True, trajectory=candidate, expansions=expansions,
                         generated=generated, accepted=accepted, reopened=reopened,
-                        closed_size=len(closed_keys), started_at=started_at,
+                        closed_size=len(labels.closed), started_at=started_at,
                         termination_reason=reason,
                         pruned_time=pruned_time, pruned_static=pruned_static,
                         pruned_constraints=pruned_constraints,
                         pruned_closed=pruned_closed,
+                        stale_nodes_detected=stale_nodes_detected,
+                        stale_nodes_expanded=stale_nodes_expanded,
                     )
+
+            if (
+                self.config.wall_clock_timeout is not None
+                and time.perf_counter() - started_at >= self.config.wall_clock_timeout
+            ):
+                return self._result(
+                    success=False, trajectory=None, expansions=expansions,
+                    generated=generated, accepted=accepted, reopened=reopened,
+                    closed_size=len(labels.closed), started_at=started_at,
+                    termination_reason="CENSORED_WALL_CLOCK",
+                    pruned_time=pruned_time, pruned_static=pruned_static,
+                    pruned_constraints=pruned_constraints,
+                    pruned_closed=pruned_closed,
+                    stale_nodes_detected=stale_nodes_detected,
+                    stale_nodes_expanded=stale_nodes_expanded,
+                )
 
             if expansions >= self.config.max_expansions:
                 return self._result(
                     success=False, trajectory=None, expansions=expansions,
                     generated=generated, accepted=accepted, reopened=reopened,
-                    closed_size=len(closed_keys), started_at=started_at,
-                    termination_reason="expansion_limit",
+                    closed_size=len(labels.closed), started_at=started_at,
+                    termination_reason="CENSORED_MAX_EXPANSIONS",
                     pruned_time=pruned_time, pruned_static=pruned_static,
                     pruned_constraints=pruned_constraints,
                     pruned_closed=pruned_closed,
+                    stale_nodes_detected=stale_nodes_detected,
+                    stale_nodes_expanded=stale_nodes_expanded,
                 )
 
             initial = torch.tensor(
@@ -447,11 +579,18 @@ class MotionPrimitiveAStar:
                 dtype=torch.float64,
             ).expand(len(self.primitive_library), 4)
             rollouts = self.dynamics.rollout(initial, self._actions)
+            timeout_hit = False
 
             for primitive_index, primitive in enumerate(self.primitive_library.primitives):
+                if (
+                    self.config.wall_clock_timeout is not None
+                    and time.perf_counter() - started_at >= self.config.wall_clock_timeout
+                ):
+                    timeout_hit = True
+                    break
                 generated += 1
                 child_t = node.state.t + primitive.horizon
-                if child_t - start.t > self.config.max_time_steps:
+                if child_t - start.t > self._max_time_index:
                     pruned_time += 1
                     continue
                 local_states = tuple(
@@ -481,17 +620,28 @@ class MotionPrimitiveAStar:
                 child = local_states[-1]
                 child_key = self._key(child)
                 child_g = node.g + edge_cost
-                old_g = best_g.get(child_key)
-                if old_g is not None and child_g >= old_g - self._G_TOLERANCE:
+                update = labels.update(
+                    child_key,
+                    g=child_g,
+                    conflict_path=0,
+                    generation=next_node_id,
+                    raw_state=child,
+                    previous_raw_state=raw_states.get(child_key),
+                    parent=node.node_id,
+                    incoming_primitive=primitive.primitive_id,
+                    config_hash=definition_hash,
+                )
+                if not update.accepted:
                     pruned_closed += 1
                     continue
-                if old_g is not None:
+                if update.reopened:
                     reopened += 1
-                best_g[child_key] = child_g
+                raw_states[child_key] = child
                 child_h = self._heuristic(child, goal)
                 child_node = _SearchNode(
                     next_node_id, child, child_g, child_h, node.node_id,
                     primitive.primitive_id, local_states, primitive.controls,
+                    0, next_node_id,
                 )
                 nodes[next_node_id] = child_node
                 heapq.heappush(
@@ -504,12 +654,27 @@ class MotionPrimitiveAStar:
                 next_node_id += 1
                 accepted += 1
 
+            if timeout_hit:
+                return self._result(
+                    success=False, trajectory=None, expansions=expansions,
+                    generated=generated, accepted=accepted, reopened=reopened,
+                    closed_size=len(labels.closed), started_at=started_at,
+                    termination_reason="CENSORED_WALL_CLOCK",
+                    pruned_time=pruned_time, pruned_static=pruned_static,
+                    pruned_constraints=pruned_constraints,
+                    pruned_closed=pruned_closed,
+                    stale_nodes_detected=stale_nodes_detected,
+                    stale_nodes_expanded=stale_nodes_expanded,
+                )
+
         reason = "time_horizon_exhausted" if pruned_time and accepted == 0 else "open_exhausted"
         return self._result(
             success=False, trajectory=None, expansions=expansions,
             generated=generated, accepted=accepted, reopened=reopened,
-            closed_size=len(closed_keys), started_at=started_at,
+            closed_size=len(labels.closed), started_at=started_at,
             termination_reason=reason,
             pruned_time=pruned_time, pruned_static=pruned_static,
             pruned_constraints=pruned_constraints, pruned_closed=pruned_closed,
+            stale_nodes_detected=stale_nodes_detected,
+            stale_nodes_expanded=stale_nodes_expanded,
         )

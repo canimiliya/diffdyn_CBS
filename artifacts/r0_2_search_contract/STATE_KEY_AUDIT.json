@@ -1,0 +1,14 @@
+{
+  "public_function": "diffguide_cbs.search.make_state_key",
+  "position_resolution": 0.125,
+  "velocity_resolution": 0.25,
+  "rounding": "half_away_from_zero",
+  "negative_boundary_tested": true,
+  "time_index_retained": true,
+  "incoming_primitive_excluded": true,
+  "parent_excluded": true,
+  "node_id_excluded": true,
+  "budget_excluded": true,
+  "same_key_cost_error": "SearchContractError",
+  "epsilon_g": 8.881784197001252e-15
+}

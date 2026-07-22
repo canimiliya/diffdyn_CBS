@@ -1,0 +1,11 @@
+{
+  "public_function": "diffguide_cbs.collision.state_at_time",
+  "before_start": "fail_fast",
+  "inside_trajectory": "linear_interpolation_over_segment",
+  "at_endpoint": "exact_endpoint_state",
+  "after_endpoint": "hold_final_position_and_freeze_terminal_velocity_field",
+  "nonzero_goal_velocity": "never_continue_motion_after_endpoint",
+  "dynamic_checker_reuses_interface": true,
+  "conflict_path_reuses_interface": true,
+  "oracle_terminal_wait_mismatches": 0
+}

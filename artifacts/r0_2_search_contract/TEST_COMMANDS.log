@@ -1,0 +1,8 @@
+R0-2 targeted: .venv\Scripts\python.exe -m pytest -q tests/test_r0_2_search_contract.py
+exit=0 passed=7 failed=0 skipped=0
+R0-2 oracle: .venv\Scripts\python.exe scripts/run_r0_2_search_contract_oracle.py --output artifacts/r0_2_search_contract
+exit=0 contract_violations=0
+search/collision/T108: .venv\Scripts\python.exe -m pytest -q tests/test_motion_primitive_astar.py tests/test_dynamic_collision.py tests/test_t108_scenario_suite.py
+exit=0 passed=48 failed=0 skipped=0
+R0-1/R0-1R: .venv\Scripts\python.exe -m pytest -q tests/test_r0_1_anchor_heuristic.py tests/test_r0_1r_anchor_review.py
+exit=0 passed=14 failed=0 skipped=0

@@ -1,0 +1,13 @@
+{
+  "best_label": ["g", "C_path", "generation"],
+  "lower_g": "replace_and_reopen",
+  "same_g_lower_C_path": "replace",
+  "same_g_equal_C_path": "keep_one",
+  "same_g_higher_C_path": "discard",
+  "higher_g": "SearchContractError",
+  "stale_pop": "record_and_skip_without_expand_or_CLOSE",
+  "oracle_stale_nodes_detected": 1,
+  "oracle_stale_nodes_expanded": 0,
+  "oracle_reopen_cases": 1,
+  "oracle_duplicate_conflict_improvements": 1
+}

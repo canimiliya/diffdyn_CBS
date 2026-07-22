@@ -1,0 +1,23 @@
+git rev-parse --show-toplevel
+D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter
+git branch --show-current
+main
+git rev-parse HEAD
+215138cd0aeb477d46db2a20fc680f0ac7c436d9
+git status --short
+?? AI导师提示词.md
+?? diffdyn_cbs_mvp_starter - 快捷方式.lnk
+?? docs/06_LITERATURE_TOPIC_SELECTION_AND_DRAFT.md
+?? 学习总纲与进度表.md
+?? 学习记录模板.md
+?? 项目全局速览.md
+git diff --stat
+clean tracked worktree
+git ls-files --others --exclude-standard
+pre-existing user files listed above
+git log -5 --oneline
+215138c R0-1R finalize git audit metadata
+0c7e9a5 R0-1R strengthen anchor admissibility evidence
+cc387f8 R0-1 fix and verify admissible anchor heuristic
+2165996 docs: defer 13-primitive validation to upgrade gate
+0674c98 docs: define cost distillation upgrade control

@@ -1,0 +1,13 @@
+{
+  "primitive_count": 5,
+  "primitive_steps": 2,
+  "dt": 0.5,
+  "c_edge": 1.0,
+  "all_current_primitives_same_duration": true,
+  "all_current_primitives_same_edge_cost": true,
+  "g_unit": "seconds",
+  "waiting_edge_extra_cost": 0.0,
+  "additional_primitive_cost": 0.0,
+  "cost_formula": "child_g = parent_g + primitive_steps * dt",
+  "epsilon_g_formula": "8 * machine_epsilon * max_edge_count * c_edge"
+}
