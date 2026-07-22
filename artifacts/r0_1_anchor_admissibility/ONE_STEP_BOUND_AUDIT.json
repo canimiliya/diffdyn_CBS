@@ -1,0 +1,34 @@
+{
+  "commit_under_review": "cc387f8dd551ae503721b9128e0998e7500243fa",
+  "dynamics": {"dt": 0.5, "vmax": 1.5, "amax": 1.0, "acceleration_bound": 1.0, "velocity_bound_norm": "L2"},
+  "primitive_controls": [
+    {"ax": 0.0, "ay": 0.0, "l2_norm": 0.0},
+    {"ax": -1.0, "ay": 0.0, "l2_norm": 1.0},
+    {"ax": 0.0, "ay": -1.0, "l2_norm": 1.0},
+    {"ax": 0.0, "ay": 1.0, "l2_norm": 1.0},
+    {"ax": 1.0, "ay": 0.0, "l2_norm": 1.0}
+  ],
+  "analytic": {
+    "v_eff": 1.75,
+    "a_eff": 1.0,
+    "position_rate_formula": "vmax + 0.5 * a_bar * dt",
+    "velocity_rate_formula": "a_bar"
+  },
+  "enumeration": {
+    "velocity_states": "zero plus 64 uniformly spaced directions on ||v||_2=vmax",
+    "primitive_count": 5,
+    "position_rate_max": 1.75,
+    "velocity_rate_max": 1.0,
+    "position_rate_bound_holds": true,
+    "velocity_rate_bound_holds": true,
+    "quantization_boundary_states_included": true
+  },
+  "invalid_initial_speed_extension": {
+    "tested_state": {"px": 0.0, "py": 2.0, "vx": 10.0, "vy": 0.0, "t": 0},
+    "tested_goal": {"px": 5.75, "py": 2.0, "vx": 1.5, "vy": 0.0, "t": 0},
+    "one_edge_cost": 1.0,
+    "anchor_is_at_most_one_edge": true,
+    "reason": "current-state speed and first-step clipping are included in conservative denominators"
+  },
+  "violations": 0
+}

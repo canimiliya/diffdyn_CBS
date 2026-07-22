@@ -6,26 +6,28 @@
 
 `R0：搜索合同与可采纳性`
 
-## 下一项唯一任务（权威）
+## 当前唯一状态（权威）
 
-`R0-1：修复并验证目标容差下 anchor 启发式的可采纳性。`
+`R0-1R：独立复核 Anchor 公式、扩大有限代价 Oracle 覆盖并冻结可采纳性证据。`
 
 - T207 与旧 T300–T504 路线状态为 `SUPERSEDED_BY_FROZEN_CONTRACT_V1`；它们未执行且不代表完成。
 - APG/PPO 的既有代码、日志和结果保留为历史基线，不再决定当前任务顺序。
-- R0-1 完成前不得实现学习 FOCAL、非负残差或有界次优性声明。
+- R0-1R 已完成并通过；不得开始 R0 后续任务，仍不得实现 FOCAL、CBS、节点价值学习或论文级实验。
 
 ## R0-1 目标容差下 Anchor 可采纳性（PASS）
 
 - 当前 Anchor 使用共享目标区域残差：
   `d_p=max(0, ||p-p_g||-eps_p)`、`d_v=max(0, ||v-v_g||-eps_v)`。
-- 由于当前离散动力学在步末裁剪速度、但位置更新使用步前速度和恒加速度公式，位置时间下界使用
-  `d_p / (vmax + 0.5*a_bar*dt)`；速度时间下界使用 `d_v/a_bar`，其中
-  `a_bar=min(primitive_library.amax, dynamics.amax)`，无独立动力学上界时使用固定原语上界。
+- 当前离散动力学在步末裁剪速度、但位置更新使用步前速度和恒加速度公式；合法速度状态的
+  `v_eff=vmax+0.5*a_bar*dt`，`a_eff=a_bar`，其中 `a_bar=min(primitive_library.amax, dynamics.amax)`，无独立动力学上界时使用固定原语上界。
+- 由于真实搜索接口允许超限初始速度，R0-1R 将位置分母扩展为
+  `max(vmax, ||v||)+0.5*a_bar*dt`，并在速度超限时覆盖首步裁剪跃迁；合法可达状态上的公式不变。
 - 当前任务映射为 `primitive_steps=2`、`dt=0.5`、固定 5 原语、边代价 `1.0 s`、精确离散时间键、位置/速度分辨率 `0.125/0.25`；代码 `max_time_steps` 作为任务 `H_plan`，`max_expansions` 保持资源预算。
-- 独立有限图 oracle 覆盖 16 个场景、5186 个状态，其中 69 个有限真实剩余代价状态、5117 个有限时域内不可行状态；过估计反例数为 0，最大过估计为 `0.0`，容差 `1e-9`。
-- R0-1 专用测试 `8 passed`；Motion-Primitive A* / T108 回归 `26 passed`；完整测试 `519 passed, 7 skipped`；Python 编译检查通过。
+- 原 R0-1 Oracle 为 16 个场景、5186 个状态、69 个有限代价状态；R0-1R 扩展 Oracle 为 13 个配置、128014 个检查状态、857 个有限代价状态，其中 780 个有限非目标状态、77 个目标状态、127157 个不可行状态。十个分层均不少于 20 个，最小为 `velocity_only=28`。
+- 单步解析/枚举审计得到 `v_eff=1.75` 与最大位置变化率 `1.75`，`a_eff=1.0` 与最大速度变化率 `1.0`；过估计反例 0，最大过估计 `0.0`，最小 slack `0.0`，容差 `1e-9`。
+- R0-1/R0-1R 定向测试 `14 passed`；Motion-Primitive A* / T108 回归 `26 passed`；完整测试 `525 passed, 7 skipped`；Python 编译检查通过。
 - 证据目录：`artifacts/r0_1_anchor_admissibility/`。本结论不扩展到 13 原语、变时长边、非时间代价、其他动力学或完整 FOCAL/CBS 次优性。
-- 本任务独立提交信息：`R0-1 fix and verify admissible anchor heuristic`；最终提交哈希以 Git HEAD 为准。
+- R0-1 原提交：`cc387f8dd551ae503721b9128e0998e7500243fa`；R0-1R 独立提交信息：`R0-1R strengthen anchor admissibility evidence`；最终提交哈希以 Git HEAD 为准。
 
 ## T205 APG 正式训练（BLOCKED_MODEL_QUALITY，未完成）
 

@@ -1,0 +1,16 @@
+{
+  "finite_cost_states": 857,
+  "finite_non_goal_states": 780,
+  "coverage_by_stratum": {
+    "position_only": 188,
+    "velocity_only": 28,
+    "both_active": 564,
+    "nonzero_goal_velocity": 242,
+    "near_position_tolerance_boundary": 190,
+    "near_velocity_tolerance_boundary": 503,
+    "near_speed_limit": 80,
+    "opposite_velocity_direction": 156,
+    "requires_accelerate_then_decelerate": 454,
+    "near_horizon_but_feasible": 148
+  }
+}

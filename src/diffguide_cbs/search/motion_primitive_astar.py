@@ -223,13 +223,26 @@ class MotionPrimitiveAStar:
         acceleration_bound = self.primitive_library.amax
         if self.dynamics.amax is not None:
             acceleration_bound = min(acceleration_bound, self.dynamics.amax)
+        current_speed = math.hypot(state.vx, state.vy)
+        if self.dynamics.vmax is None:
+            velocity_change_bound = acceleration_bound
+        elif current_speed <= self.dynamics.vmax:
+            velocity_change_bound = acceleration_bound
+        else:
+            velocity_change_bound = max(
+                acceleration_bound,
+                (current_speed + self.dynamics.vmax) / self.dynamics.dt,
+            )
         position_time = (
             0.0
             if self.dynamics.vmax is None
             else position_residual
-            / (self.dynamics.vmax + 0.5 * acceleration_bound * self.dynamics.dt)
+            / (
+                max(self.dynamics.vmax, current_speed)
+                + 0.5 * acceleration_bound * self.dynamics.dt
+            )
         )
-        velocity_time = velocity_residual / acceleration_bound
+        velocity_time = velocity_residual / velocity_change_bound
         return max(position_time, velocity_time)
 
     @staticmethod

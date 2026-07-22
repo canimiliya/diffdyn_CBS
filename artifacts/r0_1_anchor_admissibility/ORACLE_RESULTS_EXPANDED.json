@@ -1,0 +1,689 @@
+{
+  "commit": "cc387f8dd551ae503721b9128e0998e7500243fa",
+  "config_hash": "d33e5a5eb95ddd33492bf11111d17dd0bbdecdff4007265f31a5f463626a89d2",
+  "primitive_count": 5,
+  "checked_states": 128014,
+  "finite_cost_states": 857,
+  "finite_non_goal_states": 780,
+  "infeasible_states": 127157,
+  "goal_states": 77,
+  "violations": 0,
+  "max_overestimate": 0.0,
+  "min_slack": 0.0,
+  "worst_case_state": {
+    "scenario": "open_positive_stationary_h16",
+    "state_key": [
+      28,
+      16,
+      0,
+      0,
+      6
+    ],
+    "state": {
+      "px": 3.5,
+      "py": 2.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "t": 6
+    },
+    "h": 0.0,
+    "j_star": 0.0,
+    "slack": 0.0
+  },
+  "coverage_by_stratum": {
+    "position_only": 188,
+    "velocity_only": 28,
+    "both_active": 564,
+    "nonzero_goal_velocity": 242,
+    "near_position_tolerance_boundary": 190,
+    "near_velocity_tolerance_boundary": 503,
+    "near_speed_limit": 80,
+    "opposite_velocity_direction": 156,
+    "requires_accelerate_then_decelerate": 454,
+    "near_horizon_but_feasible": 148
+  },
+  "tolerance": 1e-09,
+  "scenarios": [
+    {
+      "name": "open_positive_stationary_h16",
+      "checked_states": 18548,
+      "finite_cost_states": 143,
+      "finite_non_goal_states": 137,
+      "infeasible_states": 18405,
+      "goal_states": 6,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_positive_stationary_h16",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 37,
+        "velocity_only": 0,
+        "both_active": 100,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 27,
+        "near_velocity_tolerance_boundary": 84,
+        "near_speed_limit": 16,
+        "opposite_velocity_direction": 32,
+        "requires_accelerate_then_decelerate": 137,
+        "near_horizon_but_feasible": 18
+      },
+      "failures": []
+    },
+    {
+      "name": "open_negative_stationary_h16",
+      "checked_states": 14885,
+      "finite_cost_states": 143,
+      "finite_non_goal_states": 137,
+      "infeasible_states": 14742,
+      "goal_states": 6,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_negative_stationary_h16",
+        "state_key": [
+          12,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 1.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 37,
+        "velocity_only": 0,
+        "both_active": 100,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 27,
+        "near_velocity_tolerance_boundary": 100,
+        "near_speed_limit": 16,
+        "opposite_velocity_direction": 32,
+        "requires_accelerate_then_decelerate": 137,
+        "near_horizon_but_feasible": 17
+      },
+      "failures": []
+    },
+    {
+      "name": "open_diagonal_stationary_h16",
+      "checked_states": 20044,
+      "finite_cost_states": 157,
+      "finite_non_goal_states": 152,
+      "infeasible_states": 19887,
+      "goal_states": 5,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_diagonal_stationary_h16",
+        "state_key": [
+          28,
+          28,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 3.5,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 36,
+        "velocity_only": 0,
+        "both_active": 116,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 23,
+        "near_velocity_tolerance_boundary": 116,
+        "near_speed_limit": 30,
+        "opposite_velocity_direction": 22,
+        "requires_accelerate_then_decelerate": 152,
+        "near_horizon_but_feasible": 22
+      },
+      "failures": []
+    },
+    {
+      "name": "nonzero_goal_velocity_h16",
+      "checked_states": 18548,
+      "finite_cost_states": 92,
+      "finite_non_goal_states": 84,
+      "infeasible_states": 18456,
+      "goal_states": 8,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "nonzero_goal_velocity_h16",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 7,
+        "velocity_only": 4,
+        "both_active": 73,
+        "nonzero_goal_velocity": 84,
+        "near_position_tolerance_boundary": 28,
+        "near_velocity_tolerance_boundary": 62,
+        "near_speed_limit": 2,
+        "opposite_velocity_direction": 25,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 10
+      },
+      "failures": []
+    },
+    {
+      "name": "near_speed_limit_h12",
+      "checked_states": 29489,
+      "finite_cost_states": 47,
+      "finite_non_goal_states": 41,
+      "infeasible_states": 29442,
+      "goal_states": 6,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_speed_limit_h12",
+        "state_key": [
+          30,
+          16,
+          6,
+          0,
+          2
+        ],
+        "state": {
+          "px": 3.7,
+          "py": 2.0,
+          "vx": 1.5,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 6,
+        "velocity_only": 3,
+        "both_active": 32,
+        "nonzero_goal_velocity": 41,
+        "near_position_tolerance_boundary": 10,
+        "near_velocity_tolerance_boundary": 18,
+        "near_speed_limit": 10,
+        "opposite_velocity_direction": 15,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 11
+      },
+      "failures": []
+    },
+    {
+      "name": "opposite_velocity_h12",
+      "checked_states": 1465,
+      "finite_cost_states": 0,
+      "finite_non_goal_states": 0,
+      "infeasible_states": 1465,
+      "goal_states": 0,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": null,
+      "coverage_by_stratum": {
+        "position_only": 0,
+        "velocity_only": 0,
+        "both_active": 0,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 0,
+        "near_velocity_tolerance_boundary": 0,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 0,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 0
+      },
+      "failures": []
+    },
+    {
+      "name": "near_position_tolerance_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 25,
+      "finite_non_goal_states": 21,
+      "infeasible_states": 3029,
+      "goal_states": 4,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_position_tolerance_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 9,
+        "velocity_only": 0,
+        "both_active": 12,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 10,
+        "near_velocity_tolerance_boundary": 12,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 2,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 6
+      },
+      "failures": []
+    },
+    {
+      "name": "near_velocity_tolerance_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 25,
+      "finite_non_goal_states": 21,
+      "infeasible_states": 3029,
+      "goal_states": 4,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_velocity_tolerance_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 9,
+        "velocity_only": 0,
+        "both_active": 12,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 6,
+        "near_velocity_tolerance_boundary": 12,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 2,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 6
+      },
+      "failures": []
+    },
+    {
+      "name": "velocity_only_goal_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 37,
+      "finite_non_goal_states": 31,
+      "infeasible_states": 3017,
+      "goal_states": 6,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_h12",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 3,
+        "velocity_only": 10,
+        "both_active": 18,
+        "nonzero_goal_velocity": 31,
+        "near_position_tolerance_boundary": 18,
+        "near_velocity_tolerance_boundary": 15,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 7,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 8
+      },
+      "failures": []
+    },
+    {
+      "name": "velocity_only_goal_alt_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 50,
+      "finite_non_goal_states": 39,
+      "infeasible_states": 3004,
+      "goal_states": 11,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_alt_h12",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 3,
+        "velocity_only": 7,
+        "both_active": 29,
+        "nonzero_goal_velocity": 39,
+        "near_position_tolerance_boundary": 16,
+        "near_velocity_tolerance_boundary": 20,
+        "near_speed_limit": 1,
+        "opposite_velocity_direction": 8,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 13
+      },
+      "failures": []
+    },
+    {
+      "name": "velocity_only_goal_far_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 56,
+      "finite_non_goal_states": 47,
+      "infeasible_states": 2998,
+      "goal_states": 9,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_far_h12",
+        "state_key": [
+          24,
+          16,
+          4,
+          0,
+          4
+        ],
+        "state": {
+          "px": 3.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 4
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 11,
+        "velocity_only": 4,
+        "both_active": 32,
+        "nonzero_goal_velocity": 47,
+        "near_position_tolerance_boundary": 8,
+        "near_velocity_tolerance_boundary": 24,
+        "near_speed_limit": 5,
+        "opposite_velocity_direction": 8,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 17
+      },
+      "failures": []
+    },
+    {
+      "name": "static_obstacle_h12",
+      "checked_states": 1706,
+      "finite_cost_states": 15,
+      "finite_non_goal_states": 13,
+      "infeasible_states": 1691,
+      "goal_states": 2,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "static_obstacle_h12",
+        "state_key": [
+          44,
+          8,
+          0,
+          0,
+          10
+        ],
+        "state": {
+          "px": 5.5,
+          "py": 1.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 10
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 5,
+        "velocity_only": 0,
+        "both_active": 8,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 2,
+        "near_velocity_tolerance_boundary": 8,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 0,
+        "requires_accelerate_then_decelerate": 13,
+        "near_horizon_but_feasible": 4
+      },
+      "failures": []
+    },
+    {
+      "name": "space_time_waiting_h12",
+      "checked_states": 2141,
+      "finite_cost_states": 18,
+      "finite_non_goal_states": 15,
+      "infeasible_states": 2123,
+      "goal_states": 3,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "space_time_waiting_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 7,
+        "velocity_only": 0,
+        "both_active": 8,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 3,
+        "near_velocity_tolerance_boundary": 8,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 1,
+        "requires_accelerate_then_decelerate": 15,
+        "near_horizon_but_feasible": 4
+      },
+      "failures": []
+    },
+    {
+      "name": "near_horizon_h12",
+      "checked_states": 3054,
+      "finite_cost_states": 25,
+      "finite_non_goal_states": 21,
+      "infeasible_states": 3029,
+      "goal_states": 4,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_horizon_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 9,
+        "velocity_only": 0,
+        "both_active": 12,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 6,
+        "near_velocity_tolerance_boundary": 12,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 2,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 6
+      },
+      "failures": []
+    },
+    {
+      "name": "open_diagonal_alt_h12",
+      "checked_states": 2864,
+      "finite_cost_states": 24,
+      "finite_non_goal_states": 21,
+      "infeasible_states": 2840,
+      "goal_states": 3,
+      "violations": 0,
+      "max_overestimate": 0.0,
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_diagonal_alt_h12",
+        "state_key": [
+          28,
+          28,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 3.5,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      },
+      "coverage_by_stratum": {
+        "position_only": 9,
+        "velocity_only": 0,
+        "both_active": 12,
+        "nonzero_goal_velocity": 0,
+        "near_position_tolerance_boundary": 6,
+        "near_velocity_tolerance_boundary": 12,
+        "near_speed_limit": 0,
+        "opposite_velocity_direction": 0,
+        "requires_accelerate_then_decelerate": 0,
+        "near_horizon_but_feasible": 6
+      },
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "min_slack": 0.0,
+  "worst_case_state": {
+    "scenario": "open_positive_stationary_h16",
+    "state_key": [
+      28,
+      16,
+      0,
+      0,
+      6
+    ],
+    "state": {
+      "px": 3.5,
+      "py": 2.0,
+      "vx": 0.0,
+      "vy": 0.0,
+      "t": 6
+    },
+    "h": 0.0,
+    "j_star": 0.0,
+    "slack": 0.0
+  },
+  "per_config": [
+    {
+      "name": "open_positive_stationary_h16",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_positive_stationary_h16",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "open_negative_stationary_h16",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_negative_stationary_h16",
+        "state_key": [
+          12,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 1.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "open_diagonal_stationary_h16",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_diagonal_stationary_h16",
+        "state_key": [
+          28,
+          28,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 3.5,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "nonzero_goal_velocity_h16",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "nonzero_goal_velocity_h16",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "near_speed_limit_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_speed_limit_h12",
+        "state_key": [
+          30,
+          16,
+          6,
+          0,
+          2
+        ],
+        "state": {
+          "px": 3.7,
+          "py": 2.0,
+          "vx": 1.5,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "opposite_velocity_h12",
+      "min_slack": 0.0,
+      "worst_case_state": null
+    },
+    {
+      "name": "near_position_tolerance_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_position_tolerance_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "near_velocity_tolerance_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_velocity_tolerance_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "velocity_only_goal_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_h12",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "velocity_only_goal_alt_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_alt_h12",
+        "state_key": [
+          16,
+          16,
+          4,
+          0,
+          2
+        ],
+        "state": {
+          "px": 2.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 2
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "velocity_only_goal_far_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "velocity_only_goal_far_h12",
+        "state_key": [
+          24,
+          16,
+          4,
+          0,
+          4
+        ],
+        "state": {
+          "px": 3.0,
+          "py": 2.0,
+          "vx": 1.0,
+          "vy": 0.0,
+          "t": 4
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "static_obstacle_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "static_obstacle_h12",
+        "state_key": [
+          44,
+          8,
+          0,
+          0,
+          10
+        ],
+        "state": {
+          "px": 5.5,
+          "py": 1.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 10
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "space_time_waiting_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "space_time_waiting_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "near_horizon_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "near_horizon_h12",
+        "state_key": [
+          28,
+          16,
+          0,
+          0,
+          6
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 2.0,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 6
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    },
+    {
+      "name": "open_diagonal_alt_h12",
+      "min_slack": 0.0,
+      "worst_case_state": {
+        "scenario": "open_diagonal_alt_h12",
+        "state_key": [
+          28,
+          28,
+          0,
+          0,
+          8
+        ],
+        "state": {
+          "px": 3.5,
+          "py": 3.5,
+          "vx": 0.0,
+          "vy": 0.0,
+          "t": 8
+        },
+        "h": 0.0,
+        "j_star": 0.0,
+        "slack": 0.0
+      }
+    }
+  ]
+}
