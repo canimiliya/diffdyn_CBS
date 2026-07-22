@@ -4,15 +4,27 @@
 
 当前完整论文项目完成度约为 `27%`。研究方法合同已经冻结，R0 已完成；但核心学习 Idea 尚未完成 MVP 验证。当前策略是优先进行低成本 Idea 可行性验证，只有 V1 和 V2 MVP Gate 通过（或获得明确的 Value-only 降级批准）后，才解锁论文规模工程。
 
-V1-1 已完成，状态为 `PASS_WITH_LIMITATION`；当前唯一下一候选任务：`V1-2：构建最小 continuation 标签数据集`，本轮不执行 V1-2。
+V1-1 已完成，状态为 `PASS`；V1-2 正在完成正式 continuation 数据集的最终审计与证据冻结。
 
 论文规模阶段状态：`BLOCKED_BY_IDEA_MVP`。不得执行 8/16 机器人、双动力学、5 个训练种子、外部完整基线或论文规模训练来替代 MVP 验证。旧 R1-R9、T207 和 T300-T504 内容均为历史记录或后置阶段映射。
 
-## V1-1 status: PASS_WITH_LIMITATION
+## V1-1 status: PASS
 
 V1-1 已实现并验证最小无学习 FOCAL 控制组：Anchor-compatible、FIFO、Random、Geometry、ConstraintRisk。FOCAL membership violations 为 `0`，network calls 为 `0`；冻结 20 个单机器人任务完成 140 次主运行，Random 使用 seeds `11/17/23`，同 seed pop 序列复现通过。全量回归为 `551 passed, 7 skipped`，`compileall` 通过。
 
-证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不生成 continuation 数据，不训练模型，不实现 Value-only、CBS 或 V1-2。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
+证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不训练模型，不实现 Value-only、CBS 或多机器人互补性。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
+
+## V1-2 status: PASS
+
+V1-2 已完成：正式数据集共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛；跨 split 泄漏为 `0`、split 内重复为 `0`、标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。证据目录：`artifacts/v1_2_continuation_dataset/`。
+
+本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。核心学习 Idea 仍未验证，下一步候选为独立 AI 复核，不得未经授权直接进入 V1-3。
+
+V1-2 已实现 Anchor continuation expert、A/B/C/D/E 标签合同、跨 source 的 effective-state cache key、分层 Pilot 及 180/60/120 任务冻结方案。Pilot 使用 20 个 train-only 任务并冻结最小通过预算 `30000` expansions；正式数据正在完成 D/E budget escalation、审计和回归，最终状态待证据闭环后判定。
+
+证据目录：`artifacts/v1_2_continuation_dataset/`。本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。
+
+> 上述 V1-2 旧的过程性段落仅保留历史执行记录；当前权威状态以本节的 `PASS`、`TASKS.md` 和 `artifacts/v1_2_continuation_dataset/` 为准。
 
 ## R0-2 status: PASS (authoritative)
 

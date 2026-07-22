@@ -1,0 +1,3 @@
+branch: main
+HEAD before V1-2: 9bfde8b1ae8723b78bac827ad06c48eb93b20f7f
+user-owned untracked files were present and were not modified or staged.

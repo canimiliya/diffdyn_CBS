@@ -1,0 +1,19 @@
+V1-2 implementation commit: eb020ce
+
+Tracked implementation files:
+- scripts/run_v1_2_continuation_dataset.py
+- src/diffguide_cbs/continuation/__init__.py
+- src/diffguide_cbs/continuation/core.py
+- src/diffguide_cbs/search/motion_primitive_astar.py
+- tests/test_v1_2_continuation_contract.py
+- tests/test_v1_2_dataset_artifacts.py
+
+Evidence files:
+- artifacts/v1_2_continuation_dataset/dataset/*.jsonl
+- artifacts/v1_2_continuation_dataset/audit/*
+- artifacts/v1_2_continuation_dataset/pilot/*
+- artifacts/v1_2_continuation_dataset/*_CONTRACT.md
+- artifacts/v1_2_continuation_dataset/TEST_SUMMARY.md
+- artifacts/v1_2_continuation_dataset/REGRESSION_SUMMARY.md
+
+The six pre-existing user-owned untracked files remain unstaged and untouched.

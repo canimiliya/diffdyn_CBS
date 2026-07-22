@@ -1,0 +1,8 @@
+{
+  "dataset_sha256": "44ff77d68f94c902946bde995f5cca4b89ef21c700e9f3e983b6e58a0d5275f9",
+  "files": {
+    "test.jsonl": "974c4ccaf67c9c2a40f4687a49771ce6c226dc0bef98e4f7de1b80b9409d5d45",
+    "train.jsonl": "6ee3423ecc4e8d1815a2159b578ef34a2382fead6bd15f5f11563a9757bc3b3e",
+    "validation.jsonl": "52c065f01b7daa2749e755cef540b29ecb89f20c51b99a716ae9974b04d07739"
+  }
+}

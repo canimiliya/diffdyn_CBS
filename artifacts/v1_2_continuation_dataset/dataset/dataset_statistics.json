@@ -1,0 +1,21 @@
+{
+  "label_counts": {
+    "A": 2484,
+    "D": 522,
+    "E": 216
+  },
+  "sample_counts": {
+    "test": 1074,
+    "train": 1611,
+    "validation": 537
+  },
+  "source_methods": {
+    "Anchor": 648,
+    "FOCAL-ConstraintRisk": 630,
+    "FOCAL-FIFO": 648,
+    "FOCAL-Geometry": 648,
+    "FOCAL-Random": 648
+  },
+  "total_samples": 3222,
+  "unique_effective_states": 3222
+}

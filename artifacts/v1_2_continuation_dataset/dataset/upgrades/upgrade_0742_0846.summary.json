@@ -1,0 +1,15 @@
+{
+  "base_budget": 3000,
+  "cache_entries": 104,
+  "cache_hits": 0,
+  "labels_after": {
+    "A": 33,
+    "D": 71
+  },
+  "labels_before": {
+    "D": 104
+  },
+  "mode": "budget_escalation",
+  "upgrade_budget": 30000,
+  "upgraded_rows": 104
+}

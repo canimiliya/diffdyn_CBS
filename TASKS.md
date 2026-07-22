@@ -85,12 +85,18 @@ R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resourc
 
 - R0 总体：`PASS`；R0-1、R0-1R、R0-2 均保持 `PASS`。
 - 论文规模任务：`BLOCKED_BY_IDEA_MVP`，须等待 V1/V2 MVP Gate；不得从 R0 直接进入论文规模工程。
-- V1-1：`PASS_WITH_LIMITATION`；正确性、复现、参考实现、四个控制组和回归证据已完成。
-- 当前唯一下一候选任务：`V1-2：构建最小 continuation 标签数据集`；本轮不执行 V1-2。
+- V1-1：`PASS`；正确性、复现、参考实现、四个控制组和回归证据已完成。
+- V1-2：`PASS`；continuation 标签合同、Anchor expert、分层 Pilot、正式数据集、升级预算和审计证据均已冻结。
 - 旧 R1-R9、T207 和 T300-T504 只作为历史任务或阶段映射保留，当前没有其他待执行任务。
 
-## V1-1 status: PASS_WITH_LIMITATION
+## V1-1 status: PASS
 
 V1-1 已实现 Anchor-compatible FOCAL、FOCAL-FIFO、FOCAL-Random、FOCAL-Geometry 和 FOCAL-ConstraintRisk。FOCAL membership violations 为 `0`，network calls 为 `0`；20 个冻结冒烟任务共 140 次主运行，Random 使用 3 个种子；全量回归为 `551 passed, 7 skipped`。
 
-限制：本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，不实现 continuation、CBS 或多机器人互补性，也不执行 V1-2。
+本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，也不实现 CBS 或多机器人互补性。
+
+## V1-2 status: PASS
+
+V1-2 已实现 Anchor continuation expert、A/B/C/D/E 标签合同、跨 source 的 effective-state cache key、分层 Pilot 及 180/60/120 任务冻结方案。Pilot 使用 20 个 train-only 任务并冻结最小通过预算 `30000` expansions；正式数据共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛。跨 split 泄漏为 `0`，split 内重复为 `0`，标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。
+
+证据目录：`artifacts/v1_2_continuation_dataset/`。本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。当前核心学习 Idea 仍未验证，下一步候选为独立 AI 复核，不得未经授权直接进入 V1-3。

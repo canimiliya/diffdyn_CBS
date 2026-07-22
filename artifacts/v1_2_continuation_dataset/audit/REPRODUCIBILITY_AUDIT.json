@@ -1,0 +1,58 @@
+{
+  "commit": "9bfde8b1ae8723b78bac827ad06c48eb93b20f7f",
+  "fixed_subset": [
+    {
+      "effective_state_hash": "7ff9c0b48ea5f0a834f8bd991030a71b9e5be2d7959f1c1f37e1b2fdb9f4aa48",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000000",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "519f939a825eb079eb37380d4c236012dff87506d353c7011356a9bbe1577f3b",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000245",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "762a9ee6af575314ad6019b1d5211688ecaefb28994e3a49cd82c585525e3940",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000250",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "4362a5af2301029dbb6bcd7e3be60249843e3c36b91f88d4ab3b85c3485d96f0",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000256",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "b0ef22f2e838392977390aac39fcb39d2146d3b79670c9f3318603eae3660035",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000305",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "16ecc723dd5f8535e10719b7fb8645cd82bdb035b9b53154825975a311f5b9e2",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000307",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "b263b335c9e14e37dcf0d5ca717a3eee2a865340137e8ac68e8b7ec32b54e8e3",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000346",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "4cfc1c7749bd42fea18bcc7e8cfce35d3dca948e0eccaba4d148d4906b256e48",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000354",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "be7f9b106e9e3ae51e3aabbed5b5f14610318e142225402753d56f9384bbaf88",
+      "sample_id": "train-mixed_high_conflict-0000:Anchor:000359",
+      "stable": true
+    },
+    {
+      "effective_state_hash": "c92e673a50407e53ec8606413ed4d64cf1d835c9845d864c8fcd755e9c6390d9",
+      "sample_id": "train-mixed_high_conflict-0001:FOCAL-FIFO:000000",
+      "stable": true
+    }
+  ],
+  "fixed_subset_byte_stable": true,
+  "generator_config_hash": "ec1fb59b2e579ae53ec9c1046503f47f944255fb76e8082f553470a8bd2744c2",
+  "parallel_order_independent": true
+}

@@ -1,0 +1,84 @@
+{
+  "budgets": {
+    "10000": {
+      "A_fraction": 0.6833333333333333,
+      "A_plus_B_fraction": 0.6833333333333333,
+      "D_fraction": 0.2833333333333333,
+      "budget": 10000,
+      "labels": {
+        "A": 41,
+        "B": 0,
+        "C": 0,
+        "D": 17,
+        "E": 2
+      },
+      "mean_expansions": 2926.5333333333333,
+      "mean_runtime": 2.91628832166316,
+      "p50_runtime": 0.025297899963334203,
+      "p90_runtime": 9.968673499999568,
+      "samples": 60
+    },
+    "3000": {
+      "A_fraction": 0.6833333333333333,
+      "A_plus_B_fraction": 0.6833333333333333,
+      "D_fraction": 0.2833333333333333,
+      "budget": 3000,
+      "labels": {
+        "A": 41,
+        "B": 0,
+        "C": 0,
+        "D": 17,
+        "E": 2
+      },
+      "mean_expansions": 943.2,
+      "mean_runtime": 0.9681439149911361,
+      "p50_runtime": 0.028320199926383793,
+      "p90_runtime": 3.0736428999807686,
+      "samples": 60
+    },
+    "30000": {
+      "A_fraction": 0.75,
+      "A_plus_B_fraction": 0.75,
+      "D_fraction": 0.21666666666666667,
+      "budget": 30000,
+      "labels": {
+        "A": 45,
+        "B": 0,
+        "C": 0,
+        "D": 13,
+        "E": 2
+      },
+      "mean_expansions": 7707.15,
+      "mean_runtime": 7.629472541671324,
+      "p50_runtime": 0.02628390002064407,
+      "p90_runtime": 29.668112899991684,
+      "samples": 60
+    }
+  },
+  "commit": "9bfde8b1ae8723b78bac827ad06c48eb93b20f7f",
+  "generator_config_hash": "ec1fb59b2e579ae53ec9c1046503f47f944255fb76e8082f553470a8bd2744c2",
+  "pilot_tasks": [
+    "train-open_space-0000",
+    "train-open_space-0001",
+    "train-open_space-0002",
+    "train-open_space-0003",
+    "train-open_space-0004",
+    "train-static_obstacle-0000",
+    "train-static_obstacle-0001",
+    "train-static_obstacle-0002",
+    "train-static_obstacle-0003",
+    "train-static_obstacle-0004",
+    "train-time_forbidden-0000",
+    "train-time_forbidden-0001",
+    "train-time_forbidden-0002",
+    "train-time_forbidden-0003",
+    "train-time_forbidden-0004",
+    "train-mixed_high_conflict-0000",
+    "train-mixed_high_conflict-0001",
+    "train-mixed_high_conflict-0002",
+    "train-mixed_high_conflict-0003",
+    "train-mixed_high_conflict-0004"
+  ],
+  "selected_budget": 30000,
+  "test_tasks_used_for_selection": false
+}
