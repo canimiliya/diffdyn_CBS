@@ -1,1 +1,4 @@
-Generated after the R0-2 implementation and final verification. The final Git diff/stat and HEAD are recorded by the closing audit command and the R0-2 commit.
+R0-2 implementation commit: c90ab9b82708ccdd3c5d76d2f2d1724b4551526d
+Commit message: R0-2 freeze search graph and state management contract
+Committed scope: 30 files, 1235 insertions, 36 deletions.
+Final verification: git diff --check passed; full pytest 532 passed, 7 skipped; compileall passed.
