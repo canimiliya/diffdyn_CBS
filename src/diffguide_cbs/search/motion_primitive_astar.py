@@ -180,6 +180,15 @@ class MotionPrimitiveAStarResult:
     pop_sequence: tuple[int, ...] = ()
     focal_trace: tuple[dict[str, object], ...] = ()
     expanded_nodes: tuple[dict[str, object], ...] = ()
+    incumbent_trajectory: Trajectory | None = None
+    open_lower_bound: float | None = None
+    proof_open_lower_bound: float | None = None
+    goal_popped: bool = False
+    optimality_proven: bool = False
+    open_exhausted: bool = False
+    infeasibility_proven: bool = False
+    expansion_budget_censored: bool = False
+    wall_clock_censored: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.success, bool):
@@ -569,6 +578,15 @@ class MotionPrimitiveAStar:
         pop_sequence: tuple[int, ...] = (),
         focal_trace: tuple[dict[str, object], ...] = (),
         expanded_nodes: tuple[dict[str, object], ...] = (),
+        incumbent_trajectory: Trajectory | None = None,
+        open_lower_bound: float | None = None,
+        proof_open_lower_bound: float | None = None,
+        goal_popped: bool = False,
+        optimality_proven: bool = False,
+        open_exhausted: bool = False,
+        infeasibility_proven: bool = False,
+        expansion_budget_censored: bool = False,
+        wall_clock_censored: bool = False,
     ) -> MotionPrimitiveAStarResult:
         return MotionPrimitiveAStarResult(
             success=success,
@@ -606,6 +624,15 @@ class MotionPrimitiveAStar:
             pop_sequence=pop_sequence,
             focal_trace=focal_trace,
             expanded_nodes=expanded_nodes,
+            incumbent_trajectory=incumbent_trajectory,
+            open_lower_bound=open_lower_bound,
+            proof_open_lower_bound=proof_open_lower_bound,
+            goal_popped=goal_popped,
+            optimality_proven=optimality_proven,
+            open_exhausted=open_exhausted,
+            infeasibility_proven=infeasibility_proven,
+            expansion_budget_censored=expansion_budget_censored,
+            wall_clock_censored=wall_clock_censored,
         )
 
     def plan(
@@ -646,6 +673,10 @@ class MotionPrimitiveAStar:
         pop_sequence: list[int] = []
         focal_trace: list[dict[str, object]] = []
         expanded_nodes: list[dict[str, object]] = []
+        nodes: dict[int, _SearchNode] = {}
+        open_node_ids: set[int] = set()
+        incumbent_trajectory: Trajectory | None = None
+        proof_open_lower_bound: float | None = None
         labels = BestLabelStore(self._epsilon_g, strict_cost_invariant=True)
 
         def finish(
@@ -653,7 +684,31 @@ class MotionPrimitiveAStar:
             success: bool,
             trajectory: Trajectory | None,
             termination_reason: str,
+            goal_popped: bool = False,
+            optimality_proven: bool = False,
+            open_exhausted: bool = False,
+            infeasibility_proven: bool = False,
+            expansion_budget_censored: bool = False,
+            wall_clock_censored: bool = False,
+            proof_open_lower_bound: float | None = None,
         ) -> MotionPrimitiveAStarResult:
+            open_lower_bound = None
+            if nodes and open_node_ids:
+                values: list[float] = []
+                for candidate_id in open_node_ids:
+                    candidate_node = nodes[candidate_id]
+                    candidate_key = self._key(candidate_node.state)
+                    if candidate_key in labels.closed or not labels.is_current(
+                        candidate_key,
+                        BestLabel(
+                            candidate_node.g,
+                            candidate_node.conflict_path,
+                            candidate_node.generation,
+                        ),
+                    ):
+                        continue
+                    values.append(candidate_node.g + candidate_node.h)
+                open_lower_bound = min(values) if values else None
             return self._result(
                 success=success,
                 trajectory=trajectory,
@@ -684,6 +739,15 @@ class MotionPrimitiveAStar:
                 pop_sequence=tuple(pop_sequence),
                 focal_trace=tuple(focal_trace),
                 expanded_nodes=tuple(expanded_nodes),
+                incumbent_trajectory=incumbent_trajectory,
+                open_lower_bound=open_lower_bound,
+                proof_open_lower_bound=proof_open_lower_bound,
+                goal_popped=goal_popped,
+                optimality_proven=optimality_proven,
+                open_exhausted=open_exhausted,
+                infeasibility_proven=infeasibility_proven,
+                expansion_budget_censored=expansion_budget_censored,
+                wall_clock_censored=wall_clock_censored,
             )
 
         collision_checks += 1
@@ -759,7 +823,11 @@ class MotionPrimitiveAStar:
                 for stale_id in stale_ids:
                     open_node_ids.discard(stale_id)
                 if not candidates:
-                    return finish(success=False, trajectory=None, termination_reason="open_exhausted")
+                    return finish(
+                        success=False, trajectory=None,
+                        termination_reason="open_exhausted",
+                        open_exhausted=True, infeasibility_proven=True,
+                    )
                 snapshot = build_focal(candidates, weight=self.config.focal_weight)
                 focal_rebuilds += 1
                 focal_open_sizes.append(len(snapshot.valid_open))
@@ -838,16 +906,30 @@ class MotionPrimitiveAStar:
                     candidate, goal, frozen_constraints, radius, safety_margin
                 ):
                     reason = "start_already_at_goal" if node.parent_id is None else "goal_reached"
-                    return finish(success=True, trajectory=candidate, termination_reason=reason)
+                    return finish(
+                        success=True, trajectory=candidate, termination_reason=reason,
+                        goal_popped=True, optimality_proven=(
+                            self.config.search_mode is SearchMode.ANCHOR
+                            and self.config.heuristic_weight == 1.0
+                        ), proof_open_lower_bound=node.g + node.h,
+                    )
 
             if (
                 self.config.wall_clock_timeout is not None
                 and time.perf_counter() - started_at >= self.config.wall_clock_timeout
             ):
-                return finish(success=False, trajectory=None, termination_reason="CENSORED_WALL_CLOCK")
+                return finish(
+                    success=False, trajectory=None,
+                    termination_reason="CENSORED_WALL_CLOCK",
+                    wall_clock_censored=True,
+                )
 
             if expansions >= self.config.max_expansions:
-                return finish(success=False, trajectory=None, termination_reason="CENSORED_MAX_EXPANSIONS")
+                return finish(
+                    success=False, trajectory=None,
+                    termination_reason="CENSORED_MAX_EXPANSIONS",
+                    expansion_budget_censored=True,
+                )
 
             initial = torch.tensor(
                 [[node.state.px, node.state.py, node.state.vx, node.state.vy]],
@@ -921,6 +1003,17 @@ class MotionPrimitiveAStar:
                     0, next_node_id,
                 )
                 nodes[next_node_id] = child_node
+                if self._goal_reached(child, goal):
+                    candidate = self._reconstruct(child_node, nodes)
+                    collision_checks += 1
+                    hard_constraint_checks += 1
+                    if self._final_valid(
+                        candidate, goal, frozen_constraints, radius, safety_margin
+                    ) and (
+                        incumbent_trajectory is None
+                        or candidate.cost < incumbent_trajectory.cost
+                    ):
+                        incumbent_trajectory = candidate
                 open_node_ids.add(next_node_id)
                 heapq.heappush(
                     open_heap,
@@ -933,7 +1026,14 @@ class MotionPrimitiveAStar:
                 accepted += 1
 
             if timeout_hit:
-                return finish(success=False, trajectory=None, termination_reason="CENSORED_WALL_CLOCK")
+                return finish(
+                    success=False, trajectory=None,
+                    termination_reason="CENSORED_WALL_CLOCK",
+                    wall_clock_censored=True,
+                )
 
         reason = "time_horizon_exhausted" if pruned_time and accepted == 0 else "open_exhausted"
-        return finish(success=False, trajectory=None, termination_reason=reason)
+        return finish(
+            success=False, trajectory=None, termination_reason=reason,
+            open_exhausted=True, infeasibility_proven=True,
+        )

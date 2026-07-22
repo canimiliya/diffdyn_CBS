@@ -29,6 +29,18 @@ class ContinuationLabel(str, Enum):
     E = "E"
 
 
+class TerminationReason(str, Enum):
+    OPTIMAL_PROVEN = "OPTIMAL_PROVEN"
+    INFEASIBLE_PROVEN = "INFEASIBLE_PROVEN"
+    CENSORED_MAX_EXPANSIONS = "CENSORED_MAX_EXPANSIONS"
+    CENSORED_WALL_CLOCK = "CENSORED_WALL_CLOCK"
+    FAILED_INVALID_CONFIG = "FAILED_INVALID_CONFIG"
+    FAILED_INTERNAL_ERROR = "FAILED_INTERNAL_ERROR"
+
+
+LABEL_CONTRACT_VERSION = "continuation-label-v2"
+
+
 def _positive_int(value: int, name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 1:
         raise ValueError(f"{name} must be a positive integer")
@@ -116,13 +128,17 @@ def classify_continuation_result(
     incumbent: float | None = None,
     lower_bound: float | None = None,
 ) -> ContinuationLabel:
-    """Classify a result without converting a budget stop into infeasibility."""
+    """Classify only from explicit proof/censoring facts on the search result."""
     if not isinstance(result, MotionPrimitiveAStarResult):
         raise TypeError("result must be a MotionPrimitiveAStarResult")
-    if result.success:
-        if result.solution_cost is None:
-            raise ValueError("successful result must contain a solution cost")
+    if result.optimality_proven:
+        if not result.success or not result.goal_popped or result.solution_cost is None:
+            raise ValueError("optimality proof requires a safely popped goal")
         return ContinuationLabel.A
+    if result.infeasibility_proven:
+        if result.success or not result.open_exhausted or incumbent is not None:
+            raise ValueError("infeasibility proof requires an exhausted OPEN without incumbent")
+        return ContinuationLabel.E
     if incumbent is not None:
         if not math.isfinite(incumbent) or incumbent < 0:
             raise ValueError("incumbent must be finite and non-negative")
@@ -131,9 +147,26 @@ def classify_continuation_result(
                 raise ValueError("lower_bound must satisfy 0 <= lower_bound <= incumbent")
             return ContinuationLabel.B
         return ContinuationLabel.C
-    if result.termination_reason.startswith("CENSORED_"):
+    if result.expansion_budget_censored or result.wall_clock_censored:
         return ContinuationLabel.D
-    return ContinuationLabel.E
+    raise ValueError(
+        "unproven continuation result cannot be assigned an A/E label: "
+        f"{result.termination_reason!r}"
+    )
+
+
+def continuation_termination_reason(result: MotionPrimitiveAStarResult) -> TerminationReason:
+    if result.optimality_proven:
+        return TerminationReason.OPTIMAL_PROVEN
+    if result.infeasibility_proven:
+        return TerminationReason.INFEASIBLE_PROVEN
+    if result.expansion_budget_censored:
+        return TerminationReason.CENSORED_MAX_EXPANSIONS
+    if result.wall_clock_censored:
+        return TerminationReason.CENSORED_WALL_CLOCK
+    if result.termination_reason.startswith("invalid_"):
+        return TerminationReason.FAILED_INVALID_CONFIG
+    return TerminationReason.FAILED_INTERNAL_ERROR
 
 
 class ContinuationExpert:
@@ -195,16 +228,33 @@ class ContinuationExpert:
             radius=radius,
             safety_margin=safety_margin,
         )
-        label = classify_continuation_result(result)
-        lower_bound = result.solution_cost if label is ContinuationLabel.A else None
-        upper_bound = result.solution_cost if label is ContinuationLabel.A else None
+        incumbent = (
+            result.incumbent_trajectory.cost
+            if result.incumbent_trajectory is not None else None
+        )
+        lower_bound = result.open_lower_bound
+        label = classify_continuation_result(
+            result, incumbent=incumbent, lower_bound=lower_bound
+        )
+        termination_reason = continuation_termination_reason(result)
+        if label is ContinuationLabel.A:
+            lower_bound = upper_bound = result.solution_cost
+        elif label is ContinuationLabel.B:
+            upper_bound = incumbent
+        elif label is ContinuationLabel.C:
+            lower_bound = None
+            upper_bound = incumbent
+        else:
+            lower_bound = upper_bound = None
         return {
             "label_class": label.value,
             "J_star": result.solution_cost if label is ContinuationLabel.A else None,
-            "J_expert": result.solution_cost,
+            "J_expert": result.solution_cost if label is ContinuationLabel.A else incumbent,
             "lower_bound": lower_bound,
             "upper_bound": upper_bound,
-            "termination_reason": result.termination_reason,
+            "termination_reason": termination_reason.value,
+            "continuation_open_lower_bound": result.open_lower_bound,
+            "continuation_incumbent_cost": incumbent,
             "continuation_expansions": result.expansions,
             "continuation_runtime": result.planning_time_seconds,
             "continuation_collision_checks": result.collision_checks,
@@ -258,7 +308,7 @@ def make_continuation_sample(
         primitive_hash=primitive_hash,
         quantization_hash=quantization_hash,
     )
-    sample_id = f"{task_id}:{source_method}:{int(source_node['node_id']):06d}"
+    sample_id = f"{task_id}:{effective_hash}"
     return {
         "sample_id": sample_id,
         "task_id": task_id,
@@ -266,6 +316,8 @@ def make_continuation_sample(
         "effective_state_hash": effective_hash,
         "source_method": source_method,
         "source_run_seed": source_run_seed,
+        "source_methods": [source_method],
+        "source_run_seeds": [] if source_run_seed is None else [source_run_seed],
         "source_node_id": source_node["node_id"],
         "source_parent_id": source_node["parent_id"],
         "source_depth": source_node["source_depth"],
@@ -310,14 +362,18 @@ def make_continuation_sample(
         "continuation_collision_checks": oracle["continuation_collision_checks"],
         "continuation_constraint_checks": oracle["continuation_constraint_checks"],
         "continuation_budget": oracle["continuation_budget"],
+        "continuation_open_lower_bound": oracle.get("continuation_open_lower_bound"),
+        "continuation_incumbent_cost": oracle.get("continuation_incumbent_cost"),
         "oracle_commit": oracle_commit,
         "generator_config_hash": generator_config_hash,
+        "label_contract_version": LABEL_CONTRACT_VERSION,
     }
 
 
 _REQUIRED_FIELDS = {
     "sample_id", "task_id", "task_hash", "effective_state_hash", "source_method",
-    "source_run_seed", "source_node_id", "source_parent_id", "source_depth",
+    "source_run_seed", "source_methods", "source_run_seeds", "source_node_id",
+    "source_parent_id", "source_depth",
     "source_focal_rank", "source_focal_size", "source_open_size", "physical_state",
     "goal_state", "relative_goal", "time_index", "time_seconds", "H_plan", "b_rem",
     "position_tolerance", "velocity_tolerance", "map_hash", "obstacle_hash",
@@ -326,7 +382,9 @@ _REQUIRED_FIELDS = {
     "B", "c_edge", "label_class", "J_star", "J_expert", "lower_bound", "upper_bound",
     "normalized_residual", "termination_reason", "continuation_expansions",
     "continuation_runtime", "continuation_collision_checks", "continuation_constraint_checks",
-    "continuation_budget", "oracle_commit", "generator_config_hash",
+    "continuation_budget", "continuation_open_lower_bound",
+    "continuation_incumbent_cost", "oracle_commit", "generator_config_hash",
+    "label_contract_version",
 }
 
 
@@ -335,6 +393,29 @@ def validate_sample(sample: Mapping[str, object]) -> None:
     if missing:
         raise ValueError(f"sample is missing fields: {sorted(missing)}")
     label = ContinuationLabel(sample["label_class"])
+    if sample["label_contract_version"] != LABEL_CONTRACT_VERSION:
+        raise ValueError("unsupported label contract version")
+    termination = TerminationReason(sample["termination_reason"])
+    if label is ContinuationLabel.A and termination is not TerminationReason.OPTIMAL_PROVEN:
+        raise ValueError("A requires OPTIMAL_PROVEN")
+    if label is ContinuationLabel.E and termination is not TerminationReason.INFEASIBLE_PROVEN:
+        raise ValueError("E requires INFEASIBLE_PROVEN")
+    if label is ContinuationLabel.D and termination not in {
+        TerminationReason.CENSORED_MAX_EXPANSIONS,
+        TerminationReason.CENSORED_WALL_CLOCK,
+    }:
+        raise ValueError("D requires a censored termination reason")
+    if label in {ContinuationLabel.D, ContinuationLabel.E} and any(
+        sample[field] is not None
+        for field in ("J_expert", "lower_bound", "upper_bound")
+    ):
+        raise ValueError(f"{label.value} cannot contain finite bounds or an incumbent")
+    if label is ContinuationLabel.B and any(
+        sample[field] is None for field in ("lower_bound", "upper_bound")
+    ):
+        raise ValueError("B requires both bounds")
+    if label is ContinuationLabel.C and sample["upper_bound"] is None:
+        raise ValueError("C requires an upper bound")
     for field in ("J_star", "lower_bound", "normalized_residual"):
         if label is ContinuationLabel.A and sample[field] is None:
             raise ValueError(f"A label requires {field}")

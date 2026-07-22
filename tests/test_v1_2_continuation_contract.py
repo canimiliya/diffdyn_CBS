@@ -1,5 +1,7 @@
 import math
 
+import pytest
+
 from diffguide_cbs.continuation import (
     ContinuationBudget,
     ContinuationExpert,
@@ -20,15 +22,34 @@ def failed(reason: str) -> MotionPrimitiveAStarResult:
 
 def test_label_classes_do_not_turn_budget_stops_into_infeasible() -> None:
     trajectory = Trajectory([State2D(0, 0, 0, 0, 0)], [], 0.0)
-    success = MotionPrimitiveAStarResult(True, trajectory, 1, 0, 0, 0, 1, 0.0, 0.0, "goal_reached")
+    success = MotionPrimitiveAStarResult(
+        True, trajectory, 1, 0, 0, 0, 1, 0.0, 0.0, "goal_reached",
+        goal_popped=True, optimality_proven=True,
+    )
     assert classify_continuation_result(success) is ContinuationLabel.A
-    assert classify_continuation_result(failed("CENSORED_MAX_EXPANSIONS")) is ContinuationLabel.D
-    assert classify_continuation_result(failed("open_exhausted")) is ContinuationLabel.E
     assert classify_continuation_result(
-        failed("CENSORED_WALL_CLOCK"), incumbent=4.0, lower_bound=3.0
+        MotionPrimitiveAStarResult(
+            False, None, 1, 0, 0, 0, 1, 0.0, None,
+            "CENSORED_MAX_EXPANSIONS", expansion_budget_censored=True,
+        )
+    ) is ContinuationLabel.D
+    assert classify_continuation_result(
+        MotionPrimitiveAStarResult(
+            False, None, 1, 0, 0, 0, 1, 0.0, None,
+            "open_exhausted", open_exhausted=True, infeasibility_proven=True,
+        )
+    ) is ContinuationLabel.E
+    assert classify_continuation_result(
+        MotionPrimitiveAStarResult(
+            False, None, 1, 0, 0, 0, 1, 0.0, None,
+            "CENSORED_WALL_CLOCK", wall_clock_censored=True,
+        ), incumbent=4.0, lower_bound=3.0,
     ) is ContinuationLabel.B
     assert classify_continuation_result(
-        failed("CENSORED_MAX_EXPANSIONS"), incumbent=4.0
+        MotionPrimitiveAStarResult(
+            False, None, 1, 0, 0, 0, 1, 0.0, None,
+            "CENSORED_MAX_EXPANSIONS", expansion_budget_censored=True,
+        ), incumbent=4.0,
     ) is ContinuationLabel.C
 
 
@@ -69,7 +90,7 @@ def test_sample_contract_requires_null_for_non_a_labels() -> None:
     oracle = {
         "label_class": "A", "J_star": 2.0, "J_expert": 2.0,
         "lower_bound": 2.0, "upper_bound": 2.0,
-        "termination_reason": "goal_reached", "continuation_expansions": 1,
+        "termination_reason": "OPTIMAL_PROVEN", "continuation_expansions": 1,
         "continuation_runtime": 0.01, "continuation_collision_checks": 1,
         "continuation_constraint_checks": 1, "continuation_budget": 3000,
     }
@@ -92,5 +113,16 @@ def test_sample_contract_requires_null_for_non_a_labels() -> None:
     )
     validate_sample(sample)
     assert math.isclose(float(sample["b_rem"]), 0.9375)
-    invalid = dict(sample, label_class="D", J_star=None, normalized_residual=None)
+    invalid = dict(
+        sample,
+        label_class="D",
+        J_star=None,
+        J_expert=None,
+        lower_bound=None,
+        upper_bound=None,
+        normalized_residual=None,
+        termination_reason="CENSORED_MAX_EXPANSIONS",
+    )
     validate_sample(invalid)
+    with pytest.raises(ValueError, match="D cannot contain finite"):
+        validate_sample(dict(invalid, upper_bound=2.0))

@@ -22,6 +22,7 @@ from diffguide_cbs.continuation import (
     ContinuationExpert,
     ContinuationLabel,
     effective_state_hash,
+    LABEL_CONTRACT_VERSION,
     make_continuation_sample,
     stable_hash,
     validate_sample,
@@ -273,6 +274,14 @@ def percentile(values: list[float], fraction: float) -> float | None:
     return ordered[index]
 
 
+def percentile_metrics(values: list[float]) -> dict[str, float | None]:
+    return {
+        "p50": percentile(values, .50),
+        "p90": percentile(values, .90),
+        "p99": percentile(values, .99),
+    }
+
+
 def pilot(source_records: dict[str, dict[str, object]], task_map: dict[str, APGTask], map_by_id: dict[str, APGMapSpec], commit: str, generator_hash: str) -> tuple[int, dict[str, object]]:
     train_tasks = [task for task in task_map.values() if task.split is APGTaskSplit.TRAIN]
     pilot_tasks = []
@@ -294,6 +303,14 @@ def pilot(source_records: dict[str, dict[str, object]], task_map: dict[str, APGT
                 records.append(oracle)
         counts = Counter(item["label_class"] for item in records)
         runtimes = [float(item["continuation_runtime"]) for item in records]
+        expansions = [float(item["continuation_expansions"]) for item in records]
+        collision_checks = [float(item["continuation_collision_checks"]) for item in records]
+        constraint_checks = [float(item["continuation_constraint_checks"]) for item in records]
+        interval_widths = [
+            float(item["upper_bound"]) - float(item["lower_bound"])
+            for item in records
+            if item["lower_bound"] is not None and item["upper_bound"] is not None
+        ]
         total = len(records)
         summary = {
             "budget": budget_value, "samples": total,
@@ -303,7 +320,21 @@ def pilot(source_records: dict[str, dict[str, object]], task_map: dict[str, APGT
             "D_fraction": counts["D"] / total if total else 0.0,
             "mean_runtime": statistics.mean(runtimes) if runtimes else None,
             "p50_runtime": percentile(runtimes, .5), "p90_runtime": percentile(runtimes, .9),
-            "mean_expansions": statistics.mean(float(item["continuation_expansions"]) for item in records) if records else None,
+            "p99_runtime": percentile(runtimes, .99),
+            "mean_expansions": statistics.mean(expansions) if expansions else None,
+            "p50_expansions": percentile(expansions, .50),
+            "p90_expansions": percentile(expansions, .90),
+            "p99_expansions": percentile(expansions, .99),
+            "incumbent_hit_rate": sum(item["J_expert"] is not None for item in records) / total if total else 0.0,
+            "valid_interval_fraction": sum(
+                item["lower_bound"] is not None and item["upper_bound"] is not None
+                for item in records
+            ) / total if total else 0.0,
+            "mean_collision_checks": statistics.mean(collision_checks) if collision_checks else None,
+            "mean_constraint_checks": statistics.mean(constraint_checks) if constraint_checks else None,
+            "mean_interval_width": statistics.mean(interval_widths) if interval_widths else None,
+            "cache_hits": 0,
+            "cache_hit_rate": 0.0,
         }
         budget_results[str(budget_value)] = summary
         if selected is None and summary["A_plus_B_fraction"] >= .70 and summary["A_fraction"] >= .25 and summary["D_fraction"] <= .30:
@@ -559,6 +590,7 @@ def main() -> int:
     parser.add_argument("--upgrade-start", type=int)
     parser.add_argument("--upgrade-count", type=int)
     parser.add_argument("--finalize-upgrades", action="store_true")
+    parser.add_argument("--formal-only", action="store_true")
     args = parser.parse_args()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     commit = current_commit()
@@ -570,6 +602,7 @@ def main() -> int:
         "samples_per_task": SAMPLES_PER_TASK, "pilot_task_count": PILOT_TASK_COUNT,
         "pilot_samples_per_task": PILOT_SAMPLES_PER_TASK, "pilot_budgets": PILOT_BUDGETS,
         "primitive_steps": 2, "dt": .5, "edge_cost": 1.0,
+        "label_contract_version": LABEL_CONTRACT_VERSION,
     }
     generator_hash = stable_hash(generator_config)
     write_json(OUTPUT / "GENERATOR_CONFIG.json", generator_config)
@@ -598,6 +631,21 @@ def main() -> int:
             planners[task.task_id] = planner
         write_json(source_path, list(source_records.values()))
     source_map = {task.task_id: task for task in tasks}
+    if args.formal_only:
+        pilot_data = json.loads(
+            (OUTPUT / "pilot" / "PILOT_RESULTS.json").read_text(encoding="utf-8")
+        )
+        selected_budget = int(pilot_data["selected_budget"])
+        rows_by_split, cache_summary = build_dataset(
+            selected, source_records, planners, map_by_id, selected_budget, commit, generator_hash,
+        )
+        write_dataset(
+            rows_by_split, selected, source_records, map_by_id,
+            selected_budget, commit, generator_hash, cache_summary,
+        )
+        audit(rows_by_split, selected, cache_summary, commit, generator_hash)
+        print(f"V1-2R formal dataset completed: {sum(len(rows) for rows in rows_by_split.values())} samples; budget={selected_budget}")
+        return 0
     if args.upgrade_censored or args.finalize_upgrades:
         pilot_data = json.loads((OUTPUT / "pilot" / "PILOT_RESULTS.json").read_text(encoding="utf-8"))
         selected_budget = int(pilot_data["selected_budget"])
