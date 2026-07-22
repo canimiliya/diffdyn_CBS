@@ -81,3 +81,9 @@
 ## R0-2 status: PASS
 
 R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resource budgets, terminal wait, hard constraints, duplicate/stale/CLOSED/reopen, C_path, and scale contracts. FOCAL, CBS, learning, dynamics, and primitive design remain out of scope.
+## PLAN-REV-1 权威执行队列
+
+- R0 总体：`PASS`；R0-1、R0-1R、R0-2 均保持 `PASS`。
+- 论文规模任务：`BLOCKED_BY_IDEA_MVP`，须等待 V1/V2 MVP Gate；不得从 R0 直接进入论文规模工程。
+- 当前唯一下一项可执行任务：`V1-1：实现并验证最小无学习 FOCAL 控制集`。
+- 旧 R1-R9、T207 和 T300-T504 只作为历史任务或阶段映射保留，当前没有其他待执行任务。

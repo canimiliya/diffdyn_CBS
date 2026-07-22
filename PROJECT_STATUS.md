@@ -1,12 +1,24 @@
 # PROJECT_STATUS
 
+## PLAN-REV-1 authoritative status
+
+当前完整论文项目完成度约为 `27%`。研究方法合同已经冻结，R0 已完成；但核心学习 Idea 尚未完成 MVP 验证。当前策略是优先进行低成本 Idea 可行性验证，只有 V1 和 V2 MVP Gate 通过（或获得明确的 Value-only 降级批准）后，才解锁论文规模工程。
+
+当前唯一下一项任务：`V1-1：实现并验证最小无学习 FOCAL 控制集`。
+
+论文规模阶段状态：`BLOCKED_BY_IDEA_MVP`。不得执行 8/16 机器人、双动力学、5 个训练种子、外部完整基线或论文规模训练来替代 MVP 验证。旧 R1-R9、T207 和 T300-T504 内容均为历史记录或后置阶段映射。
+
 ## R0-2 status: PASS (authoritative)
 
-R0-2 has passed the finite search-graph, state-key, fixed-edge-cost, H_plan/resource-budget, terminal-wait, duplicate/stale/reopen, C_path, Oracle, regression, and evidence gates. R1 remains blocked until higher-level review.
+R0-2 has passed the finite search-graph, state-key, fixed-edge-cost, H_plan/resource-budget, terminal-wait, duplicate/stale/reopen, C_path, Oracle, regression, and evidence gates. V1 is now the pending Idea-first stage under PLAN-REV-1.
 
 > **权威状态（2026-07-22）：**研究主线已切换到冻结合同 v1。下方旧 Gate 和“下一项任务”段落均为按时间保留的历史证据；发生冲突时，以本节、`TASKS.md` 和 `docs/07`–`docs/09` 为准。
 
-## 当前 Gate（权威）
+## 历史状态记录（不覆盖上述 PLAN-REV-1 权威状态）
+
+以下 R0-1/R0-1R 历史段落保留原始证据和当时的执行上下文，不再覆盖本文件顶部的当前阶段、唯一下一项任务和解锁条件。
+
+## 当前 Gate（历史记录）
 
 `R0：搜索合同与可采纳性`
 

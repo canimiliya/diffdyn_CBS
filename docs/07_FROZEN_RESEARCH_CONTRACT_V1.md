@@ -507,3 +507,6 @@ M1 部署时移除辅助头，只保留与 L2 相同的节点价值输出和 FOC
 - [Do Differentiable Simulators Give Better Policy Gradients?](https://proceedings.mlr.press/v162/suh22b.html)
 
 截至冻结日，db-LaCAM、K-ARC 以及 2026 年出现的并行/渐近最优 ARC 变体表明竞争基线仍在快速提高。正式投稿前必须重新检索最近 12 个月论文，并核对题名、摘要、方法与公开代码；“本次核心文献池未发现同构方法”不得改写成无边界的首创声明。
+## 执行顺序补充：Idea-first 解锁
+
+冻结方法合同不等于立即实现全部论文工程。R0 后必须先通过低层 Idea MVP 和多机器人 Idea MVP；仅在 MVP Gate 通过后才可启动论文规模实验。本文的方法定义、接口语义和最终论文标准不因 MVP 缩小而降低，MVP 只承担低成本继续/停止决策。

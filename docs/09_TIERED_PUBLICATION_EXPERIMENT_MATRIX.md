@@ -10,6 +10,19 @@
 
 本矩阵把论文贡献转换为可证伪实验。所谓“一区包”和“二区包”是内部证据等级，不代表任何期刊必然录用，也不等同于永久分区。实验顺序必须先建立二区底座，再决定是否启动一区升级。
 
+## Idea-first MVP 矩阵（权威继续/停止层）
+
+本节优先于后续论文规模矩阵，用于回答“是否继续投入”，不用于形成论文结论。MVP test 集必须预先冻结且不得调参；MVP 通过不等于 Tier 2，也不替代论文规模证据。
+
+| 层级 | 固定范围 | 方法 | 主要判定 |
+|---|---|---|---|
+| V1 | 双积分器、5 原语、单机器人、Open/Narrow Passage/Random Clutter、100-500 个冻结 test 任务 | Anchor、四种无学习 FOCAL、Value-only；Value+Rank 可选 | 成功率、解代价、扩展数、PAR-2、推理/总时间、fallback；按 V1-Go/No-Go 判定 |
+| V2 | 双积分器、5 原语、2-4 机器人、Open/Intersection/Narrow Passage、小型冻结任务集 | Value-only、FOCAL-ConflictOnly、Value-band+Conflict、minimal CBS-lite | 独立连续碰撞验证、组件与组合的成功率/代价、高冲突收益及互补性 |
+
+只有 V1-GATE 和 V2-GATE 通过，或 V1 通过且获得明确的 Value-only 降级批准，才进入后续论文规模矩阵。论文规模中的 8/16 机器人、unicycle、5 个训练种子、完整 holdout、外部基线、OOD 和统计证据仍然是后续要求，不得提前用于替代 MVP。
+
+## 1B 论文规模矩阵（MVP 解锁后）
+
 ## 2. 核心论文主张
 
 | 编号 | 主张 | 必要证据 | 允许的结论边界 |
