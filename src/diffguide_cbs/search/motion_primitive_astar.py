@@ -179,6 +179,7 @@ class MotionPrimitiveAStarResult:
     focal_selected_scores: tuple[float, ...] = ()
     pop_sequence: tuple[int, ...] = ()
     focal_trace: tuple[dict[str, object], ...] = ()
+    expanded_nodes: tuple[dict[str, object], ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.success, bool):
@@ -567,6 +568,7 @@ class MotionPrimitiveAStar:
         focal_selected_scores: tuple[float, ...] = (),
         pop_sequence: tuple[int, ...] = (),
         focal_trace: tuple[dict[str, object], ...] = (),
+        expanded_nodes: tuple[dict[str, object], ...] = (),
     ) -> MotionPrimitiveAStarResult:
         return MotionPrimitiveAStarResult(
             success=success,
@@ -603,6 +605,7 @@ class MotionPrimitiveAStar:
             focal_selected_scores=focal_selected_scores,
             pop_sequence=pop_sequence,
             focal_trace=focal_trace,
+            expanded_nodes=expanded_nodes,
         )
 
     def plan(
@@ -642,6 +645,7 @@ class MotionPrimitiveAStar:
         focal_selected_scores: list[float] = []
         pop_sequence: list[int] = []
         focal_trace: list[dict[str, object]] = []
+        expanded_nodes: list[dict[str, object]] = []
         labels = BestLabelStore(self._epsilon_g, strict_cost_invariant=True)
 
         def finish(
@@ -679,6 +683,7 @@ class MotionPrimitiveAStar:
                 focal_selected_scores=tuple(focal_selected_scores),
                 pop_sequence=tuple(pop_sequence),
                 focal_trace=tuple(focal_trace),
+                expanded_nodes=tuple(expanded_nodes),
             )
 
         collision_checks += 1
@@ -716,6 +721,9 @@ class MotionPrimitiveAStar:
         edge_cost = self._edge_cost
 
         while (open_heap if self.config.search_mode is SearchMode.ANCHOR else open_node_ids):
+            source_focal_rank: int | None = None
+            source_focal_size: int | None = None
+            source_open_size: int | None = None
             if self.config.search_mode is SearchMode.ANCHOR:
                 _, _, _, node_id = heapq.heappop(open_heap)
                 open_node_ids.discard(node_id)
@@ -781,6 +789,12 @@ class MotionPrimitiveAStar:
                     }
                 )
                 node_id = selected.node_id
+                source_focal_size = len(snapshot.focal)
+                source_open_size = len(snapshot.valid_open)
+                source_focal_rank = next(
+                    index for index, item in enumerate(snapshot.focal)
+                    if item.node_id == node_id
+                )
                 open_node_ids.discard(node_id)
                 pop_sequence.append(node_id)
             node = nodes[node_id]
@@ -792,6 +806,29 @@ class MotionPrimitiveAStar:
                 continue
             labels.mark_closed(key)
             expansions += 1
+            expanded_nodes.append(
+                {
+                    "node_id": node.node_id,
+                    "parent_id": node.parent_id,
+                    "state_key": list(key),
+                    "state": {
+                        "px": node.state.px,
+                        "py": node.state.py,
+                        "vx": node.state.vx,
+                        "vy": node.state.vy,
+                        "t": node.state.t,
+                    },
+                    "g": node.g,
+                    "h_A": node.h,
+                    "f_A": node.g + node.h,
+                    "source_depth": (
+                        node.state.t - start.t
+                    ) // self.primitive_library.primitive_steps,
+                    "source_focal_rank": source_focal_rank,
+                    "source_focal_size": source_focal_size,
+                    "source_open_size": source_open_size,
+                }
+            )
 
             if self._goal_reached(node.state, goal):
                 candidate = self._reconstruct(node, nodes)
