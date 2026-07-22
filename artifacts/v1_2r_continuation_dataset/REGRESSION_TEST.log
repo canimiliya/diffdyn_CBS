@@ -1,0 +1,4 @@
+command=.venv\Scripts\python.exe -m pytest -q
+result=566 passed, 7 skipped
+runtime_seconds=167.72
+compileall=passed

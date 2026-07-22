@@ -4,7 +4,7 @@
 
 当前完整论文项目完成度约为 `27%`。研究方法合同已经冻结，R0 已完成；但核心学习 Idea 尚未完成 MVP 验证。当前策略是优先进行低成本 Idea 可行性验证，只有 V1 和 V2 MVP Gate 通过（或获得明确的 Value-only 降级批准）后，才解锁论文规模工程。
 
-V1-1 已完成，状态为 `PASS`；V1-2 正在完成正式 continuation 数据集的最终审计与证据冻结。
+V1-1 已完成，状态为 `PASS`；V1-2R 已完成修复、Pilot 冻结、正式数据生成与证据审计，状态为 `PASS`。
 
 论文规模阶段状态：`BLOCKED_BY_IDEA_MVP`。不得执行 8/16 机器人、双动力学、5 个训练种子、外部完整基线或论文规模训练来替代 MVP 验证。旧 R1-R9、T207 和 T300-T504 内容均为历史记录或后置阶段映射。
 
@@ -14,19 +14,15 @@ V1-1 已实现并验证最小无学习 FOCAL 控制组：Anchor-compatible、FIF
 
 证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不训练模型，不实现 Value-only、CBS 或多机器人互补性。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
 
-## V1-2 status: V1-2_REOPEN_REQUIRED
+## V1-2 status: PASS
 
-V1-2E 只读复核发现 A/E 原始终止状态 token 与合同不一致，且中间 chunk 预算混杂，V1-2 不得继续宣称无条件 PASS。修复或正式解释前，V1-3 保持 `BLOCKED_BY_V1_2_REVIEW`；详见 `artifacts/v1_2_continuation_dataset/review/V1_2_FULL_REVIEW.md`。
+V1-2R 修复了 continuation 终止证明：A 仅由真实 `OPTIMAL_PROVEN` 产生，E 仅由有限 OPEN 耗尽的 `INFEASIBLE_PROVEN` 产生，预算/墙钟截断不得标为 E；B/C/D 按 incumbent、OPEN lower bound 和 censored contract 分类。
 
-V1-2 已完成：正式数据集共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛；跨 split 泄漏为 `0`、split 内重复为 `0`、标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。证据目录：`artifacts/v1_2_continuation_dataset/`。
+Pilot 仅使用 20 个 train-only 任务，预算严格为 `3000/10000/30000/50000`，冻结最小通过预算 `30000`：A+B=`93.333%`、A=`75%`、D=`3.333%`。Frozen Test manifest 在 Pilot 前锁定，未用于预算、采样或标签规则选择。
 
-本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。核心学习 Idea 仍未验证，下一步候选为独立 AI 复核，不得未经授权直接进入 V1-3。
+正式数据来自单一预算、单一配置、单一 repair commit 与 `continuation-label-v2` 合同：任务数 Train/Validation/Test=`180/60/120`，样本数=`1611/537/1074`，标签 A/B/D/E=`2484/342/180/216`；跨 split effective-state 泄漏、重复和 spot-check 错误均为 `0`。证据目录：`artifacts/v1_2r_continuation_dataset/`；旧 `artifacts/v1_2_continuation_dataset/` 保持不变。
 
-V1-2 已实现 Anchor continuation expert、A/B/C/D/E 标签合同、跨 source 的 effective-state cache key、分层 Pilot 及 180/60/120 任务冻结方案。Pilot 使用 20 个 train-only 任务并冻结最小通过预算 `30000` expansions；正式数据正在完成 D/E budget escalation、审计和回归，最终状态待证据闭环后判定。
-
-证据目录：`artifacts/v1_2_continuation_dataset/`。本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。
-
-> 上述 V1-2 旧的过程性段落仅保留历史执行记录；当前权威状态以本节的 `PASS`、`TASKS.md` 和 `artifacts/v1_2_continuation_dataset/` 为准。
+本任务不执行 Value-only 训练、不实现 V1-3、不使用 Frozen Test 选择预算。V1-3 继续保持锁定，下一步仅可在独立复核授权后决定。
 
 ## R0-2 status: PASS (authoritative)
 

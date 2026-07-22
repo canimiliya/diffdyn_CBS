@@ -1,3 +1,4 @@
 # V1-2R regression summary
 
-See the repository test log and TEST_COMMANDS.log. V1-3 remains locked.
+Full repository regression: `566 passed, 7 skipped` in `167.72s`.
+Compileall passed. V1-3 remains locked.

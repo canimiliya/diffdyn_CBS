@@ -86,7 +86,7 @@ R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resourc
 - R0 总体：`PASS`；R0-1、R0-1R、R0-2 均保持 `PASS`。
 - 论文规模任务：`BLOCKED_BY_IDEA_MVP`，须等待 V1/V2 MVP Gate；不得从 R0 直接进入论文规模工程。
 - V1-1：`PASS`；正确性、复现、参考实现、四个控制组和回归证据已完成。
-- V1-2：`PASS`；continuation 标签合同、Anchor expert、分层 Pilot、正式数据集、升级预算和审计证据均已冻结。
+- V1-2R：`PASS`；终止证明修复、四档 train-only Pilot、Frozen Test manifest、单一预算正式数据集和审计证据均已冻结。V1-3 仍锁定。
 - 旧 R1-R9、T207 和 T300-T504 只作为历史任务或阶段映射保留，当前没有其他待执行任务。
 
 ## V1-1 status: PASS
@@ -95,10 +95,12 @@ V1-1 已实现 Anchor-compatible FOCAL、FOCAL-FIFO、FOCAL-Random、FOCAL-Geome
 
 本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，也不实现 CBS 或多机器人互补性。
 
-## V1-2 status: V1-2_REOPEN_REQUIRED
+## V1-2 status: PASS
 
-V1-2E 只读复核发现 A/E 原始终止状态 token 与合同不一致，且中间 chunk 预算混杂，V1-2 不得继续宣称无条件 PASS。修复或正式解释前，V1-3 保持 `BLOCKED_BY_V1_2_REVIEW`；详见 `artifacts/v1_2_continuation_dataset/review/V1_2_FULL_REVIEW.md`。
+V1-2R 已修复 continuation 终止证明与 A/B/C/D/E 标签合同：A=`OPTIMAL_PROVEN`，E=`INFEASIBLE_PROVEN`，预算/墙钟截断只能进入 B/C/D；旧 V1-2 输出保留为历史基线，未在原目录原地修复。
 
-V1-2 已实现 Anchor continuation expert、A/B/C/D/E 标签合同、跨 source 的 effective-state cache key、分层 Pilot 及 180/60/120 任务冻结方案。Pilot 使用 20 个 train-only 任务并冻结最小通过预算 `30000` expansions；正式数据共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛。跨 split 泄漏为 `0`，split 内重复为 `0`，标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。
+Pilot 仅使用 20 个 train-only 任务，预算为 `3000/10000/30000/50000`，冻结最小通过预算 `30000`：A+B=`93.333%`、A=`75%`、D=`3.333%`。Frozen Test manifest 在 Pilot 前锁定且未参与任何选择。
 
-证据目录：`artifacts/v1_2_continuation_dataset/`。本任务不执行 Value-only 训练、不实现 V1-3，不使用 frozen test 选择预算。当前核心学习 Idea 仍未验证，下一步候选为独立 AI 复核，不得未经授权直接进入 V1-3。
+正式数据任务数 Train/Validation/Test=`180/60/120`，样本数=`1611/537/1074`，标签 A/B/D/E=`2484/342/180/216`；单一预算、单一配置、单一 repair commit、单一 label contract，跨 split 泄漏、重复和 spot-check 错误均为 `0`。证据目录：`artifacts/v1_2r_continuation_dataset/`。
+
+本任务不执行 Value-only 训练、不实现 V1-3、不使用 Frozen Test 选择预算；V1-3 继续保持锁定。
