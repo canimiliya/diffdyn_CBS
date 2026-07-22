@@ -1,5 +1,9 @@
 # PROJECT_STATUS
 
+## R0-2 status: PASS (authoritative)
+
+R0-2 has passed the finite search-graph, state-key, fixed-edge-cost, H_plan/resource-budget, terminal-wait, duplicate/stale/reopen, C_path, Oracle, regression, and evidence gates. R1 remains blocked until higher-level review.
+
 > **权威状态（2026-07-22）：**研究主线已切换到冻结合同 v1。下方旧 Gate 和“下一项任务”段落均为按时间保留的历史证据；发生冲突时，以本节、`TASKS.md` 和 `docs/07`–`docs/09` 为准。
 
 ## 当前 Gate（权威）
