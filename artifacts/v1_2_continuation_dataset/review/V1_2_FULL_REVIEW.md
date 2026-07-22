@@ -1,6 +1,6 @@
 # V1-2E 完整证据复核报告
 
-审计基线 HEAD：`b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d`。
+审计基线 HEAD：`b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d`；审计产物提交：`8b5bd9f`。
 
 ## 1. 最终状态
 
@@ -10,7 +10,7 @@
 
 ## 2. Git
 
-- 当前 HEAD：`b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d`。
+- 当前审计基线 HEAD：`b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d`；最终工作 HEAD 为审计产物提交 `8b5bd9f`。
 - 三个被要求核验的提交连续：`eb020ce` → `362bba3` → `b4f1cab`。
 - 父提交：`eb020ce` 的父为 `9bfde8b`；`362bba3` 的父为 `eb020ce`；`b4f1cab` 的父为 `362bba3`。
 - 工作区：跟踪文件干净；存在六个用户原有未跟踪文件，未被加入提交。
