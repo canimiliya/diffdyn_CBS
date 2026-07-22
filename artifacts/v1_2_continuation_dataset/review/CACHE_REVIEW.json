@@ -1,0 +1,11 @@
+{
+  "formal_cache_entries": 846,
+  "formal_cache_hits": 0,
+  "entry_budget_policy": "846 D rows were each upgraded once at 30000; the effective-state hashes were globally unique, so no natural duplicate query existed.",
+  "key_contract_check": "effective_state_hash excludes source method, source node ID, parent, seed, wall timeout, max expansions, machine, and path; it includes physical state/time, goal/tolerances, H_plan, map, constraint, dynamics, primitive, and quantization hashes.",
+  "controlled_reuse_result": "PASS; see CACHE_CONTROLLED_REUSE_TEST.json",
+  "natural_reuse_classification": "CACHE_FUNCTIONAL_BUT_NO_NATURAL_REUSE",
+  "cache_statistics_bug": false,
+  "cache_implementation_failure": false,
+  "limitation": "The formal pipeline's local cache cannot produce a natural hit when all 846 upgraded effective states are unique; the controlled test verifies the lookup/key behavior rather than natural duplicate frequency."
+}

@@ -1,0 +1,9 @@
+{
+  "sample_id_duplicates": 0,
+  "effective_state_hash_duplicates_within_split": {"train": 0, "validation": 0, "test": 0},
+  "effective_state_hash_duplicates_global": 0,
+  "task_hash_duplicates_across_splits": 0,
+  "source_only_duplicate_count": "MISSING as a separate field; source method is excluded from effective_state_hash, and global effective-state duplicates are 0",
+  "node_id_only_duplicate_count": "MISSING as a separate field; node IDs are provenance and not cache identity",
+  "target_node_duplicate_count": "MISSING as a separate field"
+}

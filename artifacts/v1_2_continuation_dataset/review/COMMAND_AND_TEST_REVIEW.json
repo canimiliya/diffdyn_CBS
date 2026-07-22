@@ -1,0 +1,27 @@
+{
+  "current_head_audit": {
+    "command": "python -m pytest -q",
+    "start": "2026-07-22T21:28:29.9785509+08:00",
+    "end": "2026-07-22T21:31:37.4316360+08:00",
+    "exit_code": 0,
+    "passed": 557,
+    "failed": 0,
+    "skipped": 7,
+    "log_path": "artifacts/v1_2_continuation_dataset/TEST_COMMANDS.log"
+  },
+  "current_head_compileall": {
+    "command": "python -m compileall -q src scripts tests",
+    "start": "2026-07-22T21:31:46.7142994+08:00",
+    "end": "2026-07-22T21:31:47.3088943+08:00",
+    "exit_code": 0,
+    "passed": "PASS",
+    "failed": 0,
+    "skipped": 0
+  },
+  "historical_commands": {
+    "pilot": {"command_log": "artifacts/v1_2_continuation_dataset/pilot/PILOT_COMMANDS.log", "exit_code": "MISSING", "start": "MISSING", "end": "MISSING"},
+    "formal_chunks": {"command_log": "artifacts/v1_2_continuation_dataset/runtime_logs/*.log", "exit_code": "MISSING per command", "start": "MISSING per command", "end": "MISSING per command"},
+    "finalize": {"command_log": "artifacts/v1_2_continuation_dataset/TEST_COMMANDS.log", "exit_code": "MISSING in original log; observed successful output", "start": "MISSING", "end": "MISSING"}
+  },
+  "required_log_gaps": ["historical command timestamps", "per-command exit codes", "Pilot P90 expansions", "Pilot incumbent hit rate", "Pilot cache hit rate"]
+}

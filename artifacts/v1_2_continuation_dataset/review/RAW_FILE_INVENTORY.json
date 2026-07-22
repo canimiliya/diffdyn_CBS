@@ -1,0 +1,74 @@
+{
+  "files": {
+    "train.jsonl": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/train.jsonl",
+      "exists": true,
+      "bytes": 3352605,
+      "records": 1611,
+      "sha256": "6ee3423ecc4e8d1815a2159b578ef34a2382fead6bd15f5f11563a9757bc3b3e",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "validation.jsonl": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/validation.jsonl",
+      "exists": true,
+      "bytes": 1125611,
+      "records": 537,
+      "sha256": "52c065f01b7daa2749e755cef540b29ecb89f20c51b99a716ae9974b04d07739",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "test.jsonl": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/test.jsonl",
+      "exists": true,
+      "bytes": 2232006,
+      "records": 1074,
+      "sha256": "974c4ccaf67c9c2a40f4687a49771ce6c226dc0bef98e4f7de1b80b9409d5d45",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "FROZEN_MVP_TEST_MANIFEST.json": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/FROZEN_MVP_TEST_MANIFEST.json",
+      "exists": true,
+      "bytes": 86180,
+      "records": 120,
+      "sha256": "9abe213402ac2fbf73a2215ae391ef439747934b819abebb20e461279bf5e0ae",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "dataset_manifest.json": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/dataset_manifest.json",
+      "exists": true,
+      "bytes": 989,
+      "records": 1,
+      "sha256": "b4c357805ac64d077c04bc69a8b0c6b2f1d08bcf1e1db859f20133972b3c892b",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "dataset_statistics.json": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/dataset_statistics.json",
+      "exists": true,
+      "bytes": 389,
+      "records": 1,
+      "sha256": "86419faa24995538dc912a77a313b25fe18033762423408917706a5bb05ef0d7",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    },
+    "dataset_hashes.json": {
+      "path": "D:/Desktop/diffdyn_cbs/diffdyn_cbs_mvp_starter/artifacts/v1_2_continuation_dataset/dataset/dataset_hashes.json",
+      "exists": true,
+      "bytes": 381,
+      "records": 1,
+      "sha256": "f5abfc630e8703111d0e81459b7326639e47a603c394f9573d412ce107784fa1",
+      "git_tracked": true,
+      "manifest_consistent": true,
+      "rebuild_command": "not needed; Git tracked"
+    }
+  }
+}

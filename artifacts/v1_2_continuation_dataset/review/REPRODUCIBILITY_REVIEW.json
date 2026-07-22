@@ -1,0 +1,12 @@
+{
+  "manifest_task_set_hash_original": "67f5977464960c91b33ca3201b493f7185827fadf3e443bbe48e7c58fdb26e1d",
+  "manifest_task_set_hash_rebuilt": "67f5977464960c91b33ca3201b493f7185827fadf3e443bbe48e7c58fdb26e1d",
+  "manifest_task_set_hash_equal": true,
+  "frozen_test_ids_equal_final_test_ids": true,
+  "final_file_hashes_match_dataset_hashes": true,
+  "existing_fixed_subset_claim": "fixed_subset_byte_stable=true in audit/REPRODUCIBILITY_AUDIT.json",
+  "full_dataset_byte_rebuild": "NOT_PROVEN",
+  "chunk_budget_audit": {"30000_budget_chunks": ["chunk_0000_0030.jsonl", "chunk_0090_0120.jsonl", "chunk_0240_0270.jsonl", "chunk_0300_0330.jsonl"], "3000_budget_chunks": 8, "mixed_chunk_set": true},
+  "parallel_order_independence": "claimed by prior audit, not independently rerun in this review",
+  "conclusion": "Manifest identity and final file hashes are reproducible; a clean byte-level rebuild from preserved base chunks is unavailable because the intermediate chunk directory was partially overwritten."
+}

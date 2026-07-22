@@ -14,7 +14,9 @@ V1-1 已实现并验证最小无学习 FOCAL 控制组：Anchor-compatible、FIF
 
 证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不训练模型，不实现 Value-only、CBS 或多机器人互补性。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
 
-## V1-2 status: PASS
+## V1-2 status: V1-2_REOPEN_REQUIRED
+
+V1-2E 只读复核发现 A/E 原始终止状态 token 与合同不一致，且中间 chunk 预算混杂，V1-2 不得继续宣称无条件 PASS。修复或正式解释前，V1-3 保持 `BLOCKED_BY_V1_2_REVIEW`；详见 `artifacts/v1_2_continuation_dataset/review/V1_2_FULL_REVIEW.md`。
 
 V1-2 已完成：正式数据集共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛；跨 split 泄漏为 `0`、split 内重复为 `0`、标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。证据目录：`artifacts/v1_2_continuation_dataset/`。
 

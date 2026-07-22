@@ -1,0 +1,18 @@
+{
+  "initial_D": 846,
+  "selected_for_rerun": 846,
+  "actually_rerun": 846,
+  "D_to_A": 324,
+  "D_to_B": 0,
+  "D_to_C": 0,
+  "D_to_E": 0,
+  "remaining_D": 522,
+  "not_rerun_D": 0,
+  "final_D": 522,
+  "accounting_conserved": true,
+  "upgrade_budget": 30000,
+  "base_budget": 3000,
+  "upgrade_shards": 8,
+  "evidence_source": "dataset/upgrades/*.summary.json and final rows with budget_escalated_from=3000",
+  "limitation": "The old full 3,000-budget base JSONL was not preserved as a clean separate artifact; four intermediate chunk files were later overwritten by an aborted 30,000-budget run. The shard summaries and final escalation fields conserve the 846-row count, but they do not provide a clean byte-level reconstruction of the original base dataset."
+}

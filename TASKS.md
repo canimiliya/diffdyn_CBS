@@ -95,7 +95,9 @@ V1-1 已实现 Anchor-compatible FOCAL、FOCAL-FIFO、FOCAL-Random、FOCAL-Geome
 
 本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，也不实现 CBS 或多机器人互补性。
 
-## V1-2 status: PASS
+## V1-2 status: V1-2_REOPEN_REQUIRED
+
+V1-2E 只读复核发现 A/E 原始终止状态 token 与合同不一致，且中间 chunk 预算混杂，V1-2 不得继续宣称无条件 PASS。修复或正式解释前，V1-3 保持 `BLOCKED_BY_V1_2_REVIEW`；详见 `artifacts/v1_2_continuation_dataset/review/V1_2_FULL_REVIEW.md`。
 
 V1-2 已实现 Anchor continuation expert、A/B/C/D/E 标签合同、跨 source 的 effective-state cache key、分层 Pilot 及 180/60/120 任务冻结方案。Pilot 使用 20 个 train-only 任务并冻结最小通过预算 `30000` expansions；正式数据共 `3222` 条，A=`2484`、D=`522`、E=`216`，A+B=`77.095%`、D=`16.201%`，满足质量门槛。跨 split 泄漏为 `0`，split 内重复为 `0`，标签审计错误为 `0`，全量回归为 `557 passed, 7 skipped`。
 

@@ -1,0 +1,12 @@
+{
+  "same_valid_effective_state": true,
+  "first_source_method": "Anchor",
+  "second_source_method": "FOCAL-Random",
+  "first_query": "miss",
+  "second_query": "hit",
+  "same_effective_key": true,
+  "same_returned_fields": true,
+  "continuation_call_count": 1,
+  "changed_physical_state_changes_key": true,
+  "result": "CACHE_FUNCTIONAL_BUT_NO_NATURAL_REUSE"
+}

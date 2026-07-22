@@ -1,0 +1,18 @@
+{
+  "task_card_requested_budgets": [5000, 20000, 50000],
+  "actual_budgets": [3000, 10000, 30000],
+  "budgets": {
+    "3000": {"samples": 60, "A": 41, "B": 0, "C": 0, "D": 17, "E": 2, "A_plus_B_rate": 0.683333, "A_rate": 0.683333, "D_rate": 0.283333, "mean_expansions": 943.2, "p90_expansions": "MISSING", "mean_runtime_seconds": 0.968144, "p90_runtime_seconds": 3.073643, "incumbent_hit_rate": "MISSING as a separate Pilot field", "cache_hit_rate": "MISSING"},
+    "10000": {"samples": 60, "A": 41, "B": 0, "C": 0, "D": 17, "E": 2, "A_plus_B_rate": 0.683333, "A_rate": 0.683333, "D_rate": 0.283333, "mean_expansions": 2926.533333, "p90_expansions": "MISSING", "mean_runtime_seconds": 2.916288, "p90_runtime_seconds": 9.968673, "incumbent_hit_rate": "MISSING as a separate Pilot field", "cache_hit_rate": "MISSING"},
+    "30000": {"samples": 60, "A": 45, "B": 0, "C": 0, "D": 13, "E": 2, "A_plus_B_rate": 0.75, "A_rate": 0.75, "D_rate": 0.216667, "mean_expansions": 7707.15, "p90_expansions": "MISSING", "mean_runtime_seconds": 7.629473, "p90_runtime_seconds": 29.668113, "incumbent_hit_rate": "MISSING as a separate Pilot field", "cache_hit_rate": "MISSING"}
+  },
+  "selected_budget": 30000,
+  "selection_rule_satisfied": true,
+  "pilot_tasks": 20,
+  "pilot_task_split": "train-only",
+  "pilot_family_balance": "5 tasks per APG family",
+  "test_tasks_used_for_selection": false,
+  "validation_tasks_used_for_selection": false,
+  "reason_for_30000": "It is the smallest actual Pilot budget satisfying A+B>=70%, A>=25%, D<=30%.",
+  "audit_note": "The 30,000 value is not one of the task-card's original B1/B2/B3 values; the evidence does not record a separate approved interpolation decision or command timestamps."
+}

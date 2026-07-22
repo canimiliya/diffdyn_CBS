@@ -1,0 +1,9 @@
+{
+  "effective_state_hash_intersections": {"train_validation": 0, "train_test": 0, "validation_test": 0},
+  "task_hash_intersections": {"train_validation": 0, "train_test": 0, "validation_test": 0},
+  "map_hash_intersections": {"train_validation": 1, "train_test": 1, "validation_test": 1},
+  "constraint_hash_intersections": {"train_validation": 1, "train_test": 1, "validation_test": 1},
+  "physical_start_state_intersections": {"train_validation": 0, "train_test": 9, "validation_test": 0},
+  "goal_state_intersections": {"train_validation": 0, "train_test": 0, "validation_test": 0},
+  "interpretation": "Effective states and task hashes do not leak. The same APG map/constraint definitions and some root physical starts are reused across splits; this is not an effective-state collision because goal/time/environment/task content differs, but it is a generalization limitation of reusing the frozen APG task family instances."
+}

@@ -1,0 +1,33 @@
+{
+  "audit_base_head": "b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d",
+  "commits": {
+    "eb020ce": {
+      "full_sha": "eb020ce9d74682d53a6ce1266755421297e11b3d",
+      "parent": "9bfde8b1ae8723b78bac827ad06c48eb93b20f7f",
+      "files": ["scripts/run_v1_2_continuation_dataset.py", "src/diffguide_cbs/continuation/__init__.py", "src/diffguide_cbs/continuation/core.py", "src/diffguide_cbs/search/motion_primitive_astar.py", "tests/test_v1_2_continuation_contract.py", "tests/test_v1_2_dataset_artifacts.py"],
+      "category": "V1-2 continuation implementation, source expansion trace, and tests",
+      "scope_result": "IN_SCOPE",
+      "algorithm_semantics_changed": false,
+      "search_file_trace_only": true
+    },
+    "362bba3": {
+      "full_sha": "362bba381557ca4fbc94c6c97989e67a55dd893b",
+      "parent": "eb020ce9d74682d53a6ce1266755421297e11b3d",
+      "files": ["PROJECT_STATUS.md", "TASKS.md", "artifacts/v1_2_continuation_dataset/**"],
+      "category": "V1-2 dataset, logs, manifests, audits, status documents",
+      "scope_result": "IN_SCOPE",
+      "algorithm_semantics_changed": false
+    },
+    "b4f1cab": {
+      "full_sha": "b4f1cab7ba8c2955a2ba8975a70a38f186ca9b0d",
+      "parent": "362bba381557ca4fbc94c6c97989e67a55dd893b",
+      "files": ["scripts/run_v1_2_continuation_dataset.py", "tests/test_v1_2_dataset_artifacts.py", "artifacts/v1_2_continuation_dataset/**"],
+      "category": "cache evidence aggregation, idempotent finalization, and audit metadata",
+      "scope_result": "IN_SCOPE",
+      "algorithm_semantics_changed": false
+    }
+  },
+  "user_original_untracked_files_in_commits": [],
+  "scope_flags": {"anchor_semantics_modified": false, "focal_semantics_modified": false, "dynamics_modified": false, "original_apg_modified": false, "cbs_modified": false, "learning_model_modified": false},
+  "working_tree_at_audit_start": "tracked files clean; six user-owned untracked files present"
+}

@@ -1,0 +1,8 @@
+{
+  "train": {"A": 1242, "B": 0, "C": 0, "D": 261, "E": 108, "Total": 1611},
+  "validation": {"A": 414, "B": 0, "C": 0, "D": 87, "E": 36, "Total": 537},
+  "test": {"A": 828, "B": 0, "C": 0, "D": 174, "E": 72, "Total": 1074},
+  "total": {"A": 2484, "B": 0, "C": 0, "D": 522, "E": 216, "Total": 3222},
+  "rates": {"A_plus_B": 0.77095, "A": 0.77095, "D": 0.162011, "E": 0.067039},
+  "B_C_explanation": "The continuation expert only emits A for successful search, D for CENSORED_* termination, and E for other non-success results. It does not provide incumbent/lower-bound inputs to generate B or C; therefore B/C=0 is a pipeline coverage limitation, not evidence that those classes are impossible."
+}

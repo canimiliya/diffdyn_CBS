@@ -1,0 +1,12 @@
+{
+  "independent_stratified_sample": 120,
+  "sample_split_counts": {"train": 40, "validation": 40, "test": 40},
+  "sample_label_counts": {"A": 77, "D": 27, "E": 16},
+  "sample_map_family_counts": {"Open": 54, "Narrow Passage": 39, "Random Clutter": 27},
+  "sample_constraint_counts": {"with_constraints": 56, "without_constraints": 64},
+  "sample_source_counts": {"Anchor": 24, "FOCAL-FIFO": 27, "FOCAL-Random": 22, "FOCAL-Geometry": 28, "FOCAL-ConstraintRisk": 19},
+  "sample_invariant_errors": {"A_negative_residual": 0, "D_fake_J_or_bounds": 0, "E_fake_J_or_bounds": 0},
+  "independent_A_path_check": {"requested": 20, "checked": 20, "success": 20, "trajectory_present": 20, "goal_reached": 20, "raw_termination_reason": {"goal_reached": 20}},
+  "raw_status_contract_check": {"A_not_OPTIMAL_PROVEN": 2484, "E_not_INFEASIBLE_PROVEN": 216},
+  "classification_note": "A paths independently reached the goal, but the persisted reason token is goal_reached rather than the task-card token OPTIMAL_PROVEN. E rows persist open_exhausted rather than INFEASIBLE_PROVEN."
+}

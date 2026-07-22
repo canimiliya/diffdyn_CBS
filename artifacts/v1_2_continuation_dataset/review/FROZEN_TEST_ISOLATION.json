@@ -1,0 +1,14 @@
+{
+  "frozen_manifest_exists": true,
+  "frozen_test_tasks": 120,
+  "frozen_manifest_created_commit": "362bba381557ca4fbc94c6c97989e67a55dd893b",
+  "frozen_manifest_creation_timestamp": "MISSING in manifest",
+  "manifest_test_ids_equal_final_test_ids": true,
+  "pilot_tasks": 20,
+  "pilot_all_train": true,
+  "pilot_test_intersection": 0,
+  "test_tasks_used_for_selection_field": false,
+  "test_tasks_used_for_selection": false,
+  "test_locked_before_pilot_proven": false,
+  "note": "The generator selects Pilot tasks from train only and the Pilot JSON explicitly says test outcomes were not used. However, the frozen manifest was persisted in the post-Pilot evidence commit, so a timestamped pre-Pilot lock artifact is missing."
+}

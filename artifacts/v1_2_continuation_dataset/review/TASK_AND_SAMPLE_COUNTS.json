@@ -1,0 +1,14 @@
+{
+  "pilot_tasks": 20,
+  "train_tasks": 180,
+  "validation_tasks": 60,
+  "frozen_mvp_test_tasks": 120,
+  "planned_counts_match": true,
+  "train_samples": 1611,
+  "validation_samples": 537,
+  "test_samples": 1074,
+  "total_samples": 3222,
+  "sample_sum_matches_total": true,
+  "source_rows_per_task": "8 or 9 in final data because intermediate source chunks were mixed; final total is authoritative",
+  "note": "The intended configuration is nine samples per task; four overwritten intermediate chunks contain 30,000-budget rows and are not treated as authoritative final data."
+}
