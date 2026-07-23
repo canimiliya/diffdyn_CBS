@@ -1,20 +1,40 @@
 # PROJECT_STATUS
 
-## PLAN-REV-1 authoritative status
+## 当前权威状态（2026-07-23）
 
-当前完整论文项目完成度约为 `27%`。研究方法合同已经冻结，R0 已完成；但核心学习 Idea 尚未完成 MVP 验证。当前策略是优先进行低成本 Idea 可行性验证，只有 V1 和 V2 MVP Gate 通过（或获得明确的 Value-only 降级批准）后，才解锁论文规模工程。
+当前 Gate：`PRE_IDEA_VALIDATION`
+当前执行任务：`NONE`
+数据可用性：`DATA_READY_WITH_LIMITATIONS`
+核心 Idea：`NOT_EVALUATED`
 
-V1-1 已完成，状态为 `PASS`；V1-2R 已完成修复、Pilot 冻结、正式数据生成与证据审计，状态为 `PASS`。
+| 阶段 | 状态 | 当前解释 |
+|---|---|---|
+| R0 | `PASS` | 搜索基础、Anchor、状态和资源合同已冻结并有证据 |
+| V1-1 | `PASS` | 非学习 FOCAL 控制组已完成 |
+| V1-2R | `PASS_WITH_LIMITATION` | 可作为快速 Idea MVP 候选数据，但不是论文级完整冻结数据 |
+| V1-3 | `LOCKED` | 未获总控任务卡，不得开始 Value-only 训练 |
+| V1-4 | `BLOCKED_BY_OFFLINE_GATE` | 等待最小离线 Idea Gate |
+| V2 | `BLOCKED_BY_V1_GATE` | 不得提前进入多机器人互补性验证 |
+| P1-P5 | `BLOCKED_BY_IDEA_MVP` | 不得进入论文规模工程 |
+| Q1 | `BLOCKED` | 不得进行一区升级验证 |
 
-论文规模阶段状态：`BLOCKED_BY_IDEA_MVP`。不得执行 8/16 机器人、双动力学、5 个训练种子、外部完整基线或论文规模训练来替代 MVP 验证。旧 R1-R9、T207 和 T300-T504 内容均为历史记录或后置阶段映射。
+当前唯一允许记录的候选路线为：G0 最小数据前置核验 → G1 最小离线学习 Gate → 若离线有信号，再由新任务卡授权 G2 最小在线 FOCAL Gate。该路线只是候选，不是已授权执行任务。
+
+## 数据与研究状态
+
+`V1-2R = PASS_WITH_LIMITATION`。正式 JSONL 行内为单一预算 `30000`、单一行级 config hash `2a7317b0929a59078f497aa41e6337b3eaf27720c14de87d8a875bb9036f4f09`、单一 label contract 和单一 oracle commit；任务数 Train/Validation/Test=`180/60/120`，样本数=`1611/537/1074`，标签 A/B/C/D/E=`2484/342/0/180/216`，泄漏、重复和 spot-check 错误为 `0`。
+
+限制包括：冻结文件使用的 generator config hash 为 `f1c8ca2951310a06dbe7e45442122ead8a7d9e79dd4327c70c62ee95157bc793`，与正式行级 hash 不一致；正式数据行未逐行保存 `optimality_proven`、`infeasibility_proven`；未明确保存缓存独立重跑次数；未完成全量正式数据的独立串行/并行重建与最终 hash 比较；pytest 摘要缺少完整 skipped 名称、warning 和启动 commit 原始现场。因此数据状态必须保持 `DATA_READY_WITH_LIMITATIONS`。
+
+Value-only 离线学习、在线 Value-only FOCAL、相对 Geometry/ConstraintRisk 的收益、两区潜力均为 `NOT_EVALUATED`。未获 `TASKS.md` 顶部明确任务卡前，任何 Agent 不得自行训练、运行 V1-3、接入在线 FOCAL、启动 CBS 或扩大项目。
 
 ## V1-1 status: PASS
 
 V1-1 已实现并验证最小无学习 FOCAL 控制组：Anchor-compatible、FIFO、Random、Geometry、ConstraintRisk。FOCAL membership violations 为 `0`，network calls 为 `0`；冻结 20 个单机器人任务完成 140 次主运行，Random 使用 seeds `11/17/23`，同 seed pop 序列复现通过。全量回归为 `551 passed, 7 skipped`，`compileall` 通过。
 
-证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不训练模型，不实现 Value-only、CBS 或多机器人互补性。当前完整论文项目完成度建议更新为约 `31%`，核心学习 Idea 仍未验证。
+证据目录：`artifacts/v1_1_focal_controls/`。V1-1 实现提交：`1d647f3`。本任务只验证控制组正确性、公平接口和可运行性，不验证学习 Idea 的有效性，不训练模型，不实现 Value-only、CBS 或多机器人互补性。总体完成度不作为当前权威状态字段，核心学习 Idea 仍未验证。
 
-## V1-2 status: PASS
+## V1-2R status: PASS_WITH_LIMITATION
 
 V1-2R 修复了 continuation 终止证明：A 仅由真实 `OPTIMAL_PROVEN` 产生，E 仅由有限 OPEN 耗尽的 `INFEASIBLE_PROVEN` 产生，预算/墙钟截断不得标为 E；B/C/D 按 incumbent、OPEN lower bound 和 censored contract 分类。
 
@@ -28,7 +48,7 @@ Pilot 仅使用 20 个 train-only 任务，预算严格为 `3000/10000/30000/500
 
 R0-2 has passed the finite search-graph, state-key, fixed-edge-cost, H_plan/resource-budget, terminal-wait, duplicate/stale/reopen, C_path, Oracle, regression, and evidence gates. V1 is now the pending Idea-first stage under PLAN-REV-1.
 
-> **权威状态（2026-07-22）：**研究主线已切换到冻结合同 v1。下方旧 Gate 和“下一项任务”段落均为按时间保留的历史证据；发生冲突时，以本节、`TASKS.md` 和 `docs/07`–`docs/09` 为准。
+> **权威状态（2026-07-23）：**研究主线和执行状态以本文件顶部、`TASKS.md` 顶部和 `docs/11_CURRENT_PROJECT_STATE_AND_NEXT_GATE.md` 为准。下方旧 Gate 和“下一项任务”段落均为按时间保留的历史证据；`docs/07`–`docs/09` 继续作为方法、阶段和实验矩阵合同。
 
 ## 历史状态记录（不覆盖上述 PLAN-REV-1 权威状态）
 
@@ -38,7 +58,7 @@ R0-2 has passed the finite search-graph, state-key, fixed-edge-cost, H_plan/reso
 
 `R0：搜索合同与可采纳性`
 
-## 当前唯一状态（权威）
+## 历史记录：当前唯一状态（已失效）
 
 `R0-1R：独立复核 Anchor 公式、扩大有限代价 Oracle 覆盖并冻结可采纳性证据。`
 

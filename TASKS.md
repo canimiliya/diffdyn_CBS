@@ -2,6 +2,13 @@
 
 状态约定：`[x]` 表示完成；`[-]` 表示被后续冻结合同取代、未执行且不代表完成；`[ ]` 表示待执行。研究方法和任务顺序以 `docs/07_FROZEN_RESEARCH_CONTRACT_V1.md`、`docs/08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md` 和 `docs/09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md` 为准。
 
+## 当前权威执行队列
+
+当前没有已授权的执行任务。不得自行启动 V1-3、V1-MVP、离线 Value-only、在线 FOCAL、CBS、多机器人或论文规模实验；必须等待高级总控发布新的唯一任务卡。
+
+当前状态入口：`docs/11_CURRENT_PROJECT_STATE_AND_NEXT_GATE.md`
+同步证据：`artifacts/project_state_sync/DIFFGUIDE_CBS_AUTHORITATIVE_SYNC.md`
+
 ## Gate G0：项目与第三方代码初始化
 
 - [x] T000 建立 Git 仓库、Python 虚拟环境、pytest 和基础目录。
@@ -86,7 +93,7 @@ R0-2 freezes the finite search graph, state key, fixed edge cost, H_plan/resourc
 - R0 总体：`PASS`；R0-1、R0-1R、R0-2 均保持 `PASS`。
 - 论文规模任务：`BLOCKED_BY_IDEA_MVP`，须等待 V1/V2 MVP Gate；不得从 R0 直接进入论文规模工程。
 - V1-1：`PASS`；正确性、复现、参考实现、四个控制组和回归证据已完成。
-- V1-2R：`PASS`；终止证明修复、四档 train-only Pilot、Frozen Test manifest、单一预算正式数据集和审计证据均已冻结。V1-3 仍锁定。
+- V1-2R：`PASS_WITH_LIMITATION`；终止证明修复、四档 train-only Pilot、Frozen Test manifest 和正式数据证据已保存，但 config hash、逐行 proof fact、缓存独立重跑和完整重建对照仍有限制。V1-3 仍锁定。
 - 旧 R1-R9、T207 和 T300-T504 只作为历史任务或阶段映射保留，当前没有其他待执行任务。
 
 ## V1-1 status: PASS
@@ -95,12 +102,12 @@ V1-1 已实现 Anchor-compatible FOCAL、FOCAL-FIFO、FOCAL-Random、FOCAL-Geome
 
 本任务只证明最小无学习 FOCAL 控制组的正确性和可运行性，不证明 Value-only 学习有效，也不实现 CBS 或多机器人互补性。
 
-## V1-2 status: PASS
+## V1-2R status: PASS_WITH_LIMITATION
 
-V1-2R 已修复 continuation 终止证明与 A/B/C/D/E 标签合同：A=`OPTIMAL_PROVEN`，E=`INFEASIBLE_PROVEN`，预算/墙钟截断只能进入 B/C/D；旧 V1-2 输出保留为历史基线，未在原目录原地修复。
+V1-2R 已修复 continuation 终止证明与 A/B/C/D/E 标签合同：A=`OPTIMAL_PROVEN`，E=`INFEASIBLE_PROVEN`，预算/墙钟截断只能进入 B/C/D；旧 V1-2 输出保留为历史基线，未在原目录原地修复。由于冻结 config hash 与正式 JSONL 行级 config hash 不一致、proof boolean 未逐行保存、缓存独立重跑与完整并行重建/hash 对照未完成，不能记录为无条件 `PASS`。
 
 Pilot 仅使用 20 个 train-only 任务，预算为 `3000/10000/30000/50000`，冻结最小通过预算 `30000`：A+B=`93.333%`、A=`75%`、D=`3.333%`。Frozen Test manifest 在 Pilot 前锁定且未参与任何选择。
 
-正式数据任务数 Train/Validation/Test=`180/60/120`，样本数=`1611/537/1074`，标签 A/B/D/E=`2484/342/180/216`；单一预算、单一配置、单一 repair commit、单一 label contract，跨 split 泄漏、重复和 spot-check 错误均为 `0`。证据目录：`artifacts/v1_2r_continuation_dataset/`。
+正式数据任务数 Train/Validation/Test=`180/60/120`，样本数=`1611/537/1074`，标签 A/B/C/D/E=`2484/342/0/180/216`；正式 JSONL 行内预算、行级 config hash、label contract 和 oracle commit 各自唯一，跨 split 泄漏、重复和 spot-check 错误均为 `0`。但冻结文件记录的 config hash 为 `f1c8ca…`，正式行级 hash 为 `2a7317…`；proof boolean 未逐行保存，缓存独立重跑、完整并行重建/hash 比较和完整 pytest skipped/warning/启动 commit 原始记录缺失。证据目录：`artifacts/v1_2r_continuation_dataset/`。
 
 本任务不执行 Value-only 训练、不实现 V1-3、不使用 Frozen Test 选择预算；V1-3 继续保持锁定。

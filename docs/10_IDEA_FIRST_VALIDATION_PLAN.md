@@ -12,17 +12,19 @@ R0-1、R0-1R、R0-2 已经完成搜索基础、Anchor 启发式可采纳性、�
 
 ## 2. 当前项目位置
 
-按完整论文项目的工程、证据和写作目标估计，当前整体完成度约为 `27%`。已完成内容包括研究合同、动力学与单机器人搜索基础、R0-1/R0-1R Anchor 证据、R0-2 有限搜索图与状态合同、既有 APG/PPO 历史基线及其失败记录。
+R0、V1-1 已完成；V1-2R 只能记录为 `PASS_WITH_LIMITATION`，数据只能记录为 `DATA_READY_WITH_LIMITATIONS`。核心 Idea、离线 Value-only、在线 Value-only FOCAL、相对 Geometry/ConstraintRisk 的收益和两区潜力均为 `NOT_EVALUATED`。旧 APG/PPO 结果只作为 `HISTORICAL / SUPERSEDED` 工程证据，不是当前主线证据。
 
-尚未验证的关键内容包括：无学习 FOCAL 控制集、节点价值模型对搜索工作的稳定收益、价值与累计冲突的互补性、多机器人闭环、论文规模跨动力学与大规模证据，以及 Q1 一流升级证据。因此当前不是论文结论完成，而是进入低成本 Idea 可行性验证阶段。
+当前没有已授权执行任务。候选路线为 G0 最小数据前置核验 → G1 最小离线学习 Gate → 若离线有信号，再由高级总控授权 G2 最小在线 FOCAL Gate；候选路线不等于任务卡。
 
 ## 3. 总体阶段顺序
 
 | 阶段 | 目标 | 状态 | 解锁条件 |
 |---|---|---|---|
-| R0 | 搜索基础、可采纳性和累计冲突合同 | PASS | 进入 V1 |
-| V1 | 低层节点价值 Idea MVP | 待执行 | R0 PASS |
-| V1-GATE | 低层 Idea Go/No-Go | V1 完成后判定 | V1 验收通过 |
+| R0 | 搜索基础、可采纳性和累计冲突合同 | `PASS` | 已完成 |
+| V1-1 | 最小无学习 FOCAL 控制集 | `PASS` | 已完成 |
+| V1-2R | 最小 continuation 数据 | `PASS_WITH_LIMITATION` | 可作快速 MVP 候选数据 |
+| V1-3 | 最小 Value-only 训练 | `LOCKED` | 等待授权任务卡 |
+| V1-4 | 实验与 Go/No-Go | `BLOCKED_BY_OFFLINE_GATE` | 等待最小离线 Gate |
 | V2 | 多机器人价值/冲突互补性 MVP | `BLOCKED_BY_V1_GATE` | 仅 `V1-GATE=PASS` |
 | V2-GATE | 多机器人互补性 Go/No-Go | V2 完成后判定 | V2 验收通过 |
 | P1-P5 | 论文规模工程、实验和证据 | `BLOCKED_BY_IDEA_MVP` | V1、V2 均通过，或获明确降级批准 |
@@ -107,8 +109,11 @@ Q1 只能在论文规模内部 Go 标准通过后启动，并且还需满足严�
 
 旧阶段的规模、基线和证据要求全部保留，只是后移到相应解锁阶段；旧历史记录不表示当前已完成。
 
-## 10. 当前唯一下一项任务
+## 10. 当前执行状态
 
-`V1-1：实现并验证最小无学习 FOCAL 控制集`
+```text
+CURRENT_EXECUTION_TASK = NONE
+NEXT_TASK = WAITING_FOR_CONTROLLER_TASK_CARD
+```
 
-在 V1-1 完成并通过其验收前，不执行 V1-2、V1-3、V1-4、V2 或任何论文规模工程。V1-1 仍需遵守 R0 已冻结的搜索图、状态、代价、时间预算、硬约束、重复状态、重开和证据记录合同。
+在新的任务卡发布前，不执行 V1-3、V1-4、V2 或任何论文规模工程。未来任何任务仍需遵守 R0 已冻结的搜索图、状态、代价、时间预算、硬约束、重复状态、重开和证据记录合同。

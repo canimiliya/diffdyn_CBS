@@ -1,6 +1,8 @@
 # DiffGuide-CBS：节点级残差学习引导的动力学冲突搜索
 
-> **当前研究主线（2026-07-22）：**节点级残差价值学习 + FOCAL + 价值候选带内累计冲突选择。旧 APG/PPO 原语排序方案保留为历史工程证据，不再决定当前方法或任务顺序。
+> **当前权威状态（2026-07-23）：**节点级残差 Value-only + 合法 FOCAL 内排序；V1-2R=`PASS_WITH_LIMITATION`，数据=`DATA_READY_WITH_LIMITATIONS`，V1-3=`LOCKED`，核心 Idea=`NOT_EVALUATED`，当前执行任务=`NONE`。
+
+当前研究主线是：在合法 FOCAL 内预测节点级剩余代价，并在价值候选带内使用累计路径冲突选择。旧 APG/PPO 原语排序方案保留为 `HISTORICAL / SUPERSEDED` 工程证据，不决定当前方法或任务顺序。
 
 ## 0. 打开本文件夹后先做什么
 
@@ -10,11 +12,25 @@
 2. `docs/07_FROZEN_RESEARCH_CONTRACT_V1.md`：当前方法、边界和证据合同。
 3. `docs/08_ENGINEERING_STAGES_AND_ACCEPTANCE_GATES.md`：R0–R9 工程阶段。
 4. `docs/09_TIERED_PUBLICATION_EXPERIMENT_MATRIX.md`：分层投稿实验矩阵。
-5. `TASKS.md`：当前唯一任务清单。
-6. `PROJECT_STATUS.md`：当前权威 Gate、历史证据和最近命令。
-7. `docs/01`–`docs/05`：旧 MVP 方案与历史接口，仅保留证据；冲突时不得覆盖 07–09。
+5. `docs/11_CURRENT_PROJECT_STATE_AND_NEXT_GATE.md`：当前权威状态快照和唯一下一步约束。
+6. `TASKS.md`：当前任务清单；顶部没有任务卡时不得自行执行。
+7. `PROJECT_STATUS.md`：当前 Gate、历史证据和最近命令。
+8. `docs/01`–`docs/06`：旧 MVP、文献和历史接口，仅保留证据；冲突时不得覆盖当前权威状态。
 
-当前唯一任务为 R0-1。完成 anchor 可采纳性、目标容差和小图穷举审计前，不允许实现学习 FOCAL、非负残差或有界次优性声明。
+当前没有已授权的执行任务。候选路线仅为 G0 最小数据前置核验 → G1 最小离线学习 Gate → 若离线有信号再进入 G2 最小在线 FOCAL Gate；这些路线尚未授权，不得自行启动。
+
+## 当前状态框
+
+| 项目 | 状态 |
+|---|---|
+| 当前研究主线 | 节点级剩余代价 Value-only + 合法 FOCAL 内排序 |
+| R0 | `PASS` |
+| V1-1 | `PASS` |
+| V1-2R | `PASS_WITH_LIMITATION` |
+| 数据可用性 | `DATA_READY_WITH_LIMITATIONS` |
+| V1-3 | `LOCKED` |
+| 核心 Idea | `NOT_EVALUATED` |
+| 当前执行任务 | `NONE` |
 
 ## 1. 本项目的一句话定义
 
@@ -27,14 +43,20 @@
 - 每个机器人有起点、终点、速度和加速度；
 - 连续时间轨迹动画；
 - 静态障碍避碰和机器人间避碰；
-- 对比原始搜索、PPO 引导和可微分动力学 APG 引导；
+- 对比 Anchor、非学习 FOCAL 控制组和后续 Value-only 方法；APG/PPO 仅作为历史基线；
 - 输出规划时间、低层扩展数、CT 节点数、成功率、SoC、makespan、最小安全距离和 fallback 率。
 
-## 3. MVP 的核心研究问题
+## 3. 当前核心研究问题
 
-> 在相同的状态、动作、奖励、网络规模和搜索器下，利用已知可微分动力学直接反向传播的 APG 引导，是否比普通 PPO 引导或固定启发式更快地产生满足时空约束的搜索方向，从而减少低层节点扩展和端到端规划时间？
+> 在 CBS/EECBS 风格的多机器人动力学冲突搜索中，训练一个跨父节点可比较的节点级剩余代价模型，并仅在合法 FOCAL 内调整展开顺序，能否在不降低成功率、安全性和路径质量的前提下减少搜索工作量？
 
-## 4. 关键工程选择
+当前尚未评估 Value-only 离线信号、在线 FOCAL 信号、相对 Geometry/ConstraintRisk 的收益或两区潜力，因此不得写成已验证 Idea。
+
+## 4. 当前边界与历史工程证据
+
+当前方法只允许模型影响合法 FOCAL 内的节点选择；模型不决定 FOCAL 成员资格、不永久剪枝、不判定安全或无解，异常时回退到确定性非学习排序。
+
+下列 APG/PPO 内容属于 `HISTORICAL / SUPERSEDED` 工程证据，可用于理解已有代码、训练失败和公平性问题，不属于当前核心方法：
 
 MVP 默认采用 Python 完成自己的最小系统，而不是一开始直接修改 EECBS 或 db-CBS 的大型 C++ 工程。原因是：
 
@@ -45,7 +67,7 @@ MVP 默认采用 Python 完成自己的最小系统，而不是一开始直接�
 
 项目暂定名称：`DiffGuide-CBS`。
 
-## T200 策略张量契约
+## 历史工程证据：T200 策略张量契约
 
 `PolicyObservation` 为显式批量接口，包含当前状态 `[B,4]`、相对目标
 `[B,4]`、九点局部圆盘净空 `[B,9]`、时空约束特征 `[B,M,5]` 和
@@ -55,7 +77,7 @@ padding mask `[B,M]`。策略动作 `PrimitiveScoreAction.scores` 的形状为
 评分而非连续加速度；低分原语不会被删除，约束特征截断也不会改变交给
 碰撞检测和完整搜索的原约束列表。T200 未实现 APG、PPO 或搜索接入。
 
-## T201 闭环可微 APG rollout
+## 历史工程证据：T201 闭环可微 APG rollout
 
 `APGPrimitivePolicy` 使用 `Linear-Tanh-Linear-Tanh-Linear` MLP，将 T200
 flatten observation 映射为全部 `N` 个固定运动原语的 raw scores。训练
@@ -67,7 +89,7 @@ rollout 以 temperature Softmax 得到 `[B,N]` 权重，并将完整
 软控制通常不等于任何真实离散原语，只用于保持 BPTT 梯度；真实搜索仍
 使用完整离散原语库。T201 没有正式损失、optimizer、训练或搜索集成。
 
-## T202 可微 APG 损失
+## 历史工程证据：T202 可微 APG 损失
 
 `APGLoss` 在 T201 rollout 上计算六个零维可微组件：终端位置/速度目标误差、
 T103 SDF 静态净空软铰链、闭区间时空圆禁区软铰链、软控制能量、相邻微步
@@ -79,7 +101,7 @@ softness，不进行自动权重归一化或自适应调整。
 boundary loss 通常为零。T202 没有 optimizer、参数更新、curriculum、
 训练、PPO 或搜索集成。
 
-## T203 短视界 curriculum 与梯度裁剪
+## 历史工程证据：T203 短视界 curriculum 与梯度裁剪
 
 `APGCurriculum` 将零起始的 update index 确定性映射到严格递增的 decision
 horizon；名义调度结束后保持最终视界，不持有隐式更新状态。`APGRollout.forward`
@@ -89,7 +111,7 @@ horizon；名义调度结束后保持最终视界，不持有隐式更新状态�
 它先检查全部已有梯度，拒绝非有限值和稀疏梯度，且不创建 optimizer、不更新参数。
 T203 仅提供训练稳定性基础设施，没有任务数据集、训练循环、PPO 或搜索集成。
 
-## T204 APG Task Set v1
+## 历史工程证据：T204 APG Task Set v1
 
 固定数据位于 `data/apg_tasks/v1/`：train 256、validation 64、test 128，
 每个 split 均衡包含 open space、static obstacle、time forbidden 和 mixed
@@ -101,7 +123,7 @@ JSONL、地图和 manifest 均带 SHA-256。
 位置/速度达标、T104 静态连续安全、T105 时空安全和动力学边界的联合条件定义
 成功。本阶段没有 optimizer、backward 或参数更新。
 
-## T205 APG 训练状态
+## 历史工程证据：T205 APG 训练状态
 
 T205 已实现 Adam trainer、短视界 curriculum、全局梯度裁剪、validation-only
 checkpoint/config 选择、一次性 test 评估和均匀随机离散原语基线。由于 CPU
